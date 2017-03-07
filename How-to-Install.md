@@ -58,12 +58,13 @@ It will set up the environment variables.
 You should add this line to your `~/.bashrc` to automatically set stuff up when you launch a shell.
 
 ## Install APLCON with C++ Wrapper
-* `cd ~/opt`
-* `git clone https://github.com/A2-Collaboration-dev/APLCON.git`
-* `cd APLCON`
-* `mkdir build && cd build`
-* `cmake ..`
-* `make`
+[APLCON++](https://github.com/A2-Collaboration-dev/APLCON) is a C++11 wrapper for constrained least square fitter in Fortran by Volker Blobel. Clone it and create a build directory inside of it.
+    cd ~/opt
+    git clone https://github.com/A2-Collaboration-dev/APLCON.git
+    cd APLCON
+    mkdir build && cd build
+    cmake ..
+    make
 
 ## Install Pluto
 
@@ -75,7 +76,8 @@ Before you continue, make sure you configured your environment for ROOT. Then bu
 
     make
 
-Then execute this line and also add it to your `~/.bashrc` to publish the install location of Pluto:
+Then execute these lines and also add them to your `~/.bashrc` to publish the install location of Pluto:
 
     export PLUTOSYS=$HOME/opt/pluto
+    export LD_LIBRARY_PATH=$PLUTOSYS:$LD_LIBRARY_PATH
 
