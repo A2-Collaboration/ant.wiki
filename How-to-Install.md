@@ -7,13 +7,12 @@ in a directory called "opt" inside your home directory. If you wish to place it 
 To enable multi-threaded building of the source code on multi-processor/core systems run this command or place it in your `~/.bashrc` file to active it automatically:
 
     alias make="make -j$(nproc)"
+
 ### Getting general dependencies and tools
 First, you should check if your system is up to date and if not install updates:
 
     apt update && apt full-upgrade
-
     apt install git gitk git-gui cmake cmake-gui qtcreator
-
     mkdir opt
 
 ## Install ROOT
@@ -82,3 +81,29 @@ Then execute these lines and also add them to your `~/.bashrc` to publish the in
     export PLUTOSYS=$HOME/opt/pluto
     export LD_LIBRARY_PATH=$PLUTOSYS:$LD_LIBRARY_PATH
 
+## Install Ant
+First, to to the place you want to place your Ant installation. Then clone the repository. If you plan to contribute and push your changes to the repository you might want to use the ssh-URL instead of the https:// one.
+
+    git clone https://github.com/A2-Collaboration-dev/ant.git
+
+or
+
+    git@github.com:A2-Collaboration-dev/ant.git
+
+It is usually a good idea to have at least two build directories, one for a "release" build and one for "debug".
+For normal running of Ant the optimized "release" build is much faster. But for hunting down bugs and using the debugger a "debug" build is required.
+
+    cd ant
+    mkdir build_{release,debug}
+
+You can then build the optimized version like this:
+    cd build_release
+    cmake ..
+    make
+
+### QtCreator configuration
+[QtCreator](https://wiki.qt.io/Qt_Creator) is a C++ IDE. We recommend to use it for developing with Ant. (It was already installed in the beginning of this HowTo).
+
+    qtcreator ant/CMakeLists.txt
+
+Then go to "Project" and configure the build directories for the Default/Release and Debug build accordingly.
