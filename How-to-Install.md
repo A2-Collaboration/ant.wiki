@@ -43,7 +43,7 @@ Create a build directory and go threre.
 
 Then configure the ROOT build with cmake:
 
-    cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dfortan=ON -Dmathmore=ON ../root-git
+    cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dbuiltin_zlib=OFF -Dfortan=ON -Dmathmore=ON ../root-git
 
 And finally build:
 
