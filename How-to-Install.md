@@ -1,9 +1,19 @@
 # How to Install
-* `alias make="make -j$(nproc)"
-## General Dependencies
-* `gitk git cmake`
-* cd ~
-* mkdir opt
+
+## Preparation
+In this guide Ant and all dependencies that we are going to build from source will be installed
+in a directory called "opt" inside your home directory. If you wish to place it somewhere else replace all paths accordingly.
+
+To enable multi-threaded building of the source code on multi-processor/core systems run this command or place it in your `~/.bashrc` file to active it automatically:
+
+    alias make="make -j$(nproc)"
+### Getting general dependencies and tools
+First, you should check if your system is up to date and if not install updates:
+
+    apt update && apt full-upgrade
+
+    apt install git gitk git-gui cmake cmake-gui qtcreator
+
 
 ## Install ROOT
 *  `cd ~/opt`
