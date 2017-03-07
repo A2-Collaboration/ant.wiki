@@ -62,12 +62,17 @@ You should add this line to your `~/.bashrc` to automatically set stuff up when 
 * `git clone https://github.com/A2-Collaboration-dev/APLCON.git`
 * `cd APLCON`
 * `mkdir build && cd build`
+* `cmake ..`
 * `make`
 
 ## Install pluto
-`cd ~/opt`
-git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
-cd pluto
-make
+
+    cd ~/opt
+
+    git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
+
+    cd pluto
+
+    make
 
 Make sure you configured your environment for ROOT.
