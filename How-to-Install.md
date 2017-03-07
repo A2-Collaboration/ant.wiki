@@ -24,9 +24,11 @@ First, you should check if your system is up to date and if not install updates:
 *  `make`
 Then source the setup script of root. It will set up the environment variables.
 
+
     source $HOME/opt/root/bin/thisroot.sh
 
-You should add this line to your `~/.bashrc` to automatically set stuff up when you launch a shell:
+
+You should add this line to your `~/.bashrc` to automatically set stuff up when you launch a shell.
 
 ## Install APLCON with C++ Wrapper
 * `cd ~/opt`
@@ -36,4 +38,3 @@ You should add this line to your `~/.bashrc` to automatically set stuff up when 
 * `make`
 
 ## Install pluto
-*  
