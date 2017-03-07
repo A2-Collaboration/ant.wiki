@@ -17,8 +17,25 @@ First, you should check if your system is up to date and if not install updates:
     mkdir opt
 
 ## Install ROOT
+If you already have ROOT installed, make sure you built it with `mathmore`, external liblzma (`-Dbuildin_lzma=OFF`).
+
+On Debian based systems install these prerequisites before compiling root:
+
+    sudo apt install git dpkg-dev cmake g++ \
+    gcc binutils libx11-dev libxpm-dev libxft-dev \
+    libxext-dev gfortran libssl-dev libpcre3-dev \
+    xlibmesa-glu-dev libglew1.5-dev libftgl-dev \
+    libfftw3-dev libcfitsio-dev \
+    graphviz-dev libavahi-compat-libdnssd-dev \
+    libldap2-dev python-dev libxml2-dev libkrb5-dev \
+    libgsl0-dev libqt4-dev liblzma-dev
+
+Then, go to the folder where we install everything,
 *  `cd ~/opt`
-*  `git clone https://github.com/A2-Collaboration/root.git root-git`
+and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You and also use the official version of [ROOT5](https://github.com/root-project/root) from CERN.
+
+    `git clone https://github.com/A2-Collaboration/root.git root-git`
+
 *  `mkdir root && cd root`
 *  `cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dfortan=ON -Dmathmore=ON ../root-git`
 *  `make`
