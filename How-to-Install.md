@@ -32,23 +32,23 @@ On Debian based systems install these prerequisites before compiling root:
 
 Then, go to the folder where we install everything,
 
-    `cd ~/opt`
+    cd ~/opt
 
 and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You and also use the official version of [ROOT5](https://github.com/root-project/root) from CERN.
 
-    `git clone https://github.com/A2-Collaboration/root.git root-git`
+    git clone https://github.com/A2-Collaboration/root.git root-git
 
 Create a build directory and go threre.
 
-    `mkdir root && cd root`
+    mkdir root && cd root
 
 Then configure the ROOT build with cmake:
 
-    `cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dfortan=ON -Dmathmore=ON ../root-git`
+    cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dfortan=ON -Dmathmore=ON ../root-git
 
 And finally build:
 
-    `make`
+    make
 
 This may take up to 30 minutes. Then source the setup script of root.
 It will set up the environment variables.
@@ -59,6 +59,7 @@ You should add this line to your `~/.bashrc` to automatically set stuff up when 
 
 ## Install APLCON with C++ Wrapper
 [APLCON++](https://github.com/A2-Collaboration-dev/APLCON) is a C++11 wrapper for constrained least square fitter in Fortran by Volker Blobel. Clone it and create a build directory inside of it.
+
     cd ~/opt
     git clone https://github.com/A2-Collaboration-dev/APLCON.git
     cd APLCON
