@@ -65,14 +65,17 @@ You should add this line to your `~/.bashrc` to automatically set stuff up when 
 * `cmake ..`
 * `make`
 
-## Install pluto
+## Install Pluto
 
     cd ~/opt
-
     git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
-
     cd pluto
+
+Before you continue, make sure you configured your environment for ROOT. Then build pluto:
 
     make
 
-Make sure you configured your environment for ROOT.
+Then execute this line and also add it to your `~/.bashrc` to publish the install location of Pluto:
+
+    export PLUTOSYS=$HOME/opt/pluto
+
