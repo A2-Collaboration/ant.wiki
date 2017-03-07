@@ -14,6 +14,7 @@ First, you should check if your system is up to date and if not install updates:
 
     apt install git gitk git-gui cmake cmake-gui qtcreator
 
+    mkdir opt
 
 ## Install ROOT
 *  `cd ~/opt`
@@ -21,13 +22,18 @@ First, you should check if your system is up to date and if not install updates:
 *  `mkdir root && cd root`
 *  `cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dfortan=ON -Dmathmore=ON ../root-git`
 *  `make`
+Then source the setup script of root. It will set up the environment variables.
+
+    source $HOME/opt/root/bin/thisroot.sh
+
+You should add this line to your `~/.bashrc` to automatically set stuff up when you launch a shell:
 
 ## Install APLCON with C++ Wrapper
+* `cd ~/opt`
 * `git clone https://github.com/A2-Collaboration-dev/APLCON.git`
-* cd APLCON
+* `cd APLCON`
 * `mkdir build && cd build`
-* `
-* make
+* `make`
 
 ## Install pluto
 *  
