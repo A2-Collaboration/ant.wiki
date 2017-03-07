@@ -31,19 +31,29 @@ On Debian based systems install these prerequisites before compiling root:
     libgsl0-dev libqt4-dev liblzma-dev
 
 Then, go to the folder where we install everything,
-*  `cd ~/opt`
+
+    `cd ~/opt`
+
 and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You and also use the official version of [ROOT5](https://github.com/root-project/root) from CERN.
 
     `git clone https://github.com/A2-Collaboration/root.git root-git`
 
-*  `mkdir root && cd root`
-*  `cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dfortan=ON -Dmathmore=ON ../root-git`
-*  `make`
-Then source the setup script of root. It will set up the environment variables.
+Create a build directory and go threre.
 
+    `mkdir root && cd root`
+
+Then configure the ROOT build with cmake:
+
+    `cmake -Dcxx11=ON -DCxx14=ON -Dbuiltin_lzma=OFF -Dfortan=ON -Dmathmore=ON ../root-git`
+
+And finally build:
+
+    `make`
+
+This may take up to 30 minutes. Then source the setup script of root.
+It will set up the environment variables.
 
     source $HOME/opt/root/bin/thisroot.sh
-
 
 You should add this line to your `~/.bashrc` to automatically set stuff up when you launch a shell.
 
@@ -55,3 +65,9 @@ You should add this line to your `~/.bashrc` to automatically set stuff up when 
 * `make`
 
 ## Install pluto
+`cd ~/opt`
+git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
+cd pluto
+make
+
+Make sure you configured your environment for ROOT.
