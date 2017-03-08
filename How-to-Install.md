@@ -1,6 +1,4 @@
-# How to Install
-
-## Preparation
+# Preparation
 In this guide Ant and all dependencies that we are going to build from source will be installed
 in a directory called "opt" inside your home directory. If you wish to place it somewhere else replace all paths accordingly.
 
@@ -8,14 +6,14 @@ To enable multi-threaded building of the source code on multi-processor/core sys
 
     alias make="make -j$(nproc)"
 
-### Getting general dependencies and tools
+## Getting general dependencies and tools
 First, you should check if your system is up to date and if not install updates:
 
     apt update && apt full-upgrade
     apt install git gitk git-gui cmake cmake-gui qtcreator
     mkdir opt
 
-## Install ROOT
+# Install ROOT
 If you already have ROOT installed, make sure you built it with `mathmore`, external liblzma (`-Dbuildin_lzma=OFF`).
 
 On Debian based systems install these prerequisites before compiling root:
@@ -56,7 +54,7 @@ It will set up the environment variables.
 
 You should add this line to your `~/.bashrc` to automatically set stuff up when you launch a shell.
 
-## Install APLCON with C++ Wrapper
+# Install APLCON with C++ Wrapper
 [APLCON++](https://github.com/A2-Collaboration-dev/APLCON) is a C++11 wrapper for constrained least square fitter in Fortran by Volker Blobel. The easiest way is to place APLCON into the same folder as Ant. That way cmake sill definitely find it later. Just also put it into the opt folder together with everything else.
 
     cd ~/opt
@@ -69,7 +67,7 @@ Then create a build directory inside of it and build:
     cmake ..
     make
 
-## Install Pluto
+# Install Pluto
 
     cd ~/opt
     git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
@@ -84,7 +82,7 @@ Then execute these lines and also add them to your `~/.bashrc` to publish the in
     export PLUTOSYS=$HOME/opt/pluto
     export LD_LIBRARY_PATH=$PLUTOSYS:$LD_LIBRARY_PATH
 
-## Install Ant
+# Install Ant
 Now you should be finally able to compile the ant framework.
 Therefore clone this repository, either directly or you may want to fork it. 
 Go the place you want to place your Ant installation.
@@ -108,7 +106,7 @@ You can then build the optimized version like this:
     cmake ..
     make
 
-### QtCreator configuration
+## QtCreator configuration
 [QtCreator](https://wiki.qt.io/Qt_Creator) is a C++ IDE. We recommend to use it for developing with Ant. (It was already installed in the beginning of this HowTo).
 
     qtcreator ant/CMakeLists.txt
