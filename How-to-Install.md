@@ -114,3 +114,5 @@ You can then build the optimized version like this:
     qtcreator ant/CMakeLists.txt
 
 Then go to "Project" and configure the build directories for the Default/Release and Debug build accordingly.
+
+For maintaining the Ant Code Style go to `Options` &rarr; `C++` &rarr; `Code Style` and import the file `ant/doc/Ant-Codestyle.xml`
