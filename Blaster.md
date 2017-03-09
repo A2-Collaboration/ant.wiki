@@ -58,8 +58,10 @@ AntSimSubmit -f
 ```
 to left create them. A log of the submitted jobs can be found in the output directory in the format submit_date_time.log as well.
 
-# Queue
-Check the status of the queue with
+# PBS/Torque queue management
+Check the status of the queue with `qstat` or `showq -r`. Get your fairshare with `diagnose -f`.
+
+In case you have submitted the wrong batch of jobs, or forgot to enable an option, you want to delete all jobs at once. Although `qdel all` exists to do that, it's rather slow as it deletes the jobs from the beginning. A better way to do this is 
 ```
-qstat | less
+qstat | grep $USER | cut -f1 -d" " | tac | xargs -n10 qdel
 ```
