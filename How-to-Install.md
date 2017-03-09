@@ -47,8 +47,10 @@ And finally build:
 
     make
 
-This may take up to 30 minutes. Then source the setup script of root.
-It will set up the environment variables.
+This may take up to 30 minutes.
+
+In case you have problems building ROOT (for example on Ubuntu 16 g++ crashes) try disabeling the cxx11/14 options: `-Dcxx11=OFF -DCxx14=OFF`.
+Then source the setup script of root. It will set up the environment variables.
 
     source $HOME/opt/root/bin/thisroot.sh
 
