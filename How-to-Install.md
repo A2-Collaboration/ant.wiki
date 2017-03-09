@@ -14,7 +14,7 @@ First, you should check if your system is up to date and if not install updates:
     mkdir opt
 
 # Install ROOT
-If you already have ROOT installed, make sure you built it with `mathmore`, external liblzma (`-Dbuildin_lzma=OFF`).
+There are many ways to install ROOT. Here is a guide that works for the use with Ant. If you already have ROOT on your system, make sure it was configured to use the systems zlib- and xz-libraries instead of it's builtin ones. Otherwise Ant will have problems later. Also gsl (GNU Scientific library) support is required.
 
 On Debian based systems install these prerequisites before compiling root:
 
@@ -35,7 +35,7 @@ and clone the ROOT repository to `root-git`. The repository used here contains R
 
     git clone https://github.com/A2-Collaboration/root.git root-git
 
-Create a build directory and go threre.
+Create a build directory and go there.
 
     mkdir root && cd root
 
@@ -49,7 +49,7 @@ And finally build:
 
 This may take up to 30 minutes.
 
-In case you have problems building ROOT (for example on Ubuntu 16 g++ crashes) try disabeling the cxx11/14 options: `-Dcxx11=OFF -DCxx14=OFF`.
+In case you have problems building ROOT (for example on Ubuntu 16 g++ crashes) try disabling the cxx11/14 options: `-Dcxx11=OFF -DCxx14=OFF`.
 Then source the setup script of root. It will set up the environment variables.
 
     source $HOME/opt/root/bin/thisroot.sh
