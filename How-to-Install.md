@@ -33,7 +33,7 @@ Then, go to the folder where we install everything,
 
 and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You and also use the official version of [ROOT5](https://github.com/root-project/root) from CERN.
 
-    git clone https://github.com/A2-Collaboration/root.git root-git
+    git clone https://github.com/A2-Collaboration/cern-root.git root-git
 
 Create a build directory and go there.
 
