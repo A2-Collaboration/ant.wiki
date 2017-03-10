@@ -14,4 +14,6 @@ If you do not specify an output file all objects will be created in the ROOT mem
 
 ## Multiple input files
 Note that it is not possible to give multiple input files to Ant for sequential processing.
-If you want process a set of files you can either run `Ant` on each file individually and merge/sum up the output afterwards, for example by using `Ant-hadd` (a more intelligent version of ROOT's `hadd` program).
+If you want process a set of files you can either run `Ant` on each file individually and merge/sum up the output afterwards, for example by using `Ant-hadd` (a more intelligent version of ROOT's `hadd` program). This gives you the possibility to process multiple files in parallel.
+
+In case your input data is stored in ROOT TTrees, you can use Ant-chain to create a file that contains a TChain, linking all input files together. Then run Ant on that file.
