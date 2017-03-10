@@ -30,9 +30,18 @@ example:
 -s Setup_2014_07_EPT_Prod
 ```
 
-Then run, for example, `AntSubmit --filelist
-~/work/2014-12_good_files` and see what happens. At some point, newly
+Then run, for example,
+
+    AntSubmit --filelist ~/work/2014-12_good_files
+
+and see what happens. At some point, newly
 created log and root folders should appear, filled with output.
+
+By default AntSubmit uses the `qsub` command to submit jobs to the queue system of the farm.
+By specifying the `--no_qsub` option the command lines the all jobs will be printed.
+By piping them into GNU parallel one can run over multiple input files in parallel on a multicore system:
+
+    AntSubmit --no_qsub --filelist ~/work/2014-12_good_files | parallel
 
 
 # Simulation / AntSimSubmit
