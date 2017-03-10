@@ -12,8 +12,19 @@ To exit directly without going to the ROOT shell and not showing any windows you
 
 If you do not specify an output file all objects will be created in the ROOT memory which can be accessed from the interactive shell via the TBrowser.
 
+[[img/ant.png]]
+
 ## Multiple input files
 Note that it is not possible to give multiple input files to Ant for sequential processing.
 If you want process a set of files you can either run `Ant` on each file individually and merge/sum up the output afterwards, for example by using `Ant-hadd` (a more intelligent version of ROOT's `hadd` program). This gives you the possibility to process multiple files in parallel.
 
 In case your input data is stored in ROOT TTrees, you can use Ant-chain to create a file that contains a TChain, linking all input files together. Then run Ant on that file.
+
+## Analyzing Monte Carlo data
+In case of Monte Carlo data Ant cannot deduce which experiment configuration to use. This has to be specified by the user with the `--setup` option on the command line. For example:
+
+    Ant -i geant_mc.root -p Tutorial -s Setup_2014_10_EPT_Prod -o output_mc.root
+
+To pass the MCTrue information from Pluto alongside with the geant4 files, specify a second `-i` option. All files specified this way will be read in parallel and merged event by event.
+
+    Ant -i geant_mc.root -i pluto_mc.root -p Tutorial -s Setup_2014_10_EPT_Prod -o output_mc.root
