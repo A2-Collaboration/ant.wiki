@@ -1,2 +1,1 @@
-# Running Ant
 The main program `Ant` (inside the `build/bin` folder) runs physics classes and typically creates ROOT histograms, trees and canvases (if run interactively). Some typical usage examples are given below. Refer to `Ant --help` to see all possible command line options.
