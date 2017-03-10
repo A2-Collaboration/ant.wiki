@@ -1,1 +1,2 @@
-# Running Ant calibrations
+ - [ ] Describe naming conventions
+ - [ ] Example workflow
