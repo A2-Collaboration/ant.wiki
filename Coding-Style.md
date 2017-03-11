@@ -1,4 +1,4 @@
-Here are some points that describe the coding ideology that we followed and that should be followed if possible when contributing to Ant.
+Here are some points that should be followed if possible when contributing to Ant.
 
 ## Const Correctness
 See [C++ FAQ](https://isocpp.org/wiki/faq/const-correctness).
