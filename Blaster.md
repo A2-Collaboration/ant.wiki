@@ -43,6 +43,10 @@ By piping them into GNU parallel one can run over multiple input files in parall
 
     AntSubmit --no_qsub --filelist ~/work/2014-12_good_files | parallel
 
+# AntMapReduce
+AntMapReduce...
+
+    find <path/to/tree-files> -name "*.root" | AntMapReduce --plot "CrossSection_plot"
 
 # Simulation / AntSimSubmit
 `AntSimSubmit` creates jobs for your MC simulation including the event generation using the MC generator of your choice and the detector simulation using [a2geant](https://github.com/A2-Collaboration-dev/a2geant/tree/Ant). Run 
