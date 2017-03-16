@@ -12,7 +12,7 @@ To exit directly without going to the ROOT shell and not showing any windows you
 
 If you do not specify an output file all objects will be created in the ROOT memory which can be accessed from the interactive shell via the TBrowser.
 
-[[img/ant.png]]
+[[img/running_ant.png]]
 
 ## Multiple input files
 Note that it is not possible to give multiple input files to Ant for sequential processing.
