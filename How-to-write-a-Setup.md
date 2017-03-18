@@ -2,7 +2,7 @@ As generically written physics analysis need additional information about a beam
 
 * Specify detectors the experimental setup consists of, in particular detectors. Reconstruct for example fetches clustering information from that, or physics classes can ask for the number of channels of specific detectors (if it's present at all).
 * Specify calibrations, which turn the raw data into useful information for physics classes
-  * Basic time and energy calibrations typically use a `Converter`.
+  * Basic time and energy calibrations typically use a `ant::Calibration::Converter` to decode the notorious MultiHit CATCH TDCs, for example.
 * Get general information about the beamtime, such as reasonable timing windows for prompt-random subtraction
 * Implement `bool Matches(const TID&)` which provides auto-detection of Setups for given input files via `ExpConfig::Setup::SetByTID`
 
