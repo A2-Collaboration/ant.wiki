@@ -45,6 +45,7 @@ Calibrate CB on data with a fair portion of your beamtime (about 100 run files) 
 4. Go to step 1. if not nice enough (less than half percent Pi0 peak offset over channels is acceptable)
 
 ## Obtain MC tunings
+(Cauton: This toolchain is a litte weird)
 
 Our detector simulation is far from being perfect, that's why it needs to be smeared. To obtain those smearings, ensure it's calibrated on some typical mixture of channels (use the Ant cocktail) with the same procedure as the default calibration for CB on data. This should make the Pi0 peak positions match those on data (there's no single global MC energy scaling in Ant, as it's not precise enough).
 
