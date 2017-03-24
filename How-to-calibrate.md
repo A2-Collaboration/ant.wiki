@@ -56,7 +56,3 @@ To obtain the initial smearing widths, run `Ant-mcsmearing --step --data <data.c
 Then rerun the physics class on MC. The peak widths will now change. Rerun the `--fit` and `--step` commands on the newly obtained output from MC. Repeat until the peak width difference of MC and data is small.
 
 To view the change of the smearing factors stored in the database run `root <path-to-database/calibration/CB_ClusterSmearing/*.root` (make sure your rootlogon.C loads the Ant libraries) and then exec `root[] ant::TwoPi0_MCSmearing_Tool::CompareChangeInBinLoadAndDecode()`. A 2D histogram with the smearing factors from the last iteration will pop up. Click on a bin to see the change over iterations of that bin.
-
- 
-
-
