@@ -23,7 +23,7 @@ Lastly, align the PID to CB by running
 
 # CB TimeWalk
 
-In Ant, the timewalk correction is independent of the energy calibration, as it uses uncalibrated "energy" or better amplitude information to determine the correction. If you find channels with bad timing spectra, don't exclude them completely but mark them as `BrokenTDC`. This is crucial as you want to keep as much energy information as possible for later clustering (makes a huge difference in resolution).
+In Ant, the timewalk correction is independent of the energy calibration, as it uses uncalibrated "energy" (or say, "amplitude information") to determine the correction. If you find channels with bad timing spectra, don't exclude them completely but mark them as `BrokenTDC`. This is crucial as you want to keep as much energy information as possible for later clustering (makes a huge difference in resolution).
 
 # CB Thresholds on MC
 
