@@ -42,7 +42,7 @@ Calibrate CB on data with a fair portion of your beamtime (about 100 run files) 
 1. `Ant` on full beamtime
 2. `Ant-calib -a 10 ...`
 3. `Ant-calib-smooth -a 20 --polyorder 6 -c CB_Energy_RelativeGains -s <yoursetup>`
-4. Go to step 1. if not nice enough (less than half percent Pi0 peak offset over channels is acceptable)
+4. Go to step 1. if not nice enough (less than 0.5% Pi0 peak offset over all channels is acceptable)
 
 ## Obtain MC tunings
 (Cauton: This toolchain is a litte weird)
