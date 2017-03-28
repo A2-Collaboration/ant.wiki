@@ -5,7 +5,8 @@ A typical tagging efficiency needs three files
 - BG2 : second background run
 
 Tagging efficiencies are processed in two steps.
-**(1) A physics class - ProcessTaggEff: **
+
+**(1) A physics class - ProcessTaggEff**
 Run Ant over each tagging efficiency file (BG1, RUN, and BG2) with the physics class ProcessTaggEff
 
 **(2) A program - Ant-makeTaggEff**
