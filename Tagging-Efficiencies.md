@@ -6,10 +6,10 @@ A typical tagging efficiency needs three files
 
 Tagging efficiencies are processed in two steps.
 
-**(1) A physics class - ProcessTaggEff**
+**(1) A physics class - ProcessTaggEff**   
 Run Ant over each tagging efficiency file (BG1, RUN, and BG2) with the physics class ProcessTaggEff
 
-**(2) A program - Ant-makeTaggEff**
+**(2) A program - Ant-makeTaggEff**   
 Run the program Ant-makeTaggEff, providing the three taggeff files (BG1, RUN, and BG2). Files can be provided in three ways:
 
 - **use option --csv** and provide a CSV (comma separated values) file with the format <BG1, RUN, BG2>
