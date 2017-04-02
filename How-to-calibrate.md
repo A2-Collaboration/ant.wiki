@@ -37,10 +37,10 @@ Ant supports the application of different calibration factors depending on the e
 
 Make sure you don't have any leftover smearings or single cluster energy corrections in your database from previous efforts. Also, you should have already a list of broken or incomplete channels, as excluding them during the process always requires re-doing the steps outlined here. Note that Ant supports marking them as `NoCalib` (still used but gain flood-filled from neighbours) or `BrokenTDC` (only ignored with respect to timecuts in CB). 
 
-Calibrate CB on data with a fair portion of your beamtime (about 100 run files) and obtain well-calibrated default gains. Then run-by-run calibration, use `Ant-calib -a 10` as Savitzky-Golay averaging (defaults to polyorder 4, which should be ok) and subsequently reduce  "Pi0 peak fitting noise" by `Ant-calib-smooth -a 20 --polyorder 6`. Don't forget to commit your Ant database and push it to your cluster. The loop is as follows:
+Calibrate CB on data with a fair portion of your beamtime (about 100-200 run files) and obtain well-calibrated default gains. Then run-by-run calibration, use `Ant-calib -a 10` as Savitzky-Golay averaging (defaults to polyorder 4, which should be ok) and subsequently reduce  "Pi0 peak fitting noise" by `Ant-calib-smooth -a 20 --polyorder 6`. Don't forget to commit your Ant database and push it to your cluster. The loop is as follows:
 
 1. `Ant` on full beamtime
-2. `Ant-calib -a 10 ...`
+2. `Ant-calib -a 10 -c CB_Energy_RelativeGains <input files>` Please tick "Ignore prev fit params" as defaults are usually better starting parameters.
 3. `Ant-calib-smooth -a 20 --polyorder 6 -c CB_Energy_RelativeGains -s <yoursetup>`
 4. Go to step 1. if not good enough (less than 0.5% Pi0 peak offset over all channels is ok)
 
