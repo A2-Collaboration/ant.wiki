@@ -12,10 +12,10 @@ Run Ant over each tagging efficiency file (BG1, RUN, and BG2) with the physics c
 **(2) A program - Ant-makeTaggEff**   
 Run the program Ant-makeTaggEff, providing the three taggeff files (BG1, RUN, and BG2). Files can be provided in three ways:
 
-- **use option --csv** and provide a CSV (comma separated values) file with the format <BG1, RUN, BG2>
+- **use option `--csv`** and provide a CSV (comma separated values) file with the format <BG1, RUN, BG2>
 In this case, a database entry will be made for each taggeff result
 
-- **use option --csv-mean** and provide a CSV (comma separated values) file with the format <BG1, RUN, BG2>
+- **use option `--csv-mean`** and provide a CSV (comma separated values) file with the format <BG1, RUN, BG2>
 In this case, a single database entry will be made as the average of taggeff results
 
 - use option --group and provide the files on the command line
