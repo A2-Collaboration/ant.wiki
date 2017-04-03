@@ -20,7 +20,7 @@ In this case, a single database entry will be made as the average of taggeff res
 
 - use option --group and provide the files on the command line
 
-- Option **-n** , or **--nostore** forces no write to the database
+- Option `-n`, or `--nostore` forces no write to the database
 
 
 
