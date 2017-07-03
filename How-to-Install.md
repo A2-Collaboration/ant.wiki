@@ -104,11 +104,13 @@ For normal running of Ant the optimized "release" build is much faster. But for 
     mkdir build_{release,debug}
 
 You can then build the optimized version like this:
+
     cd build_release
     cmake ..
     make
 
 If APLCONpp is not in the same directory as ant (say in /opt), you can issue:
+
     cmake -DAPLCONpp_LIBRARY=/opt/APLCONpp/build/libaplcon++.so -DAPLCONpp_INCLUDE_DIR=/opt/APLCONpp/src/ ..
 
 ## QtCreator configuration
