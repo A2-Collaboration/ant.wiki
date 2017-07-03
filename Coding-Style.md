@@ -9,7 +9,7 @@ Here are some points that should be followed if possible when contributing to An
 See [C++ FAQ](https://isocpp.org/wiki/faq/const-correctness).
 
 ## Use RAII and exceptions
-Do not manually handle error conditions and 
+Do not manually handle error conditions, but `throw` things derived from `std::exception`. RAII makes your code naturally exception-safe with respect to memory leaks.
 
 ## The standard library is your friend
 * Do not use `char*`. use `std::string`
