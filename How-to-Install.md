@@ -108,6 +108,9 @@ You can then build the optimized version like this:
     cmake ..
     make
 
+If APLCONpp is not in the same directory as ant (say in /opt), you can issue:
+    cmake -DAPLCONpp_LIBRARY=/opt/APLCONpp/build/libaplcon++.so -DAPLCONpp_INCLUDE_DIR=/opt/APLCONpp/src/ ..
+
 ## QtCreator configuration
 [QtCreator](https://wiki.qt.io/Qt_Creator) is a C++ IDE. We recommend to use it for developing with Ant. (It was already installed in the beginning of this HowTo).
 
