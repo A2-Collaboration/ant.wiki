@@ -1,11 +1,11 @@
 Ant uses the [Catch](https://github.com/philsquared/Catch) framework for unit-tests for a test-driven development. The tests are organized in the [test/ subdirectory](https://github.com/A2-Collaboration-dev/ant/tree/master/test).
 
 
-## Continuous integration
+## Continuous Integration
 
 The idea for developing Ant is using continuous integration. This means the development takes place in a shared mainline where changes are pushed several times a day. Each time commits are pushed to the main branch in Ant a Webhook is triggered which starts an automated build process. Within the Ant repository [Travis CI](https://travis-ci.org/A2-Collaboration-dev/ant) is used for this task. The corresponding configuration files are stored in the [ci/ subdirectory](https://github.com/A2-Collaboration-dev/ant/tree/master/ci).
 
-To improve the management of the various components needed for Ant, the packages are maintained in a separate [repository](https://github.com/A2-Collaboration-dev/travis-container-packets). 
+To improve the management of the various components needed for Ant, the packages are maintained in a separate [repository](https://github.com/A2-Collaboration-dev/travis-container-packets).
 
 
 ## Adding Tests
@@ -19,4 +19,4 @@ New tests can be easily added to the testing process by adding it to the `CMakeL
 
 To run the tests you can run `make build_and_test`. This builds all the tests and runs them in succession. 
 
-If you want to run only a single test, you can build it with e.g. `make test_analysis_AntReader`, where `test_` means it's a test, followed by the subdirectory (analysis) and the name of the test used in the `add_ant_test()` method. This creates a binary `analysis_AntReader` in the `bin_test` folder in your build directory. So running this single test is done by calling `bin_test/analysis_AntReader`. 
+If you want to run only a single test, you can build it with e.g. `make test_analysis_AntReader`, where `test_` means it's a test, followed by the subdirectory (analysis) and the name of the test used in the `add_ant_test()` method. This creates a binary `analysis_AntReader` in the `bin_test` folder in your build directory. So running this single test is done by calling `bin_test/analysis_AntReader`.
