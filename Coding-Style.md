@@ -1,4 +1,4 @@
-Here are some points that should be followed if possible when contributing to Ant. Read the existing source and try to infer the spirit of this project. 
+Here are some points that should be followed if possible when contributing to Ant. Read the existing source and try to infer the spirit of this project. Have a look at software development books, such as "Effective Modern C++" by Scott Meyers and "Clean Code" by Robert Martin.
 
 ## General remarks
   * In any case, use Github, open issues, provide pull requests, make your wishes, thoughts, code changes public as early as possible. Don't promise to publish something some day later, and then never do it. 
