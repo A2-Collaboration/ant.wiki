@@ -31,7 +31,7 @@ Then, go to the folder where we install everything,
 
     cd ~/opt
 
-and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You and also use the official version of [ROOT5](https://github.com/root-project/root) from CERN.
+and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You can also use the official version of [ROOT5](https://github.com/root-project/root) from CERN.
 
     git clone https://github.com/A2-Collaboration/cern-root.git root-git
 
@@ -85,9 +85,9 @@ Then execute these lines and also add them to your `~/.bashrc` to publish the in
     export LD_LIBRARY_PATH=$PLUTOSYS:$LD_LIBRARY_PATH
 
 # Install Ant
-Now you should be finally able to compile the ant framework.
+Now you should be finally able to compile the Ant framework.
 Therefore clone this repository, either directly or you may want to fork it. 
-Go the place you want to place your Ant installation.
+Go to the place you want to place your Ant installation.
 As mentioned above, the installation works best when the APLCONpp and ant folder reside in the same directory.
 Then clone the repository. If you plan to contribute and push your changes to the repository you might want to use the ssh-URL instead of the https:// one.
 
