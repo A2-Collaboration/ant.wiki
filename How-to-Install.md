@@ -7,14 +7,14 @@ To enable multi-threaded building of the source code on multi-processor/core sys
     alias make="make -j$(nproc)"
 
 ## Getting general dependencies and tools
-First, you should check if your system is up to date and if not install updates:
+First, you should check if your system is up to date and if not install updates (supposing you work on Debian):
 
     apt update && apt full-upgrade
     apt install git gitk git-gui cmake cmake-gui qtcreator
     mkdir opt
 
-# Install ROOT
-There are many ways to install ROOT. Here is a guide that works for the use with Ant. If you already have ROOT on your system, make sure it was configured to use the systems zlib- and xz-libraries instead of it's builtin ones. Otherwise Ant will have problems later. Also gsl (GNU Scientific library) support is required.
+# Install CERN ROOT
+There are many ways to install CERN ROOT. Here is a guide that works for the use with Ant. If you already have ROOT on your system, make sure it was configured to use the systems zlib- and xz-libraries instead of it's builtin ones. Otherwise Ant will have problems later. Also gsl (GNU Scientific library) support is required.
 
 On Debian based systems install these prerequisites before compiling root:
 
@@ -31,7 +31,7 @@ Then, go to the folder where we install everything,
 
     cd ~/opt
 
-and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You can also use the official version of [ROOT5](https://github.com/root-project/root) from CERN.
+and clone the ROOT repository to `root-git`. The repository used here contains ROOT with some patches from A2. You can also use the official version of [ROOT5](https://github.com/root-project/root) from CERN, as the crucial patches are merged upstream.
 
     git clone https://github.com/A2-Collaboration/cern-root.git root-git
 
@@ -75,7 +75,7 @@ Then create a build directory inside of it and build:
     git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
     cd pluto
 
-Before you continue, make sure you configured your environment for ROOT. Then build pluto:
+Before you continue, make sure you configured your environment for ROOT by `source`ing `thisroot.sh`, see above. Then build pluto:
 
     make
 
@@ -109,7 +109,7 @@ You can then build the optimized version like this:
     cmake ..
     make
 
-If APLCONpp is not in the same directory as ant (say in /opt), you can issue:
+If APLCONpp is not in the same directory as ant (say in `/opt` instead of `~/opt`), you can issue:
 
     cmake -DAPLCONpp_LIBRARY=/opt/APLCONpp/build/libaplcon++.so -DAPLCONpp_INCLUDE_DIR=/opt/APLCONpp/src/ ..
 
