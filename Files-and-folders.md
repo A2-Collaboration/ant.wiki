@@ -1,4 +1,4 @@
-# Ant's Architecture
+# Files and folders
 
 ## Overview of files and folders
 
