@@ -17,6 +17,6 @@ New tests can be easily added to the testing process by adding it to the `CMakeL
 
 ## Running Tests
 
-To run the tests you can run `make build_and_test`. This builds all the tests and runs them in succession. 
+To run the tests you can run `make build_and_test` while standing in your build-folder. This builds all the tests and runs them in succession. 
 
 If you want to run only a single test, you can build it with e.g. `make test_analysis_AntReader`, where `test_` means it's a test, followed by the subdirectory (analysis) and the name of the test used in the `add_ant_test()` method. This creates a binary `analysis_AntReader` in the `bin_test` folder in your build directory. So running this single test is done by calling `bin_test/analysis_AntReader`.
