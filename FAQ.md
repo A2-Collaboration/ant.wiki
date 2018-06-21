@@ -8,7 +8,9 @@ There is a limited list of locations that are searched for Pluto. See `PLUTO_SEA
 
 # General
 ## Is ROOT6 supported?
-No. In principle Ant could be used with ROOT6, but it currently depend on a version of Pluto that only works with ROOT5. There is a version of Pluto for ROOT6, but that does not work with ROOT5 anymore. One would have to move to ROOT6 and the corresponding Pluto version at the same time, dropping support for ROOT5 and the original Pluto version.
+Yes. ROOT6 is supported as well as ROOT5. One thing you have to be careful with is which Pluto version you use. If you use ROOT6, you have to use a migrated Pluto6 version which can be found here: https://github.com/A2-Collaboration/gsi-pluto/tree/pluto6
+
+There's currently a bug in ROOT6 which affects storing own classes, even derived from ROOT classes, nested in a STL container in a tree, like `std::vector<ant::TSimpleParticle>`. If yuo try to do something like this, you might get weird errors starting with `Fatal in <TBranchElement::InitializeOffsets>: ...` by Ant. This bus is known and reported here: ROOT-9450. If you get those errors, try to avoid nesting the objects in a container and store them individually instead as long as the bug is not fixed.
 
 ## Why is Ant not multi-threaded?
 Ant works singe-threaded by design. Writing multi-threaded programs that work correctly and reliably is orders of magnitude more complicated then the single-threaded approach.
