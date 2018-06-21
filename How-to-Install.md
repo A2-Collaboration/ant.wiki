@@ -59,10 +59,10 @@ Then source the setup script of root. It will set up the environment variables.
 You should add this line to your `~/.bashrc` to automatically set stuff up when you launch a shell.
 
 # Install APLCON with C++ Wrapper
-[APLCONpp](https://github.com/A2-Collaboration-dev/APLCONpp) is a C++11 wrapper for constrained least square fitter in Fortran by Volker Blobel. The easiest way is to place APLCONpp into the same folder as Ant. That way cmake will definitely find it later. Just also put it into the opt folder together with everything else.
+[APLCONpp](https://github.com/A2-Collaboration/APLCONpp) is a C++11 wrapper for constrained least square fitter in Fortran by Volker Blobel. The easiest way is to place APLCONpp into the same folder as Ant. That way cmake will definitely find it later. Just also put it into the opt folder together with everything else.
 
     cd ~/opt
-    git clone https://github.com/A2-Collaboration-dev/APLCONpp.git
+    git clone https://github.com/A2-Collaboration/APLCONpp.git
 
 Then create a build directory inside of it and build:
 
@@ -93,11 +93,11 @@ Go to the place you want to place your Ant installation.
 As mentioned above, the installation works best when the APLCONpp and ant folder reside in the same directory.
 Then clone the repository. If you plan to contribute and push your changes to the repository you might want to use the ssh-URL instead of the https:// one.
 
-    git clone https://github.com/A2-Collaboration-dev/ant.git
+    git clone https://github.com/A2-Collaboration/ant.git
 
 or
 
-    git@github.com:A2-Collaboration-dev/ant.git
+    git@github.com:A2-Collaboration/ant.git
 
 It is usually a good idea to have at least two build directories, one for a "release" build and one for "debug".
 For normal running of Ant the optimized "release" build is much faster. But for hunting down bugs and using the debugger a "debug" build is required.
