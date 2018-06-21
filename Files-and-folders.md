@@ -4,7 +4,7 @@
 
 This is only a short description of files and folders:
 
-* `ci/`: Contains continuous integration configuration for [Travis CI](https://travis-ci.org/A2-Collaboration-dev/ant) and [Codecov IO](https://codecov.io/github/A2-Collaboration-dev/ant)
+* `ci/`: Contains continuous integration configuration for [Travis CI](https://travis-ci.org/A2-Collaboration/ant) and [Codecov IO](https://codecov.io/github/A2-Collaboration/ant)
 * `cmake/`: Contains build configuration for [CMake](https://cmake.org/)
 * `database/`: Empty location of (calibration) databases. Everything is ignored inside this folder (do not git add anything to the source repository) except the `README.md`, which you should read.
 * `doc/`: Additional documentation files.
