@@ -35,9 +35,6 @@ For example:
 
 Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
 
-Note: After submitting jobs to the farm, you can see the status of your job and others by typing qstat into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
-`qstat | grep <your username>`
-
 # Order of Calibrations
 This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. 
 ## Time Offsets and PID Position
@@ -96,6 +93,115 @@ created for your calibrations.
 `git push -u origin master`
 
 # Example Calibrations (Before and After Iterations)
+This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you need to do more iterations.
+
+## Time Offsets and PID Position
+As seen below, you want the data in the time graphs to line up with x=0. The PID graph should line up in diagonals.
+### CB_Time
+**Before:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Time_1.png]]
+
+(1 iteration)
+
+**After:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Time_3.png]]
+
+(3 iterations)
+
+### PID_Time
+**Before:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_Time_1.png]]
+
+(1 iteration)
+
+**After:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_Time_5.png]]
+
+(5 iterations)
+
+### TAPS_Time
+**Before:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_Time_1.png]]
+
+(1 iteration)
+
+**After:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_Time_7.png]]
+
+(7 iterations)
+
+### TAPSVeto_Time
+**Before:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPSVeto_Time_1.png]]
+
+(1 iteration)
+
+**After:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPSVeto_Time_5.png]]
+
+(5 iterations)
+
+### Tagger_Time
+**Before:**
+
+
+**After:**
+
+
+### PID_PhiAngle
+**Before:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_PhiAngle_1.png]]
+
+(1 iteration)
+
+**After:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_PhiAngle_3.png]]
+
+(3 iterations)
+
+## Pedestals
+### PID_Energy
+
+### TAPS_Energy
+
+## Time Walk
+### CB_TimeWalk
+
+## Energy Relative Gains
+### CB_Energy
+**Before:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_5.png]]
+
+(5 iterations)
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_10.png]]
+
+(10 iterations)
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_15.png]]
+
+(15 iterations)
+
+**After:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_20.png]]
+
+(20 iterations)
+
+### TAPS_Energy
+
+### PID_Energy
 
 # Troubleshooting
 ## Fitting Histograms
@@ -106,6 +212,9 @@ If your data won't fit itself, try the following:
 * Scale the graph so that you can only see the peak in the data. Then hit **SetDefaults**(or the **d** key) and then **Fit**(or the **f** key).
 
 # Tips and Tricks
+## Checking Up on Submitted Jobs
+After submitting jobs to the farm, you can see the status of your job and others by typing `qstat` into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
+`qstat | grep <your username>`
 ## Speeding Up Histogram Fitting in the GUI
 To speed up the process of fitting histograms in the GUI after running Ant-calib (rather than having to click through every single one), try the following: 
 * Check the box near the top that says **AutoContinue**
