@@ -20,7 +20,14 @@ One set of Tagging efficiency files contains 5 files: A first background, a PARA
  The program Ant-makeTaggEff requires three files at one time: Both background files, and an active  beam file. The program takes the background data and subtracts it from the active beam files to provide an accurate Tagging Efficiency. Take the root files that were created from the previous step, and run the following over them: Ant-makeTaggEff –group <FIRST BACKGROUND FILE> <active beam file> <SECOND BACKGROUND FILE> -n -o <name of output file>.root
  Note that this command is run only 3 times; once for each active beam file. 
  # Creating the Plot 
- Open "root" from your terminal and open a TBrowser with the command "new TBrowser". Navigate to where the files were saved (likely in the same directory in which you were typing the commands). Find the three files in question select one. Open the histogram contained within that file. On the blank box with a drop down arrow, select the ”same” option, so that every subsequent histogram you plot will be plotted on the same canvas as the others. Open the other two histograms after selecting this option, and they will all be drawn on the same canvas. Note: Plotting Moeller first will format the y-axis such that it won’t in- clude the PARA and PERP plots. This can be fixed, however it is easiest to simply plot either PARA or PERP first. 
+ Open "root" from your terminal and open a TBrowser with the command "new TBrowser". Navigate to where the files were saved (likely in the same directory in which you were typing the commands). Find the three files in question select one. Open the histogram contained within that file. On the blank box with a drop down arrow, select the ”same” option, so that every subsequent histogram you plot will be plotted on the same canvas as the others. 
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Same%20Option.png]]
+Open the other two histograms after selecting this option, and they will all be drawn on the same canvas. Note: Plotting Moeller first will format the y-axis such that it won’t include the PARA and PERP plots. This can be fixed, however it is easiest to simply plot either PARA or PERP first. 
  Select the ”View” option at the top of the Root Object Browser window, and then select ”Editor”. Click on each different set of data, and change the line colour so that each set of data is distinguishable from one another.
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/View%20Editor.png]]
  
-Verify that the plots are not abnormal. This can be done by checking the Wiki for this particular beamtime, or asking someone who knows what a proper tagging efficiency looks like.
+Verify that the plots are not abnormal. A typical finished Tagging Efficiency is shown below, with PARA in red, PERP
+in blue, and Moeller in green.
+
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Coloring%20Data.png]]
+
