@@ -24,14 +24,44 @@ These are needed for the PID and PbWO4 and there are special pedestal runs colle
 1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
 Note: You may first want to look through the files and note down files that are not good and shouldn’t be included in this file.
 2. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. For example:
-3. To submit the jobs to the farm use the following commands:
+3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
 `AntSubmit −−tag ”<tag>” −−clean −−filelist <name of run path file list>.txt`
 For example:
 Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
 
 Note: After submitting jobs to the farm, you can see the status of your job and others by typing qstat into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
-qstat | grep <your username>
+`qstat | grep <your username>`
 
 # Uploading Calibrations to GITLab
+After running through all the beam files, reference this part of the guide for how to upload your work to GitLab for others to access.
 
 ## Setting Up GIT Repository with GITLab
+1. Create a directory outside of your ant directory and you can call it something like **ant_database**.
+2. Inside that directory you just created, initialize a GIT repository with the name of your current set up (ex. Setup_2018_05). This can be done with the following code:
+
+`git init <name of setup>` 
+
+Note: Your GIT repository should have the name as the setup you’ve
+created for your calibrations. 
+3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
+
+4. Click the + sign in the top righthand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public.
+5. Back in the terminal, type the following two lines of commands for a global setup (one at a time):
+
+`git config −−global user.name ”<your first name> <your last name>”`
+
+`git config −−global user.email ”<your KPH email>”`
+
+6. In your GIT repository (in the terminal) create a README file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
+
+`touch README.md`
+
+`git add README.md`
+
+`git commit -m ”<message>”`
+
+7. Still in your GIT repository (in the terminal) type the following two commands (one at a time):
+
+`git remote add origin <ssh link given on GITlab page>`
+
+`git push -u origin master`
