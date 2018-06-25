@@ -39,8 +39,16 @@ If the Tagger Time was not properly calibrated, then the Tagging Efficiency is n
 
 [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example%20Bad%20Moeller%20Plot.png]] [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/ProperMoeller.png]]
 
-If your Moeller plot looks like the first image, run the [Tagger Time Calibration](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate)
+If your Moeller plot looks like the first image, run the [Tagger Time Calibration](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate).
 
+
+**Error in Background file**
+The following image is a histogram displaying a calibration being ran without a proper Background 2 file, followed by what this histogram should look like when a proper Background 2 file is present. 
+
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/BG2%20Error.png]]
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Correct%20.png]]
+
+There is no fix to this problem, however if you come across an incorrect looking plot when going to edit them, this may be why. 
 
 
 
