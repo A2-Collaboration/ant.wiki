@@ -1,28 +1,25 @@
 # Introduction
-A typical tagging efficiency needs three files
-- BG1 : first background run
-- RUN : tagging efficiency run, with low current on pb glass
-- BG2 : second background run
 
-Tagging efficiencies are processed in two steps...
+Before commencing a Tagging Efficiency, ensure that the Tagger Time has been callibrated. If you are unsure on how to do this, see the guide here. 
+Some preliminary steps are listed here to make things simpler: 
+- Create a symbolic link to the run data files within your own Ant directory so that you don't need to type out the path to the run files each time. Example: ln -s /local/raid0/A2/rundata/2018-05_Pi0_TFF/ . 
+- Open an E-Log window in your internet browser and search for "TaggEff" in the subject search bar.
+# Running the Physics class
+One set of Tagging efficiency files contains 5 files: A first background, a PARA (parallel po- larization), a PERP (perpendicular polarization), a Moeller, and a second background file. The first and second background files are taken without any beam present whatsoever, while the PARA, PERP, and Moeller files are taken with a very low current beam incident on a block of lead glass. A set can be distinguished by obersving a first background, 3 of the beam files above it, and then a second background appearing one afte the other in the E-Log. 
+ Verify the files in the E-Log you wish to process are in the directory of all run files. (to check ls <directory of rundata>). Over each file, run the following code : ” Ant -i <directory of data files>/<desired file> - p ProcessTaggEff -s <current setup> -o <name of output file>.root Note: Name your output files accordingly (i.e if you run this command over a PARA file, call the output file something like ”PARA-18.root”.)
+ The letters before a file/physics class are defined as follows:
+ - "-i" Input file
+ - "-p" Physics class being ran over the input file
+ - "-s" The detector setup used in the hall during the time this data was taken
+ - "-o" The name of the output file (note the user is free to specify this)
+ Once this command has been run over each of the five files in the Tagging Efficiency set, it is time to run the actual Tagging Efficiency program over the files.
+ # Running the Program 
+ The program Ant-makeTaggEff requires three files at one time: Both background files, and an active  beam file. The program takes the background data and subtracts it from the active beam files to provide an accurate Tagging Efficiency. Take the root files that were created from the previous step, and run the following over them: Ant-makeTaggEff –group <FIRST BACKGROUND FILE> <active beam file> <SECOND BACKGROUND FILE> -n -o <name of output file>.root
+ Note that this command is run only 3 times; once for each active beam file. 
+ # Creating the Plot 
+ Open "root" from your terminal and open a TBrowser with the command "new TBrowser". Navigate to where the files were saved (likely in the same directory in which you were typing the commands). Find the three files in question select one. Open the histogram contained within that file. On the blank box with a drop down arrow, select the ”same” option, so that every subsequent histogram you plot will be plotted on the same canvas as the others. Open the other two histograms after selecting this option, and they will all be drawn on the same canvas. Note: Plotting Moeller first will format the y-axis such that it won’t in- clude the PARA and PERP plots. This can be fixed, however it is easiest to simply plot either PARA or PERP first. 
+ Select the ”View” option at the top of the Root Object Browser window, and then select ”Editor”. Click on each different set of data, and change the line colour so that each set of data is distinguishable from one another.
+ 
+Verify that the plots are not abnormal. This can be done by checking the Wiki for this particular beamtime, or asking someone who knows what a proper tagging efficiency looks like.
 
-**(1) A physics class - ProcessTaggEff**   
-Run Ant over each tagging efficiency file (BG1, RUN, and BG2) with the physics class ProcessTaggEff
-
-**(2) A program - Ant-makeTaggEff**   
-Run the program Ant-makeTaggEff, providing the three taggeff files (BG1, RUN, and BG2). Files can be provided in three ways:
-
-- **use option `--csv`** and provide a CSV (comma separated values) file with the format <BG1, RUN, BG2>
-In this case, a database entry will be made for each taggeff result
-
-- **use option `--csv-mean`** and provide a CSV (comma separated values) file with the format <BG1, RUN, BG2>
-In this case, a single database entry will be made as the average of taggeff results
-
-- use option `--group` and provide the files on the command line
-
-- Option `-n`, or `--nostore` forces no write to the database
-
-
-
-# Tagging Efficiencies for a new Setup
-Add Start date (TID) to the file `progs/Ant-makeTaggEff.cc`
+ 
