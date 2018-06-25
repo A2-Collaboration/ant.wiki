@@ -1,6 +1,6 @@
 # Introduction
 
-Before commencing a Tagging Efficiency, ensure that the Tagger Time has been calibrated. If you are unsure on how to do this, see the guide here. 
+Before commencing a Tagging Efficiency, ensure that the Tagger Time has been calibrated. If you are unsure on how to do this, see the guide [here](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate). 
 Some preliminary steps are listed here to make things simpler: 
 - Create a symbolic link to the run data files within your own Ant directory so that you don't need to type out the path to the run files each time. Example: ln -s /local/raid0/A2/rundata/2018-05_Pi0_TFF/ . 
 - Open an E-Log window in your internet browser and search for "TaggEff" in the subject search bar.
