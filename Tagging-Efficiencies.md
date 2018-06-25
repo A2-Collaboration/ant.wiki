@@ -33,12 +33,13 @@ in blue, and Moeller in green.
 
 [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Coloring%20Data.png]]
 
-#Possible Errors 
+# Possible Errors 
 **Tagger Time not Calibrated**
-If the Tagger Time was not properly calibrated, then the Tagging Efficiency is not valid. 
+If the Tagger Time was not properly calibrated, then the Tagging Efficiency is not valid. The first image is a Moeller plot generated without the Tagger Time calibration having first been run. The second is a proper Moeller plot. 
 
-[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example%20Bad%20Moeller%20Plot.png]] [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Selecting%20Histograms.png]]
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example%20Bad%20Moeller%20Plot.png]] [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/ProperMoeller.png]]
 
+If your Moeller plot looks like the first image, run the [Tagger Time Calibration](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate)
 
 
 
