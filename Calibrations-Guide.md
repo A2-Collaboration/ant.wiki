@@ -1,11 +1,11 @@
 # Table of Contents
-1. Making a Setup
-2. Submitting Jobs to the Farm
-3. Order of Calibrations
-4. Uploading Calibrations to GITLab
-5. Example Calibrations (Before and After Iterations)
-6. Troubleshooting
-7. Tips and Tricks
+1. [Making a Setup](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#making-a-setup)
+2. [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm)
+3. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
+4. [Uploading Calibrations to GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#uploading-calibrations-to-gitlab)
+5. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
+6. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
+7. [Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#tips-and-tricks)
 
 # Making a Setup
 This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
