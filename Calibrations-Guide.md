@@ -1,7 +1,12 @@
+This guide outlines how to create a new setup for a beam time, the order in which calibrations should be done, how to submit jobs to the farm, and how to upload them the GITLab for the use of others. At the bottom of the page you will also find a section on troubleshooting and a checklist (order in which to complete tasks.)
+
 # Making a Setup
+This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
+
+
 
 # Order of Calibrations
-This section outlines the order in which calibrations should be completed, and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together.
+This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. 
 ## Time Offsets and PID Position
 * CB_Time
 * PID_Time
@@ -65,3 +70,7 @@ created for your calibrations.
 `git remote add origin <ssh link given on GITlab page>`
 
 `git push -u origin master`
+
+# Troubleshooting
+
+# Checklist
