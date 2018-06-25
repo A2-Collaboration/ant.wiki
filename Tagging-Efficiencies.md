@@ -1,4 +1,4 @@
-# Introduction
+``# Introduction
 
 Before commencing a Tagging Efficiency, ensure that the Tagger Time has been calibrated. If you are unsure on how to do this, see the guide [here](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate). 
 Some preliminary steps are listed here to make things simpler: 
@@ -9,7 +9,7 @@ One set of Tagging efficiency files contains 5 files: A first background, a PARA
 
 [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example2.png]]
 
- Verify the files in the E-Log you wish to process are in the directory of all run files. (to check ls <directory of rundata>). Over each file, run the following code : ” Ant -i <directory of data files>/<desired file> - p ProcessTaggEff -s <current setup> -o <name of output file>.root Note: Name your output files accordingly (i.e if you run this command over a PARA file, call the output file something like "PARA-18.root".)
+ Verify the files in the E-Log you wish to process are in the directory of all run files. (to check ls <directory of rundata>). Over each file, run the following code : ” Ant -i  `directory of data files`/`desired file` - p ProcessTaggEff -s `current setup` -o `name of output file`.root Note: Name your output files accordingly (i.e if you run this command over a PARA file, call the output file something like "PARA-18.root".)
  The letters before a file/physics class are defined as follows:
  - "-i" Input file
  - "-p" Physics class being ran over the input file
