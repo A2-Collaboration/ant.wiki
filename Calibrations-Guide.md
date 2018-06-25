@@ -1,9 +1,26 @@
-This guide outlines how to create a new setup for a beam time, the order in which calibrations should be done, how to submit jobs to the farm, and how to upload them the GITLab for the use of others. At the bottom of the page you will also find a section on troubleshooting and a checklist (order in which to complete tasks.)
+# Table of Page Contents
+
+
 
 # Making a Setup
 This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
 
+1. Navigate to **ant/src/expconfig/setups**. Copy the last setup file and rename the copy to represent the current setup.
+2. Open up the newly created setup file using a text editor. Replace comments of the last setup with the current setup, comment out flags for BadTDC (to be filled it later), and change the time stamp to that of the current beamtime’s start and end dates.
+3. In your **ant** directory, create a **build** folder and **cd** into it. Type `cmake ..` and then `make` to compile.
+Note: This must be done everytime the setup file is changed.
 
+# Submitting Jobs to the Farm
+1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
+Note: You may first want to look through the files and note down files that are not good and shouldn’t be included in this file.
+2. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see next section on the page for the order in which calibrations should be done.) For example:
+3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
+`AntSubmit −−tag ”<tag>” −−clean −−filelist <name of run path file list>.txt`
+For example:
+Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
+
+Note: After submitting jobs to the farm, you can see the status of your job and others by typing qstat into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
+`qstat | grep <your username>`
 
 # Order of Calibrations
 This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. 
@@ -24,18 +41,6 @@ These are needed for the PID and PbWO4 and there are special pedestal runs colle
 
 ## Time Walk
 ## Energy Relative Gains
-
-# Submitting Jobs to the Farm
-1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
-Note: You may first want to look through the files and note down files that are not good and shouldn’t be included in this file.
-2. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. For example:
-3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
-`AntSubmit −−tag ”<tag>” −−clean −−filelist <name of run path file list>.txt`
-For example:
-Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
-
-Note: After submitting jobs to the farm, you can see the status of your job and others by typing qstat into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
-`qstat | grep <your username>`
 
 # Uploading Calibrations to GITLab
 After running through all the beam files, reference this part of the guide for how to upload your work to GitLab for others to access.
@@ -72,5 +77,3 @@ created for your calibrations.
 `git push -u origin master`
 
 # Troubleshooting
-
-# Checklist
