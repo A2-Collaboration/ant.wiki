@@ -9,7 +9,7 @@ One set of Tagging efficiency files contains 5 files: A first background, a PARA
 
 [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example2.png]]
 
- Verify the files in the E-Log you wish to process are in the directory of all run files. (to check ls <directory of rundata>). Over each file, run the following code : ” `Ant -i  <directory of data files>/<desired file> -p ProcessTaggEff -s <current setup> -o <name of output file>.root` Note: Name your output files accordingly (i.e if you run this command over a PARA file, call the output file something like "PARA-18.root".)
+ Verify the files in the E-Log you wish to process are in the directory of all run files. (to check ls <directory of rundata>). Over each file, run the following code 💯  `Ant -i  <directory of data files>/<desired file> -p ProcessTaggEff -s <current setup> -o <name of output file>.root` Note: Name your output files accordingly (i.e if you run this command over a PARA file, call the output file something like "PARA-18.root".)
  The letters before a file/physics class are defined as follows:
  - "-i" Input file
  - "-p" Physics class being ran over the input file
@@ -17,7 +17,7 @@ One set of Tagging efficiency files contains 5 files: A first background, a PARA
  - "-o" The name of the output file (note the user is free to specify this)
  Once this command has been run over each of the five files in the Tagging Efficiency set, it is time to run the actual Tagging Efficiency program over the files.
  # Running the Program 
- The program Ant-makeTaggEff requires three files at one time: Both background files, and an active  beam file. The program takes the background data and subtracts it from the active beam files to provide an accurate Tagging Efficiency. Take the root files that were created from the previous step, and run the following over them: Ant-makeTaggEff –group <FIRST BACKGROUND FILE> <active beam file> <SECOND BACKGROUND FILE> -n -o <name of output file>.root
+ The program Ant-makeTaggEff requires three files at one time: Both background files, and an active  beam file. The program takes the background data and subtracts it from the active beam files to provide an accurate Tagging Efficiency. Take the root files that were created from the previous step, and run the following over them: `Ant-makeTaggEff –group <FIRST BACKGROUND FILE> <active beam file> <SECOND BACKGROUND FILE> -n -o <name of output file>.root`
  Note that this command is run only 3 times; once for each active beam file. 
  # Creating the Plot 
  Open "root" from your terminal and open a TBrowser with the command "new TBrowser". Navigate to where the files were saved (likely in the same directory in which you were typing the commands). Find the three files in question select one. Open the histogram contained within that file. On the blank box with a drop down arrow, select the ”same” option, so that every subsequent histogram you plot will be plotted on the same canvas as the others. 
