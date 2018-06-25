@@ -25,6 +25,7 @@ One set of Tagging efficiency files contains 5 files: A first background, a PARA
 
 Open the other two histograms after selecting this option, and they will all be drawn on the same canvas. Note: Plotting Moeller first will format the y-axis such that it won’t include the PARA and PERP plots. This can be fixed, however it is easiest to simply plot either PARA or PERP first. 
  Select the ”View” option at the top of the Root Object Browser window, and then select ”Editor”. Click on each different set of data, and change the line colour so that each set of data is distinguishable from one another.
+
 [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/View%20Editor.png]]
  
 Verify that the plots are not abnormal. A typical finished Tagging Efficiency is shown below, with PARA in red, PERP
