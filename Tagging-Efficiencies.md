@@ -1,4 +1,4 @@
-``# Introduction
+# Introduction
 
 Before commencing a Tagging Efficiency, ensure that the Tagger Time has been calibrated. If you are unsure on how to do this, see the guide [here](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate). 
 Some preliminary steps are listed here to make things simpler: 
@@ -32,4 +32,16 @@ Verify that the plots are not abnormal. A typical finished Tagging Efficiency is
 in blue, and Moeller in green.
 
 [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Coloring%20Data.png]]
+
+#Possible Errors 
+**Tagger Time not Calibrated**
+If the Tagger Time was not properly calibrated, then the Tagging Efficiency is not valid. 
+
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example%20Bad%20Moeller%20Plot.png]] [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Selecting%20Histograms.png]]
+
+
+
+
+
+
 
