@@ -5,9 +5,9 @@ Some preliminary steps are listed here to make things simpler:
 - Create a symbolic link to the run data files within your own Ant directory so that you don't need to type out the path to the run files each time. Example: ln -s /local/raid0/A2/rundata/2018-05_Pi0_TFF/ . 
 - Open an E-Log window in your internet browser and search for "TaggEff" in the subject search bar.
 # Running the Physics class
-One set of Tagging efficiency files contains 5 files: A first background, a PARA (parallel polarization), a PERP (perpendicular polarization), a Moeller, and a second background file. The first and second background files are taken without any beam present whatsoever, while the PARA, PERP, and Moeller files are taken with a very low current beam incident on a block of lead glass. A set can be distinguished by observing a first background, 3 of the beam files above it, and then a second background appearing one after the other in the E-Log. 
+One set of Tagging efficiency files contains 5 files: A first background, a PARA (parallel polarization), a PERP (perpendicular polarization), a Moeller, and a second background file. The first and second background files are taken without any beam present whatsoever, while the PARA, PERP, and Moeller files are taken with a very low current beam incident on a block of lead glass. A set can be distinguished by observing a first background, 3 of the beam files above it, and then a second background appearing one after the other in the E-Log, as seen in the image below. 
 
-![Image][[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example2.png]]
+[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example2.png]]
 
  Verify the files in the E-Log you wish to process are in the directory of all run files. (to check ls <directory of rundata>). Over each file, run the following code : ” Ant -i <directory of data files>/<desired file> - p ProcessTaggEff -s <current setup> -o <name of output file>.root Note: Name your output files accordingly (i.e if you run this command over a PARA file, call the output file something like "PARA-18.root".)
  The letters before a file/physics class are defined as follows:
