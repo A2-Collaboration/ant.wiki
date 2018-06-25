@@ -1,6 +1,11 @@
-# Table of Page Contents
-
-
+# Table of Contents
+1. Making a Setup
+2. Submitting Jobs to the Farm
+3. Order of Calibrations
+4. Uploading Calibrations to GITLab
+5. Example Calibrations (Before and After Iterations)
+6. Troubleshooting
+7. Tips and Tricks
 
 # Making a Setup
 This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
@@ -76,4 +81,20 @@ created for your calibrations.
 
 `git push -u origin master`
 
+# Example Calibrations (Before and After Iterations)
+
 # Troubleshooting
+## Fitting Histograms
+If your data won't fit itself, try the following:
+* Hit **SetDefaults**(or the **d** key) and then **Fit**(or the **f** key). Note: you may have to try this a couple times for it to work.
+* Align the blue x0 line with the peak of the data. Then hit **Fit**(or the **f** key).
+* Slide the max and min lines to be closer to the peak of the data. Then hit **Fit**(or the **f** key).
+* Scale the graph so that you can only see the peak in the data. Then hit **SetDefaults**(or the **d** key) and then **Fit**(or the **f** key).
+
+# Tips and Tricks
+## Speeding Up Histogram Fitting in the GUI
+To speed up the process of fitting histograms in the GUI after running Ant-calib (rather than having to click through every single one), try the following: 
+* Check the box near the top that says **AutoContinue**
+* Uncheck the box in the upper right corner the says **Show each fit**
+* Increase the Chi2/NDF limit to something more appropriate for the run
+* Check the box that says **Ignore prev fit params**
