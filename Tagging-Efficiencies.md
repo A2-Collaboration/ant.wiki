@@ -1,4 +1,4 @@
-# Introduction
+![](![h](Tagging-Efficiency-Images/Example2.png))# Introduction
 
 Before commencing a Tagging Efficiency, ensure that the Tagger Time has been calibrated. If you are unsure on how to do this, see the guide [here](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate). 
 Some preliminary steps are listed here to make things simpler: 
