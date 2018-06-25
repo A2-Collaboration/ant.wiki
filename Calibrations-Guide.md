@@ -17,11 +17,22 @@ Note: This must be done everytime the setup file is changed.
 
 # Submitting Jobs to the Farm
 1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Run_Files_List.png]]
+
 Note: You may first want to look through the files and note down files that are not good and shouldn’t be included in this file.
 2. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see next section on the page for the order in which calibrations should be done.) For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Antrc.png]]
+
 3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
+
 `AntSubmit −−tag ”<tag>” −−clean −−filelist <name of run path file list>.txt`
+
 For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/AntSubmit.png]]
+
 Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
 
 Note: After submitting jobs to the farm, you can see the status of your job and others by typing qstat into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
@@ -60,7 +71,10 @@ Note: Your GIT repository should have the name as the setup you’ve
 created for your calibrations. 
 3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
 
-4. Click the + sign in the top righthand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public.
+4. Click the + sign in the top righthand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public. For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/GITLab_New_Project.png]]
+
 5. Back in the terminal, type the following two lines of commands for a global setup (one at a time):
 
 `git config −−global user.name ”<your first name> <your last name>”`
