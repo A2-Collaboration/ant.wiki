@@ -1,6 +1,6 @@
 # Introduction
 
-Before commencing a Tagging Efficiency, ensure that the Tagger Time has been calibrated. If you are unsure on how to do this, see the guide [here](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate). 
+Before commencing a Tagging Efficiency, ensure that the Tagger Time has been calibrated. If you are unsure on how to do this, see the guide [here](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide). 
 Some preliminary steps are listed here to make things simpler: 
 - Create a symbolic link to the run data files within your own Ant directory so that you don't need to type out the path to the run files each time. Example: `ln -s /local/raid0/A2/rundata/2018-05_Pi0_TFF/` . 
 - Open an E-Log window in your internet browser and search for "TaggEff" in the subject search bar.
@@ -39,7 +39,7 @@ If the Tagger Time was not properly calibrated, then the Tagging Efficiency is n
 
 [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example%20Bad%20Moeller%20Plot.png]] [[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/ProperMoeller.png]]
 
-If your Moeller plot looks like the first image, run the [Tagger Time Calibration](https://github.com/A2-Collaboration/ant/wiki/How-to-calibrate).
+If your Moeller plot looks like the first image, run the [Tagger Time Calibration](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide).
 
 
 **Error in Background file**
