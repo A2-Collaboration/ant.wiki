@@ -54,6 +54,9 @@ These are needed for the PID and PbWO4 and there are special pedestal runs colle
 * TAPS_Energy
 
 ## Time Walk
+The time walk calibration should be performed on the first twenty files, then one should do an additional CB_Time calibration, and finally, one more time walk calibration on all data files.
+* CB_TimeWalk
+
 ## Energy Relative Gains
 
 # Uploading Calibrations to GITLab
@@ -65,7 +68,7 @@ After running through all the beam files, reference this part of the guide for h
 
 `git init <name of setup>` 
 
-Note: Your GIT repository should have the name as the setup you’ve
+Note: Your GIT repository should have the same name as the setup you’ve
 created for your calibrations. 
 3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
 
