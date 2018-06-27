@@ -1,11 +1,12 @@
 # Table of Contents
 1. [Making a Setup](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#making-a-setup)
-2. [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm)
-3. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
-4. [Uploading Calibrations to GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#uploading-calibrations-to-gitlab)
-5. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
-6. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
-7. [Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#tips-and-tricks)
+2. [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab)
+3. [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm)
+4. [Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrations)
+5. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
+6. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
+7. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
+8. [Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#tips-and-tricks)
 
 # Making a Setup
 This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
@@ -15,54 +16,7 @@ This section outlines how to create the setup file for the new beam time. For de
 3. In your **ant** directory, create a **build** folder and **cd** into it. Type `cmake ..` and then `make` to compile.
 Note: This must be done everytime the setup file is changed.
 
-# Submitting Jobs to the Farm
-1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
-
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Run_Files_List.png]]
-
-Note: You may first want to look through the files and note down files that are not good and shouldn’t be included in this file.
-
-2. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see next section on the page for the order in which calibrations should be done.) For example:
-
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Antrc.png]]
-
-3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
-
-`AntSubmit −−tag ”<tag>” −−clean −−filelist <name of run path file list>.txt`
-
-For example:
-
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/AntSubmit.png]]
-
-Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
-
-# Order of Calibrations
-This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. 
-## Time Offsets and PID Position
-* CB_Time
-* PID_Time
-* TAPS_Time
-* TAPSVeto_Time
-* Tagger_Time
-* PID_PhiAngle
-
-Note: During the time calibrations, note down bad channels and later mark them as BadTDC in the setup file.
-
-## Pedestals
-These are needed for the PID and PbWO4 and there are special pedestal runs collected. Set DisableThresholds=1 in your Antrc file and DefaultThresholds=0 (this only works if there’s no previous thresholds in the calibration.)
-* PID_Energy
-* TAPS_Energy
-
-## Time Walk
-The time walk calibration should be performed on the first twenty files, then one should do an additional CB_Time calibration, and finally, one more time walk calibration on all data files.
-* CB_TimeWalk
-
-## Energy Relative Gains
-
-# Uploading Calibrations to GITLab
-After running through all the beam files, reference this part of the guide for how to upload your work to GitLab for others to access.
-
-## Setting Up GIT Repository with GITLab
+# Setting Up GIT Repository with GITLab
 1. Create a directory outside of your ant directory and you can call it something like **ant_database**.
 2. Inside that directory you just created, initialize a GIT repository with the name of your current set up (ex. Setup_2018_05). This can be done with the following code:
 
@@ -95,6 +49,67 @@ created for your calibrations.
 `git remote add origin <ssh link given on GITlab page>`
 
 `git push -u origin master`
+
+# Submitting Jobs to the Farm
+1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Run_Files_List.png]]
+
+Note: You may first want to look through the files and note down files that are not good and shouldn’t be included in this file.
+
+2. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see next section on the page for the order in which calibrations should be done.) For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Antrc.png]]
+
+3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
+
+`AntSubmit −−tag ”<tag>” −−filelist <name of run path file list>.txt`
+
+For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/AntSubmit.png]]
+
+Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
+
+# Calibrations
+Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations.
+
+## Running Calibrations
+1. Move into your **root** directory from where you submitted the jobs to the farm. This directory is created for you when you submit jobs to the farm, and holds all the root files.
+2. Run the following code:
+
+`Ant-calib -s <name of current setup> -c <calibration class> *.root --default`
+
+3. In the GUI that pops up, you’ll want to make sure all the channel graphs are fitted. If a channel is fitted like so:
+then hit **Next**(or the **n** key) to move to the next graph. If it is not fitted, see the section [Fitting Histograms](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#fitting-histograms) for how to fit histograms before moving on to the next graph. If there is no data or something unexpected/strange, make a note of it and the channel. Once you go through all of the channels, you can hit **Finish Slice**(or the space bar) to finish the calibration. A bunch of black dots will appear, and if the calibration is well done, they will form a fairly straight line.
+
+## Committing Calibrations
+After every calibration, you must commit to the GIT directory you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
+
+# Order of Calibrations
+This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. 
+## 1. Time Offsets and PID Position
+* CB_Time
+* PID_Time
+* TAPS_Time
+* TAPSVeto_Time
+* Tagger_Time
+* PID_PhiAngle
+
+Note: During the time calibrations, note down bad channels and later mark them as BadTDC in the setup file.
+
+## 2. Pedestals
+These are needed for the PID and PbWO4 and there are special pedestal runs collected. Set DisableThresholds=1 in your Antrc file and DefaultThresholds=0 (this only works if there’s no previous thresholds in the calibration.)
+* PID_Energy
+* TAPS_Energy
+
+## 3. Time Walk
+The time walk calibration should be performed on the first twenty files, then one should do an additional CB_Time calibration, and finally, one more time walk calibration on all data files.
+* CB_TimeWalk
+
+## 4. Energy Relative Gains
+
+
 
 # Example Calibrations (Before and After Iterations)
 This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you need to do more iterations.
