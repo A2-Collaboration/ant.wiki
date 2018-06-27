@@ -2,7 +2,7 @@
 1. [Making a Setup](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#making-a-setup)
 2. [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab)
 3. [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm)
-4. [Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrations)
+4. [Calibrating](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrating)
 5. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
 6. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
 7. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
@@ -63,7 +63,7 @@ Note: You may first want to look through the files and note down files that are 
 
 3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
 
-`AntSubmit −−tag ”<tag>” −−filelist <name of run path file list>.txt`
+`AntSubmit −−tag ”<tag>” --clean −−filelist <name of run path file list>.txt`
 
 For example:
 
@@ -71,8 +71,8 @@ For example:
 
 Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
 
-# Calibrations
-Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations.
+# Calibrating
+Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations. Each calibration corresponding to the physics classes you specified in your **Antrc** must be run and then committed before moving to the next. Once all are run and committed once, submit to the farm for the next iteration. After several iterations, change your Antrc file and repeat for the next set of calibrations (see [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) for examples of how calibrations should look when they've been iterated enough.) For example, you would calibrate CB Time, commit the new CB_Time calibration file, calibrate and commit PID Time, and so on for all those in the first step in the [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations), and then re-sbumit to the farm. After several iterations, you would repeat this process for the pedestal calibrations.
 
 ## Running Calibrations
 1. Move into your **root** directory from where you submitted the jobs to the farm. This directory is created for you when you submit jobs to the farm, and holds all the root files.
@@ -85,6 +85,16 @@ then hit **Next**(or the **n** key) to move to the next graph. If it is not fitt
 
 ## Committing Calibrations
 After every calibration, you must commit to the GIT directory you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
+1. Navigate to your GIT repository in the terminal. It should contain a directory called **calibration**, and likely a **README.md** file.
+2. Use the following lines of commands (one at a time) to add the new calibration, commit it, and push it to your GIT repository online:
+
+`git add <name of files you've changed>` or 'git add *'
+
+`git commit -m <message about what you've changed/added>`
+
+`git push origin master`
+
+Note: Use the command `git status` to check if you have a clean, working tree; if not, you may have missed something you need to commit. Ant-calib will complain if your repository is dirty.
 
 # Order of Calibrations
 This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. 
@@ -112,7 +122,7 @@ The time walk calibration should be performed on the first twenty files, then on
 
 
 # Example Calibrations (Before and After Iterations)
-This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you need to do more iterations.
+This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you need to do more iterations. To view your histograms and compare with those below, start root and then type `new TBrowser`.
 
 ## Time Offsets and PID Position
 As seen below, you want the data in the time graphs to line up with x=0. The PID graph should line up in diagonals.
