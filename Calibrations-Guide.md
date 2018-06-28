@@ -22,6 +22,10 @@ Note: This must be done everytime the setup file is changed.
 
 `git init <name of setup>` 
 
+For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_init.png]]
+
 Note: Your GIT repository should have the same name as the setup you’ve
 created for your calibrations. 
 3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
@@ -36,6 +40,10 @@ created for your calibrations.
 
 `git config −−global user.email ”<your KPH email>”`
 
+For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git%20config.png]]
+
 6. In your GIT repository (in the terminal) create a README file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
 
 `touch README.md`
@@ -44,11 +52,24 @@ created for your calibrations.
 
 `git commit -m ”<message>”`
 
+For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/touch_README.png]]
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_add_README.png]]
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_first_commit.png]]
+
 7. Still in your GIT repository (in the terminal) type the following two commands (one at a time):
 
 `git remote add origin <ssh link given on GITlab page>`
 
 `git push -u origin master`
+
+For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_remote_add_origin.png]]
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_push.png]]
+
+Note: Use the ssh link, not the https link. You may need to make an ssh key to complete this step.
 
 # Submitting Jobs to the Farm
 1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
@@ -80,6 +101,10 @@ Once the farm has finished the job you've submitted, reference this section for 
 
 `Ant-calib -s <name of current setup> -c <calibration class> *.root --default`
 
+For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Ant-calib_CB_Time_*.png]]
+
 3. In the GUI that pops up, you’ll want to make sure all the channel graphs are fitted. If a channel is fitted like so:
 then hit **Next**(or the **n** key) to move to the next graph. If it is not fitted, see the section [Fitting Histograms](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#fitting-histograms) for how to fit histograms before moving on to the next graph. If there is no data or something unexpected/strange, make a note of it and the channel. Once you go through all of the channels, you can hit **Finish Slice**(or the space bar) to finish the calibration. A bunch of black dots will appear, and if the calibration is well done, they will form a fairly straight line.
 
@@ -88,11 +113,17 @@ After every calibration, you must commit to the GIT directory you created for th
 1. Navigate to your GIT repository in the terminal. It should contain a directory called **calibration**, and likely a **README.md** file.
 2. Use the following lines of commands (one at a time) to add the new calibration, commit it, and push it to your GIT repository online:
 
-`git add <name of files you've changed>` or 'git add *'
+`git add <name of files you've changed>` or `git add *`
 
 `git commit -m <message about what you've changed/added>`
 
 `git push origin master`
+
+For example:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_add_*.png]]
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_commit_CB_Time_calibration.png]]
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_push.png]]
 
 Note: Use the command `git status` to check if you have a clean, working tree; if not, you may have missed something you need to commit. Ant-calib will complain if your repository is dirty.
 
