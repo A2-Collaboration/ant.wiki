@@ -17,6 +17,19 @@ This section outlines how to create the setup file for the new beam time. For de
 Note: This must be done everytime the setup file is changed.
 
 # Setting Up GIT Repository with GITLab
+## Generating an SSH Key
+To be able to push and pull from GITLab with your new repository, you'll need to generate an SSH key, as outlined in this section.
+1. In your home directory, type `ssh-keygen -t rsa`. When asked to enter a file in which to save the key, simply hit the **enter** key (to save it in your home directory.) At the prompt, enter the password you wish to use. Note: Do NOT forget this password - there is no way of later changing or retrieving it.
+
+2. Use the command `cat .ssh/id_rsa.pub` to print the key to the terminal. Copy this text, which starts with **ssh-rsa**.
+
+3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
+
+4. Click **Profile settings** in the top right corner. In the menu on the lefthand side, select **SSH Keys**. Then click **Add SSH Key** in the top right.
+
+5. Give your key a title and paste the key you copied from the terminal into the text box labeled **Key**. Click **Add key**.
+
+## Initializing Repository
 1. Create a directory outside of your ant directory and you can call it something like **ant_database**.
 2. Inside that directory you just created, initialize a GIT repository with the name of your current set up (ex. Setup_2018_05). This can be done with the following code:
 
@@ -69,7 +82,7 @@ For example:
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_remote_add_origin.png]]
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_push.png]]
 
-Note: Use the ssh link, not the https link. You may need to make an ssh key to complete this step.
+Note: Use the ssh link, not the https link.
 
 # Submitting Jobs to the Farm
 1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
