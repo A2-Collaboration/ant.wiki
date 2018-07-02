@@ -118,8 +118,18 @@ For example:
 
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Ant-calib_CB_Time_*.png]]
 
-3. In the GUI that pops up, you’ll want to make sure all the channel graphs are fitted. If a channel is fitted like so:
-then hit **Next**(or the **n** key) to move to the next graph. If it is not fitted, see the section [Fitting Histograms](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#fitting-histograms) for how to fit histograms before moving on to the next graph. If there is no data or something unexpected/strange, make a note of it and the channel. Once you go through all of the channels, you can hit **Finish Slice**(or the space bar) to finish the calibration. A bunch of black dots will appear, and if the calibration is well done, they will form a fairly straight line.
+3. In the GUI that pops up, you’ll want to make sure all the channel graphs are fitted. If a channel is fitted like the following examples:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_fit.png]]
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_fit.png]]
+
+then hit **Next**(or the **n** key) to move to the next graph. If it is not fitted, see the section [Fitting Histograms](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#fitting-histograms) for how to fit histograms before moving on to the next graph. If there is no data or something unexpected/strange, make a note of it and the channel. Once you go through all of the channels, you can hit **Finish Slice**(or the space bar) to finish the calibration. A bunch of black dots will appear, and if the calibration is well done, they will form a fairly straight line, like so:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPSVeto_black_dots.png]]
+
+Note: The PID Phi Angle calibration will not have a line of black dots, but rather a diagonal line of x's that should look like the following:
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_PhiAngle_Calib_3.png]]
 
 ## Committing Calibrations
 After every calibration, you must commit to the GIT directory you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
