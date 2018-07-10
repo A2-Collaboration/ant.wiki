@@ -163,9 +163,11 @@ This section outlines the order in which calibrations should be completed (after
 Note: During the time calibrations, note down bad channels and later mark them as BadTDC in the setup file.
 
 ## 2. Pedestals
-These are needed for the PID and PbWO4 and there are special pedestal runs collected. Set DisableThresholds=1 in your Antrc file and DefaultThresholds=0 (this only works if there’s no previous thresholds in the calibration.)
+These are needed for the PID and PbWO4 and there are special pedestal runs collected. Set DisableThresholds=1 and DisableTimecuts=1 in your Antrc file.
 * PID_Energy
 * TAPS_Energy
+
+Note: The calibration classes have different names than the physics classes for pedestals; they are PID_Energy_Pedestals and TAPS_Energy_Pedestals.
 
 ## 3. Time Walk
 The time walk calibration should be performed on the first twenty files, then one should do an additional CB_Time calibration, and finally, one more time walk calibration on all data files.
