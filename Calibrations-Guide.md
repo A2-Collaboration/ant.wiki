@@ -151,8 +151,9 @@ For example:
 Note: Use the command `git status` to check if you have a clean, working tree; if not, you may have missed something you need to commit. Ant-calib will complain if your repository is dirty.
 
 # Order of Calibrations
-This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. 
+This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. The setup can also be specified in the Antrc, although it may not need to be since the setup file should recognize the time the input files were taken.
 ## 1. Time Offsets and PID Position
+When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well.
 * CB_Time
 * PID_Time
 * TAPS_Time
@@ -163,14 +164,14 @@ This section outlines the order in which calibrations should be completed (after
 Note: During the time calibrations, note down bad channels and later mark them as BadTDC in the setup file.
 
 ## 2. Pedestals
-These are needed for the PID and PbWO4 and there are special pedestal runs collected. Set DisableThresholds=1 and DisableTimecuts=1 in your Antrc file.
+These are needed for the PID and PbWO4 and there are special pedestal runs collected. Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file.
 * PID_Energy
 * TAPS_Energy
 
-Note: The calibration classes have different names than the physics classes for pedestals; they are PID_Energy_Pedestals and TAPS_Energy_Pedestals.
+Note: The calibration classes have different names than the physics classes for pedestals; they are **PID_Energy_Pedestals** and **TAPS_Energy_Pedestals**.
 
 ## 3. Time Walk
-The time walk calibration should be performed on the first twenty files, then one should do an additional CB_Time calibration, and finally, one more time walk calibration on all data files.
+The time walk calibration should be performed on the first twenty files, then one should do an additional **CB_Time** calibration, and finally, one more time walk calibration on all data files. Include `-S DisableTimecuts=1' in your **Antrc** file.
 * CB_TimeWalk
 
 ## 4. Energy Relative Gains
@@ -291,6 +292,11 @@ As seen below, you want the data in the time graphs to line up with x=0. The PID
 ### PID_Energy
 
 # Troubleshooting
+## Submitting the Wrong Jobs
+If you find that you've accidentally submitted the wrong job to the farm (i.e. you forgot to change your **Antrc**, or forgot to do a certain type of calibration before another) you can kill the jobs rather than waiting for them to finish by using the following command:
+
+`AntSubmit --tag "<tag used when submitting the jobs>" --killrunning`
+
 ## Fitting Histograms
 If your data won't fit itself, try the following:
 * Hit **SetDefaults**(or the **d** key) and then **Fit**(or the **f** key). Note: you may have to try this a couple times for it to work.
