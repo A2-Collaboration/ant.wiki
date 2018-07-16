@@ -153,7 +153,7 @@ Note: Use the command `git status` to check if you have a clean, working tree; i
 # Order of Calibrations
 This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. The setup can also be specified in the Antrc, although it may not need to be since the setup file should recognize the time the input files were taken.
 ## 1. Time Offsets and PID Position
-When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well.
+When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well. These should not need very many iterations.
 * CB_Time
 * PID_Time
 * TAPS_Time
@@ -164,7 +164,7 @@ When submitting the following jobs to the farm, as outlined in [Submitting Jobs 
 Note: During the time calibrations, note down bad channels and later mark them as BadTDC in the setup file.
 
 ## 2. Pedestals
-These are needed for the PID and PbWO4 and there are special pedestal runs collected. Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file.
+These are needed for the PID and PbWO4 and there are special pedestal runs collected. Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file. Pedestals should only require one iteration.
 * PID_Energy
 * TAPS_Energy
 
@@ -175,7 +175,7 @@ The time walk calibration should be performed on the first twenty files, then on
 * CB_TimeWalk
 
 ## 4. Energy Relative Gains
-
+These will require quite a few iterations.
 
 
 # Example Calibrations (Before and After Iterations)
@@ -260,7 +260,11 @@ As seen below, you want the data in the time graphs to line up with x=0. The PID
 ## Pedestals
 ### PID_Energy
 
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_Pedestals_Timing_1.png]]
+
 ### TAPS_Energy
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_Pedestals_3.png]]
 
 ## Time Walk
 ### CB_TimeWalk
