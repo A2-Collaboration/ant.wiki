@@ -71,7 +71,9 @@ Then create a build directory inside of it and build:
     cmake ..
     make
 
-# Install Pluto for ROOT5:
+# Install Pluto
+
+For ROOT5, use the following commands:
 
     cd ~/opt
     git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
