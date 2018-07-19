@@ -73,17 +73,17 @@ Then create a build directory inside of it and build:
 
 # Install Pluto
 
-For ROOT5, use the following commands:
+First, get the source code:
 
     cd ~/opt
     git clone https://github.com/A2-Collaboration/gsi-pluto.git pluto
     cd pluto
 
-Before you continue, make sure you configured your environment for ROOT by `source`ing `thisroot.sh`, see above. Then build pluto:
+Before you continue, make sure you configured your environment for ROOT by `source`ing `thisroot.sh`, see above. Then to build pluto for ROOT5, just use:
 
     make
 
-If you are using ROOT6, then you need to do the following steps:
+but if you are using ROOT6, you need to use the following steps:
 
     git checkout pluto6
     cmake .
