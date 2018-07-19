@@ -106,7 +106,7 @@ For example:
 Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
 
 # Calibrating
-Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations. Each calibration corresponding to the physics classes you specified in your **Antrc** must be run and then committed before moving to the next. Once all are run and committed once, submit to the farm for the next iteration. After several iterations, change your Antrc file and repeat for the next set of calibrations (see [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) for examples of how calibrations should look when they've been iterated enough.) For example, you would calibrate CB Time, commit the new CB_Time calibration file, calibrate and commit PID Time, and so on for all those in the first step in the [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations), and then re-sbumit to the farm. After several iterations, you would repeat this process for the pedestal calibrations.
+Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations. Each calibration corresponding to the physics classes you specified in your **Antrc** must be run and then committed before moving to the next. Once all are run and committed once, submit to the farm for the next iteration, if required. After a sufficient amount of iterations, change your **Antrc** file and repeat for the next set of calibrations (see [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) for examples of how calibrations should look when they've been iterated enough.) For example, you would calibrate CB Time, commit the new CB_Time calibration file, calibrate and commit PID Time, and so on for all those in the first step in the [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations), and then go to the next set of calibrations. In some cases, you would re-submit to the farm for more iterations before the next calibration.
 
 ## Running Calibrations
 1. Move into your **root** directory from where you submitted the jobs to the farm. This directory is created for you when you submit jobs to the farm, and holds all the root files.
@@ -151,9 +151,9 @@ For example:
 Note: Use the command `git status` to check if you have a clean, working tree; if not, you may have missed something you need to commit. Ant-calib will complain if your repository is dirty.
 
 # Order of Calibrations
-This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the Antrc file together. The setup can also be specified in the Antrc, although it may not need to be since the setup file should recognize the time the input files were taken.
+This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the **Antrc** file together. The setup can also be specified in the **Antrc**, although it may not need to be since the setup file should recognize the time the input files were taken.
 ## 1. Time Offsets and PID Position
-When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well. These should not need very many iterations.
+When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well. These should not need very many iterations (likely you'll only need to do them once.)
 * CB_Time
 * PID_Time
 * TAPS_Time
@@ -171,7 +171,7 @@ These are needed for the PID and PbWO4 and there are special pedestal runs colle
 Note: The calibration classes have different names than the physics classes for pedestals; they are **PID_Energy_Pedestals** and **TAPS_Energy_Pedestals**.
 
 ## 3. Time Walk
-The time walk calibration should be performed on the first twenty files, then one should do an additional **CB_Time** calibration, and finally, one more time walk calibration on all data files. Include `-S DisableTimecuts=1' in your **Antrc** file.
+The time walk calibration should be performed on the first twenty files, then one should do an additional **CB_Time** calibration, and finally, one more time walk calibration on all data files. Include `-S DisableTimecuts=1` in your **Antrc** file.
 * CB_TimeWalk
 
 ## 4. Energy Relative Gains
@@ -180,6 +180,8 @@ These will require quite a few iterations.
 
 # Example Calibrations (Before and After Iterations)
 This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you need to do more iterations. To view your histograms and compare with those below, start root and then type `new TBrowser`.
+
+Note: These histograms were created from single run files, rather than the data of the whole beam time. Your calibrations will likely not require nearly as many iterations (especially for time calibrations.)
 
 ## Time Offsets and PID Position
 As seen below, you want the data in the time graphs to line up with x=0. The PID graph should line up in diagonals.
@@ -272,6 +274,10 @@ As seen below, you want the data in the time graphs to line up with x=0. The PID
 ## Energy Relative Gains
 ### CB_Energy
 **Before:**
+
+[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_1.png]]
+
+(1 iteration)
 
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_5.png]]
 
