@@ -175,8 +175,14 @@ The time walk calibration should be performed on the first twenty files, then on
 * CB_TimeWalk
 
 ## 4. Energy Relative Gains
-These will require quite a few iterations.
+The energy calibrations will require a few iterations (you'll need to re-submit and re-calibrate them multiple times until they look like the examples in [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations).) For the CB Energy calibration run over the first twenty files first, then continue iterating over all run files. Note down any Broken TDCs and label them as such in your setup file.
+* CB_Energy 
 
+Once CB Energy is done, one can run the rest of the energy calibrations. Note: These must be done after CB Energy because they depend upon CB Energy's calibrations. Again, these will take many iterations.
+* TAPS_Energy
+* PID_Energy
+
+Note: The calibration classes have different names than the physics classes for pedestals; they are **CB_Energy_RelativeGains**, **PID_Energy_RelativeGains**, and **TAPS_Energy_RelativeGains**.
 
 # Example Calibrations (Before and After Iterations)
 This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you need to do more iterations. To view your histograms and compare with those below, start root and then type `new TBrowser`.
