@@ -89,3 +89,21 @@ void Tutorial::ProcessEvent(const TEvent& event, manager_t&)
 ```
 
 That's all to loop over the reconstructed Tagger hits and fill a histogram to get the timing distribution.
+
+Remember the pointer we declared in the beginning, the histogram `h_nClusters`? Why not try to fill this information. Since the pointer for the histogram is declared already, we initialize it in the constructor, like the Tagger timing histogram.
+```
+h_nClusters = HistFac.makeTH1D("Number of Clusters", "nClusters", "#", BinSettings(15), "h_nClusters");
+```
+If you call the class `BinSettings` with only one argument, it's basically the same as calling `BinSettings(15, 1, 15)`. Just a neat way to write shorter code if you want to count something. As the number of clusters is independent from the Tagger hits, we fill the histogram outside the Tagger loop we implemented before. To fill in the amount of clusters, you have to add the following line before or after the loop:
+```
+h_nClusters->Fill(event.Reconstructed().Clusters.size());
+```
+
+### Show histograms after a file
+
+ShowResult()
+
+### Take advantage of Ant's builtin features
+
+plot/PromptRandomHist
+utils/TriggerSimulation
