@@ -99,9 +99,24 @@ If you call the class `BinSettings` with only one argument, it's basically the s
 h_nClusters->Fill(event.Reconstructed().Clusters.size());
 ```
 
-### Show histograms after a file
+### Show histograms after finishing a file
 
-ShowResult()
+What Ant does right now if you run the Tutorial Physics class as described so far is to loop over all events, fill two histograms, write the histograms to a file once finished, and exit to a interactive ROOT shell where you can browse the file with a `TBrowser`. If Ant should show you the filled histograms once its finished, the method `ShowResult()` is what you're looking for. To use it, we first indicate in our header file right after our `ProcessEvent()` declaration that we rewrite the `ShowResult()` method:
+```
+virtual void ShowResult() override;
+```
+In the `Tutorial.cc` file, we can add the newly declared method and use an Ant class called `canvas` (a wrapper around `TCanvas`) to show the two histograms we implemented:
+```
+void Tutorial::ShowResult()
+{
+    ant::canvas(GetName()+": Basic plots")
+            << h_TaggerTime
+            << h_nClusters
+            << endc; // actually draws the canvas
+}
+```
+
+If we run Ant again after adding this method and recompiling it, a `TCanvas` with the name "Tutorial: Basic plots" will show up after the file is processed, consisting of the two histograms.
 
 ### Take advantage of Ant's builtin features
 
