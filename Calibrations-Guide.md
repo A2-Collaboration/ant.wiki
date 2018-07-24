@@ -12,7 +12,7 @@
 This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
 
 1. Navigate to **ant/src/expconfig/setups**. Copy the last setup file and rename the copy to represent the current setup.
-2. Open up the newly created setup file using a text editor. Replace comments of the last setup with the current setup, comment out flags for BadTDC (to be filled it later), and change the time stamp to that of the current beamtime’s start and end dates.
+2. Open up the newly created setup file using a text editor. Replace comments of the last setup with the current setup, comment out flags for Broken, BadTDC, and NoCalibFill elements (to be filled it later), and change the time stamp to that of the current beamtime’s start and end dates.
 3. In your **ant** directory, create a **build** folder and **cd** into it. Type `cmake ..` and then `make` to compile.
 Note: This must be done everytime the setup file is changed.
 
@@ -25,13 +25,13 @@ To be able to push and pull from GITLab with your new repository, you'll need to
 
 3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
 
-4. Click **Profile settings** in the top right corner. In the menu on the lefthand side, select **SSH Keys**. Then click **Add SSH Key** in the top right.
+4. Click **Profile settings** in the top right corner. In the menu on the left-hand side, select **SSH Keys**. Then click **Add SSH Key** in the top right.
 
 5. Give your key a title and paste the key you copied from the terminal into the text box labeled **Key**. Click **Add key**.
 
 ## Initializing Repository
-1. Create a directory outside of your ant directory and you can call it something like **ant_database**.
-2. Inside that directory you just created, initialize a GIT repository with the name of your current set up (ex. Setup_2018_05). This can be done with the following code:
+1. Create a directory outside of your ant directory. It can be called something like **ant_database**.
+2. Inside that directory you just created, initialize a GIT repository with the name of your current setup. This can be done with the following code:
 
 `git init <name of setup>` 
 
@@ -41,9 +41,10 @@ For example:
 
 Note: Your GIT repository should have the same name as the setup you’ve
 created for your calibrations. 
+
 3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
 
-4. Click the + sign in the top righthand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public. For example:
+4. Click the + sign in the top right-hand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public.
 
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/GITLab_New_Project.png]]
 
@@ -57,7 +58,7 @@ For example:
 
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git%20config.png]]
 
-6. In your GIT repository (in the terminal) create a README file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
+6. In your GIT repository (in the terminal) create a **README** file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
 
 `touch README.md`
 
@@ -85,17 +86,19 @@ For example:
 Note: Use the ssh link, not the https link.
 
 # Submitting Jobs to the Farm
-1. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the run files from the beamtime. For example: 
+1. Make a list of all run files, which usually start with **CBTaggTAPS**. Go through the E-Log (found at https://portal.kph.uni-mainz.de/elog/A2/Main+Logbook+2018/) and note down any files that are not good. This might include junk files, or runs that had errors and were less than ~10 minutes long. If the runs had errors but were ran for a longer period of time they may still having sufficient data to be useful.
+
+2. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the good run files from the beamtime. For example: 
 
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Run_Files_List.png]]
 
-Note: You may first want to look through the files and note down files that are not good and shouldn’t be included in this file.
-
-2. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see next section on the page for the order in which calibrations should be done.) For example:
+3. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations) for the order in which calibrations should be done.) For example:
 
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Antrc.png]]
 
-3. In the same directory as your list of run files and \textbf{Antrc} file, submit the jobs to the farm using the following commands:
+Note: `-s Setup_2018_05` doesn't need to be added if the time stamp was properly changed in the setup file; however, it is added here as a precaution to ensure that Ant knows which setup to use.
+
+4. In the same directory as your list of run files and **Antrc** file, submit the jobs to the farm using the following commands:
 
 `AntSubmit −−tag ”<tag>” --clean −−filelist <name of run path file list>.txt`
 
@@ -112,7 +115,7 @@ Once the farm has finished the job you've submitted, reference this section for 
 1. Move into your **root** directory from where you submitted the jobs to the farm. This directory is created for you when you submit jobs to the farm, and holds all the root files.
 2. Run the following code:
 
-`Ant-calib -s <name of current setup> -c <calibration class> *.root --default`
+`Ant-calib -s <name of current setup> -c <calibration class> <all output root files from farm> --default`
 
 For example:
 
@@ -151,7 +154,7 @@ For example:
 Note: Use the command `git status` to check if you have a clean, working tree; if not, you may have missed something you need to commit. Ant-calib will complain if your repository is dirty.
 
 # Order of Calibrations
-This section outlines the order in which calibrations should be completed (after making a new setup, as in the section above), and the different parameters that may need to be passed. The classes listed in each step can be put in the **Antrc** file together. The setup can also be specified in the **Antrc**, although it may not need to be since the setup file should recognize the time the input files were taken.
+This section outlines the order in which calibrations should be completed, and the different parameters that may need to be passed. The classes listed in each step can be put in the **Antrc** file together, unless otherwise specified. The setup can also be specified in the **Antrc**, although it may not need to be since the setup file should recognize the time the input files were taken.
 ## 1. Time Offsets and PID Position
 When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well. These should not need very many iterations (likely you'll only need to do them once.)
 * CB_Time
@@ -161,17 +164,17 @@ When submitting the following jobs to the farm, as outlined in [Submitting Jobs 
 * Tagger_Time
 * PID_PhiAngle
 
-Note: During the time calibrations, note down bad channels and later mark them as BadTDC in the setup file.
+Note: During the time calibrations, note down bad channels and later mark them as **BadTDC** in the setup file.
 
 ## 2. Pedestals
-These are needed for the PID and PbWO4 and there are special pedestal runs collected. Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file. Pedestals should only require one iteration.
+These are needed for the PID and PbWO4. There are special pedestal runs collected (usually starting with **CBTaggTAPSPed**), so rather than running the calibration over all run files, just run it over these (you may create a separate text file for the run paths for these.) Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file. Pedestals should only require one iteration.
 * PID_Energy
 * TAPS_Energy
 
 Note: The calibration classes have different names than the physics classes for pedestals; they are **PID_Energy_Pedestals** and **TAPS_Energy_Pedestals**.
 
 ## 3. Time Walk
-The time walk calibration should be performed on the first twenty files, then one should do an additional **CB_Time** calibration, and finally, one more time walk calibration on all data files. Include `-S DisableTimecuts=1` in your **Antrc** file.
+The Time Walk calibration should be performed on the first twenty files (you may create a separate text file for the run paths for these), then one should do an additional **CB_Time** calibration, and finally, one more Time Walk calibration on all data files. Include `-S DisableTimecuts=1` in your **Antrc** file.
 * CB_TimeWalk
 
 ## 4. Energy Relative Gains
@@ -182,15 +185,15 @@ Once CB Energy is done, one can run the rest of the energy calibrations. Note: T
 * TAPS_Energy
 * PID_Energy
 
-Note: The calibration classes have different names than the physics classes for pedestals; they are **CB_Energy_RelativeGains**, **PID_Energy_RelativeGains**, and **TAPS_Energy_RelativeGains**.
+Note: The calibration classes have different names than the physics classes for energy calibrations; they are **CB_Energy_RelativeGains**, **PID_Energy_RelativeGains**, and **TAPS_Energy_RelativeGains**.
 
 # Example Calibrations (Before and After Iterations)
-This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you need to do more iterations. To view your histograms and compare with those below, start root and then type `new TBrowser`.
+This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you made a error in calibrating or need to do more iterations. To view your histograms and compare with those below, start ROOT and then type `new TBrowser`.
 
-Note: These histograms were created from single run files, rather than the data of the whole beam time. Your calibrations will likely not require nearly as many iterations (especially for time calibrations.)
+Note: Some of these histograms were created from single run files, rather than the data of the whole beam time. Your calibrations will likely not require nearly as many iterations (especially for time calibrations.)
 
 ## Time Offsets and PID Position
-As seen below, you want the data in the time graphs to line up with x=0. The PID graph should line up in diagonals.
+As seen below, you want the data in the time histograms to line up with x=0. The PID graph should line up in diagonals.
 ### CB_Time
 **Before:**
 
@@ -274,9 +277,6 @@ As seen below, you want the data in the time graphs to line up with x=0. The PID
 
 [[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_Pedestals_3.png]]
 
-## Time Walk
-### CB_TimeWalk
-
 ## Energy Relative Gains
 ### CB_Energy
 **Before:**
@@ -313,6 +313,11 @@ If you find that you've accidentally submitted the wrong job to the farm (i.e. y
 
 `AntSubmit --tag "<tag used when submitting the jobs>" --killrunning`
 
+## Jobs Getting Stuck in the Farm
+If your some jobs seem to be stuck in the farm and not processing (i.e. the time stamp shown with `qstat` isn't changing), use the following command to try them again without having to re-do the entire set of run files:
+
+`AntSubmit --resubmit`
+
 ## Fitting Histograms
 If your data won't fit itself, try the following:
 * Hit **SetDefaults**(or the **d** key) and then **Fit**(or the **f** key). Note: you may have to try this a couple times for it to work.
@@ -324,9 +329,15 @@ If your data won't fit itself, try the following:
 ## Checking Up on Submitted Jobs
 After submitting jobs to the farm, you can see the status of your job and others by typing `qstat` into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
 `qstat | grep <your username>`
+
+## Listing Multiple Files for Calibrations
+Rather than listing every output root file, one can use an asterisk (*) to list multiple files at once. An asterisk before text will include every file ending in the text followed by the asterisk, and an asterisk after text will include every file beginning with that text. For example:
+* `*.root` will list every file that ends with **.root**
+* `calib*` will list every file beginning with **calib**
+
 ## Speeding Up Histogram Fitting in the GUI
 To speed up the process of fitting histograms in the GUI after running Ant-calib (rather than having to click through every single one), try the following: 
 * Check the box near the top that says **AutoContinue**
 * Uncheck the box in the upper right corner the says **Show each fit**
-* Increase the Chi2/NDF limit to something more appropriate for the run
+* Increase the **Chi2/NDF** limit to something more appropriate for the run (closer to the value output in the terminal)
 * Check the box that says **Ignore prev fit params**
