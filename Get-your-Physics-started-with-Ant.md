@@ -1,10 +1,23 @@
+# Contents
+* [Main Structure of Physics classes](#main-layout)
+* [Create your own Physics class](#creating-your-own-physics-class)
+  * [Write your Physics .cc file](#how-to-physics)
+  * [Process your Events](#how-to-physics)
+  * [Show histograms in the end](#show-histograms-after-finishing-a-file)
+  * [Use builtin PromptRandom and TriggerSimulation](#take-advantage-of-more-of-ants-builtin-features)
+  * [The Finish method](h#the-finish-method)
+* [Check for MC or data](#how-do-i-know-if-my-event-is-real-data-or-just-mc)
+* [Writing Trees using Ant's WrapTTree](#writing-root-trees-the-ant-way)
+
+## Introduction
+
 First a word of caution: Ant is not the standard ROOT C Macro Code kind of framework you might be familiar with, but rather avails itself of the advantages of the object-orientated way and coding patterns C++ offers. You can still write your own Physics class in the old-fashioned C Macro style. But if you want to dig a bit deeper to understand methods you're using or how the heck Ant works, be aware that you will encounter C++ code utilizing the `std` library, lots of new concepts introduced with C++11, as well as (depending on how far you go) heavy use of `template`s and generics.
 
-## Main Layout
+# Main Layout
 
 If you've not been deterred from dealing with Ant yet, let's start with the main structure a typical Physics class provides you with. The base class every Physics class is based on is defined in [analysis/physics/Physics.h](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/Physics.h#L30). It implements a default constructor and destructor, as well as some `virtual void` methods you're supposed to implement in your own derived Physics class. The `Finish()` and `ShowResult()` methods are optional and you do not have to implement them if you don't need them or want to. `ProcessEvent()` on the other hand is mandatory. This is the main method you work in which loops over every single event reconstructed from the files provided. More on this later.
 
-## Creating your own Physics Class
+# Creating your own Physics Class
 
 In order to create your own Physics class, you should first choose an appropriate name which ideally involves briefly what you're going to do. To get an idea of which name to choose, you can have a look at the various files living in [analysis/physics](https://github.com/A2-Collaboration/ant/tree/master/src/analysis/physics) and its subfolders. If you just want to play around or do not know where to put it, you can also just create a folder with your name in [scratch](https://github.com/A2-Collaboration/ant/tree/master/src/analysis/physics/scratch) and place everything in there.
 
@@ -211,4 +224,8 @@ if (!MC) {
     data.Candidates.count();
 }
 ```
-to get for example the number of reconstructed candidates (matched clusters) if you're not looking at MC files. The whole `if` condition doesn't make so much sense for its own, but you get the idea to check certain things only on MC or on data.
+to get for example the number of reconstructed candidates (matched clusters) if you're not looking at MC files. The whole `if` condition doesn't make so much sense on its own, but you get the idea on how to check for certain things only on MC or on data.
+
+# Writing ROOT Trees the Ant Way
+
+[WrapTTree](https://github.com/A2-Collaboration/ant/blob/master/src/base/WrapTTree.h)
