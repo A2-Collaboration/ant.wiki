@@ -8,6 +8,7 @@
   * [The Finish method](h#the-finish-method)
 * [Check for MC or data](#how-do-i-know-if-my-event-is-real-data-or-just-mc)
 * [Writing Trees using Ant's WrapTTree](#writing-root-trees-the-ant-way)
+  * [Read in trees with WrapTTree](#reading-the-ttree-in-again-using-ant)
 
 ## Introduction
 
@@ -228,4 +229,80 @@ to get for example the number of reconstructed candidates (matched clusters) if 
 
 # Writing ROOT Trees the Ant Way
 
-[WrapTTree](https://github.com/A2-Collaboration/ant/blob/master/src/base/WrapTTree.h)
+Working with ROOT's [TTree](https://root.cern.ch/doc/master/classTTree.html) class is more complicated than necessary and error-prone. That's why Ant provides you with a wrapper class for `TTree`s called [WrapTTree](https://github.com/A2-Collaboration/ant/blob/master/src/base/WrapTTree.h). Using `WrapTTree` you no longer need to work with references passed to `TTree::Branch`, you can just define the branches, even for several trees, in your header file, and the best part is: you can just include the header file where you defined your branches to work with your created tree without declaring variables, setting branch addresses, update references and such.
+
+So how do we use it? Again, we first need to include the header file for `WrapTTree` to our Physics header file:
+```cpp
+#include "base/WrapTTree.h"
+```
+Then in the `public:` part of the class definition in the header we create a `struct` for the tree we want to create by deriving it from the `WrapTTree` class:
+```cpp
+class Tutorial : public Physics {
+public:
+
+    struct tree_t : WrapTTree {
+        ADD_BRANCH_T(double,   TaggW)
+        ADD_BRANCH_T(unsigned, nClusters)
+    };
+```
+The `ADD_BRANCH_T` is a macro which registers the branch for you, just specify the data type you want to store, together with a name for the branch. You can store more complex objects as well like `TLorentzVector` or even containers with non-default constructors like `ADD_BRANCH_T(std::vector<double>, Numbers, 3)` which defines a `vector` of `double`s with a size of 3. The structure for the tree is now created, but ideally we want to access it everywhere in our class, so we additionally declare it in the `private:` section of our header file along with the histogram declarations:
+```cpp
+tree_t t;
+```
+That's all we need to do in the header file. In the .cc file we create the tree. To do this we go to the constructor and use an old acquaintance from above, the `HistFac`:
+```cpp
+t.CreateBranches(HistFac.makeTTree("tree"));
+```
+The function call we're performing is mostly self-explanatory: We call the method `CreateBranches()` from `WrapTTree` which expects a `TTree` object to know where to create the branches. We can let the `HistogramFactory` called `HistFac` within Physics classes handle this by calling its method `makeTTree()`. This returns a `TTree` with the name `tree` in this case, which means in the file created later there will be a `TTree` stored with the name tree next to the histograms we created using `HistFac`.
+
+Filling the tree is now an easy task. We declared the tree with the name `t`, so if we want to put a value in the tree for nClusters for example, we can do this by writing `t.nClusters = 3`. Most likely we will do something like filling information to the tree every Tagger hit including the weight discusses earlier which is just the ratio between the prompt and random windows. Let's assume we want to extend our example from before by writing the weight together with the number of clusters to the tree (as defined in the header) and draw this in the end. All you have to do is extend the `for` loop over the Tagger hits at the end with the following lines:
+```cpp
+        t.TaggW = promptrandom.FillWeight();
+        t.nClusters = event.Reconstructed().Clusters.size();
+        t.Tree->Fill();
+```
+We store the weighting to do our prompt random subtraction together with the number of clusters in the tree for each Tagger hit. Important is the `t.Tree->Fill();` which writes all currently assigned values of the different branches to the tree. Without calling `Fill()` nothing what you've assigned to branches will be stored since the last call of `Fill()`. Very important in this regard is the fact that you can still access the current values by using `t.TaggW` for example without calling `promptrandom.FillWeight()` again. This is true for all branches and their assigned values. The call to `Fill()` just writes the values to the tree, but doesn't reset the values. This can be convenient for you if you need those values several times at a later stage in your analysis. But it can be a pitfall as well if you're not expecting this behaviour, calling `t.Tree->Fill()` several times without changing some of the values which stores the old values again and again for every tree entry.
+
+After pointing out how to properly store values to the tree, let's cover how to draw a branch. Remember `ShowResult()` and the `ant::canvas()` wrapper? There we used the streaming operator `<<` to pass histograms to the canvas to be drawn. We can utilize this for tree branches as well using something called [`TTree_drawable()`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/plot/RootDraw.h#L26):
+```cpp
+void Tutorial::ShowResult()
+{
+    ant::canvas(GetName()+": Basic plots")
+            << h_nClusters
+            << h_nClusters_pr
+            << TTree_drawable(t.Tree, "nClusters >> (20,0,20)", "TaggW")
+            << endc;
+}
+```
+You tell this method which tree to use (`t.Tree` in our case), the name of the branch together with the binning you want to have (20 bins from 0 to 20, the usual way it's used in ROOT), and an optional weighting (the branch `TaggW` is used in this case since we used it to store the prompt random ratio, this way the prompt random subtraction is performed again automatically for you).
+
+At this stage we arrived at a point were everything you need to perform an easy analysis including writing ROOT trees is covered and you can start programming your own analysis. Or you can continue reading this guide to get more in-depth information on several other aspects of Ant and how to simplify certain parts of your analysis. Nearly everything code-related what was mentioned so far is part of the [Tutorial](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/misc/Tutorial.h) [Physics class](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/misc/Tutorial.cc) in analysis/physics/misc together with comments for every important part of the code.
+
+## Reading the TTree in again using Ant
+
+Ant's `WrapTTree` does not only simplify the writing of trees, but reading them in as well. We created the `TTree` using the method `CreateBranches()`. Similar there's a method called `LinkBranches()` which can be used if you include the header file containing the definition of your tree. This way Ant takes care of setting up the branches and facilitates looping over the entries without handling references or addresses of branches. An example code snippet on how to work with the tree is the following, using [`WrapTFile`](https://github.com/A2-Collaboration/ant/blob/master/src/base/WrapTFile.h), another wrapper for files provided by Ant:
+```cpp
+#include "Tutorial.h"
+#include "base/WrapTFile.h"
+
+...
+
+WrapTFileInput input("path/to/filename");
+tree_t tree;
+
+if (!input.GetObject("tree", tree.Tree))
+    throw Exception("Can't find the tree!");
+
+tree.LinkBranches();
+const long long int max_entries = tree.Tree->GetEntries();
+long long entry = 0;
+
+while (entry < max_entries) {
+    tree.Tree->GetEntry(entry++);
+    someTH1->Fill(tree.Tree.nClusters, tree.Tree.TaggW);
+}
+
+...
+```
+
+It's worth mentioning here that `WrapTTree` even supports branches created with "branchname[sizebranch]" via `WrapTTree::ROOTArray<T>`, which wraps it into an conviniently usable `std::vector<T>`. Note as well that if you want to access a primitive data type like `bool`, `int`, and so on you can just access the data member by calling it directly. In case of more complex objects like `TLorentzVector`, `vector<double>` and such you need to append `()` to perform a call to this data member. This means accessing a `TLorentzVector` named "particle" you have to access it with `tree.Tree.particle().E()` to call the method for getting its energy or `tree.Tree.photons().at(1)` to get the second entry of a `vector` of some arbitrary type with the name "photons".
