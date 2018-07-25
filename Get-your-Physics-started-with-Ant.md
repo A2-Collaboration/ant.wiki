@@ -94,7 +94,7 @@ Remember the pointer we declared in the beginning, the histogram `h_nClusters`? 
 ```
 h_nClusters = HistFac.makeTH1D("Number of Clusters", "nClusters", "#", BinSettings(15), "h_nClusters");
 ```
-If you call the class `BinSettings` with only one argument, it's basically the same as calling `BinSettings(15, 1, 15)`. Just a neat way to write shorter code if you want to count something. As the number of clusters is independent from the Tagger hits, we fill the histogram outside the Tagger loop we implemented before. To fill in the amount of clusters, you have to add the following line before or after the loop:
+If you call the class `BinSettings` with only one argument, it's basically the same as calling `BinSettings(15, 0, 15)`. Just a neat way to write shorter code if you want to count something. As the number of clusters is independent from the Tagger hits, we fill the histogram outside the Tagger loop we implemented before. To fill in the amount of clusters, you have to add the following line before or after the loop:
 ```
 h_nClusters->Fill(event.Reconstructed().Clusters.size());
 ```
