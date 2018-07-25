@@ -175,3 +175,40 @@ Now let's make use of the reference timing and the prompt random windows defined
 What's new? First we pass a time information the `promptrandom` switch we declared in the header file. The time we pass to it is not the bare Tagger time, but the corrected Tagger time as discussed above. When the time information is given to the `PromptRandom::Switch`, you can check if the time was inside or outside one of the windows by checking its `State()`: `promptrandom.State()`. There are three different states in total: Prompt, Random, and Outside. Outside means the time is neither in the prompt, nor the random windows. In this case we're not interested in this Tagger hit so we just `continue` the loop with our next Tagger hit.
 
 The last thing is the `weight` variable. This can be used directly to create prompt random subctracted histograms without declaring several histograms. You can just pass a weight to the `Fill()` method of a histogram. The weight is positive for prompt events and negative for random events. This way the subtraction takes place on the fly while filling the histogram. The exact value of the number depends on the ratio of the windows you defined in the constructor. It's easy as that. Applying a prompt random subtraction to the Tagger time doesn't really make sense, it's just done here for educational purpose to show the creation of prompt random subtracted histograms.
+
+### The Finish() method
+
+One method which was just briefly mentioned yet is the `Finish()` method. Let's say you create some histograms and accumulate data entries in your `ProcessEvent()`. But before you want to see resulting histograms, you first want to work on some of the histograms, apply some fancy mathematics or modify data. Then the `Finish()` method is exactly what you're looking for. It's called right in between the finished of processing all events and showing the results. If you want to implement something there, you have to treat it exactly as the `ShowResult()` method. To make your Physics class use it, you first have to specify it in the header file:
+```cpp
+virtual void Finish() override;
+```
+Right next to the `ShowResult()` defintion. Don't forget to mark it as `override` since you want to write your own stuff.
+
+The only thing you have to do now is to implement the routines you want to call in the .cc file:
+```cpp
+void Tutorial::Finish()
+{
+    cout << "Finished processing events, total #events: " << h_nClusters->GetEntries() << endl;
+    cout << "Integrated amount of found clusters in total: " << h_nClusters->Integral() << endl;
+}
+```
+
+## How do I know if my event is real data or just MC?
+
+In general from the Physics class point of view, there's not really a difference between measured data and generated MC data. At least if there's MC data which was run with Geant, all the same structures in `event.Reconstructed()` are filled. This means for you that you don't have to differentiate between MC and data. Of course there are differences, like timing peaks are often at zero, you only have one prompt Tagger hit, the Trigger needs to be simulated of you need it, and so on. But sometimes you might want to do certain things especially if you're processing MC events, or you only want to do something with real data. The best method in Ant to figure out if the current event is MC or data is the following function call:
+```cpp
+event.Reconstructed().ID.isSet(TID::Flags_t::MC);
+```
+
+This might look a bit complicated. But for you this just means you can do something in your `ProcessEvent()` method like the following:
+```cpp
+const auto& data = event.Reconstructed();
+const bool MC = data.ID.isSet(TID::Flags_t::MC);
+```
+This stores a reference to the reconstructed data structure in your `TEvent` and stores a boolean called `MC` which is `true` in case of MC data, and `false` for real data. Then you can do something like
+```cpp
+if (!MC) {
+    data.Candidates.count();
+}
+```
+to get for example the number of reconstructed candidates (matched clusters) if you're not looking at MC files. The whole `if` condition doesn't make so much sense for its own, but you get the idea to check certain things only on MC or on data.
