@@ -139,7 +139,7 @@ You only need to tell it the size of your windows once, so we do this in the con
 
 Before we use this in our event loop, let's first have a look at another useful class called [TriggerSimulation](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/TriggerSimulation.h) in the analysis/utils folder. This class is used to simulate the Trigger conditions (mainly for MC), but it also implements some useful methods we can use on data to improve our timing. If we just use the Tagger time as it is, the resolution is not bad, but not perfect as well. There's some space for improvement. One thing you can do is to use a relative time between the Tagger hits and the CB hits. To do this, you first need a CB time. To do this, one can sum up all the times in the CB weighted by their cluster energy and normalize this to the total energy:
 
-[[http://mathurl.com/yd22ct4l.png]]
+[[img/cb_ref_timing.png]]
 
 This reference timing of the CB can be used and subtracted from the Tagger time. This narrows the peak and makes it possible to set a tighter prompt window.
 
