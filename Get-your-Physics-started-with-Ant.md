@@ -9,14 +9,14 @@ If you've not been deterred from dealing with Ant yet, let's start with the main
 In order to create your own Physics class, you should first choose an appropriate name which ideally involves briefly what you're going to do. To get an idea of which name to choose, you can have a look at the various files living in [analysis/physics](https://github.com/A2-Collaboration/ant/tree/master/src/analysis/physics) and its subfolders. If you just want to play around or do not know where to put it, you can also just create a folder with your name in [scratch](https://github.com/A2-Collaboration/ant/tree/master/src/analysis/physics/scratch) and place everything in there.
 
 If you chose a good name, e.g. Tutorial, you start to write your Physics class by creating the needed header and C++ files, in this case `Tutorial.h` and `Tutorial.cc`. We start with the header file, `Tutorial.h`. In there you start with `#pragma once`, a different way of writing [#include guards](https://en.wikipedia.org/wiki/Include_guard) where you don't have to do anything else like `#ifndef TUTORIAL_H` and so on. You `#include "physics/Physics.h"`, the base physics class, as well. In Ant, namespaces are used quite often to group classes in a (more or less) logical way. The physics classes live in `ant::analysis::physics`, hence we create it:
-```
+```cpp
 namespace ant {
 namespace analysis {
 namespace physics {
 ```
 
 Followed by this we derive our own class from the base class included earlier. The minimal things needed look like this:
-```
+```cpp
 class Tutorial : public Physics {
 public:
     Tutorial(const std::string& name, OptionsPtr opts);
@@ -32,7 +32,7 @@ Last but not least we close the nested namespace we opened previously by adding 
 ## How to Physics
 
 Now that we created our header file `Tutorial.h`, we can start writing our `Tutorial.cc` file which contains all the interesting stuff we want to do with the events provided by Ant. A minimal set of instructions our `Tutorial.cc` needs to contain is the following:
-```
+```cpp
 #include "Tutorial.h"
 
 using namespace std;
@@ -64,7 +64,7 @@ In there you find a thing called `TID`. This is the event identifier and should 
 ### Event Loop
 
 Since we covered the basics now, we'll have a look at how to actually loop over the events and get information you might want to retrieve. One of the core parts in your event loop will probably be a loop over all Tagger hits. Tagger hits are stored in the `Reconstructed` part of the event, and in there in the `TaggerHits` vector. Let's say you want to first get an idea of how the Tagger timing distribution looks like. For this we first need a histogram to store the timing information. We declare it in the header file in the `private:` section like mentioned earlier. Let's call it `TH1D* h_TaggerTime;`. Because declaring histograms is always similar in ROOT and if you want to store them in a file, maybe in different directories, some of the boring part is abstracted away in a helper class called `HistogramFactory`. If you have a look at the base physics class, you find it declared with the name [`HistFac`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/Physics.h#L35). This histogram factory manages all your histograms and takes care of writing them to the output file you specified when calling Ant. We have to initialize the declared histogram pointer before the events are processed, so we go to the still empty constructor and fill it:
-```
+```cpp
 Tutorial::Tutorial(const string& name, OptionsPtr opts) :
     Physics(name, opts)
 {
@@ -79,7 +79,7 @@ Tutorial::Tutorial(const string& name, OptionsPtr opts) :
 ```
 
 We prepared the histogram now, so let's get back to our `ProcessEvent()` and loop over all Tagger hits:
-```
+```cpp
 void Tutorial::ProcessEvent(const TEvent& event, manager_t&)
 {
     for (const auto& taggerhit : event.Reconstructed().TaggerHits) {
@@ -91,22 +91,22 @@ void Tutorial::ProcessEvent(const TEvent& event, manager_t&)
 That's all to loop over the reconstructed Tagger hits and fill a histogram to get the timing distribution.
 
 Remember the pointer we declared in the beginning, the histogram `h_nClusters`? Why not try to fill this information. Since the pointer for the histogram is declared already, we initialize it in the constructor, like the Tagger timing histogram.
-```
+```cpp
 h_nClusters = HistFac.makeTH1D("Number of Clusters", "nClusters", "#", BinSettings(15), "h_nClusters");
 ```
 If you call the class `BinSettings` with only one argument, it's basically the same as calling `BinSettings(15, 0, 15)`. Just a neat way to write shorter code if you want to count something. As the number of clusters is independent from the Tagger hits, we fill the histogram outside the Tagger loop we implemented before. To fill in the amount of clusters, you have to add the following line before or after the loop:
-```
+```cpp
 h_nClusters->Fill(event.Reconstructed().Clusters.size());
 ```
 
 ### Show histograms after finishing a file
 
 What Ant does right now if you run the Tutorial Physics class as described so far is to loop over all events, fill two histograms, write the histograms to a file once finished, and exit to a interactive ROOT shell where you can browse the file with a `TBrowser`. If Ant should show you the filled histograms once its finished, the method `ShowResult()` is what you're looking for. To use it, we first indicate in our header file right after our `ProcessEvent()` declaration that we rewrite the `ShowResult()` method:
-```
+```cpp
 virtual void ShowResult() override;
 ```
 In the `Tutorial.cc` file, we can add the newly declared method and use an Ant class called `canvas` (a wrapper around `TCanvas`) to show the two histograms we implemented:
-```
+```cpp
 void Tutorial::ShowResult()
 {
     ant::canvas(GetName()+": Basic plots")
@@ -123,15 +123,15 @@ If we run Ant again after adding this method and recompiling it, a `TCanvas` wit
 One of the things you usually have to do very often is the in A2 terms called prompt random subtraction, a sideband subtraction for the Tagger time. We created a plot with the Tagger time earlier. If you have a look at it (and the data is calibrated), you should see a peak at 0 with a broad and uniform background. The hits in the peak are the prompt hits in the Tagger, while the flat background are random hits in the Tagger you want to get rid of. To do this, we have a look at a time window around the prompt peak and most of the times to broad windows left and right from the peak to estimate the contribution of random hits, called random windows. In your analysis you then typically fill two histograms, one for the prompt hits and one for the random ones, and then subtract the random contribution after scaling it based on you prompt random ratio.
 
 In Ant there's something called [PromptRandomHist](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/plot/PromptRandomHist.h) which lives in the analysis/plot subdirectory. In there the class `Switch` is defined in the `ant::analysis::PromptRandom` namespace. We can use this class to automate the prompt random subtraction. For this you tell the class what your prompt and random windows are and based on this, you get the ratio and can check if a Tagger hit is inside one of those windows. To make use of it, you have to include the class in your header file,
-```
+```cpp
 #include "plot/PromptRandomHist.h"
 ```
 and later in the `private:` section of your class you create in instance of this class to use it later like this:
-```
+```cpp
 PromptRandom::Switch promptrandom;
 ```
 You only need to tell it the size of your windows once, so we do this in the constructor in the .cc file:
-```
+```cpp
     promptrandom.AddPromptRange({ -7,   7}); // in nanoseconds
     promptrandom.AddRandomRange({-50, -10});
     promptrandom.AddRandomRange({ 10,  50});
@@ -144,15 +144,15 @@ Before we use this in our event loop, let's first have a look at another useful 
 This reference timing of the CB can be used and subtracted from the Tagger time. This narrows the peak and makes it possible to set a tighter prompt window.
 
 To use this in your Physics class, again first include the class in your header file
-```
+```cpp
 #include "utils/TriggerSimulation.h"
 ```
 and declare a variable in your `private:` section to use it later:
-```
+```cpp
 utils::TriggerSimulation triggersimu;
 ```
 To run this class and obtain the needed values for each event, we call it at the beginning of our `ProcessEvent()` method:
-```
+```cpp
 void Tutorial::ProcessEvent(const TEvent& event, manager_t&)
 {
     triggersimu.ProcessEvent(event);
@@ -161,7 +161,7 @@ void Tutorial::ProcessEvent(const TEvent& event, manager_t&)
 This way the CB reference timing is calculated and can be used later.
 
 Now let's make use of the reference timing and the prompt random windows defined earlier. This happens in our loop over the Tagger hits. We extend it to look like the following:
-```
+```cpp
     for (const auto& taggerhit : event.Reconstructed().TaggerHits) {
         promptrandom.SetTaggerTime(triggersimu.GetCorrectedTaggerTime(taggerhit));
 
