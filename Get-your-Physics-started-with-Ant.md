@@ -118,7 +118,60 @@ void Tutorial::ShowResult()
 
 If we run Ant again after adding this method and recompiling it, a `TCanvas` with the name "Tutorial: Basic plots" will show up after the file is processed, consisting of the two histograms.
 
-### Take advantage of Ant's builtin features
+### Take advantage of more of Ant's builtin features
 
-plot/PromptRandomHist
-utils/TriggerSimulation
+One of the things you usually have to do very often is the in A2 terms called prompt random subtraction, a sideband subtraction for the Tagger time. We created a plot with the Tagger time earlier. If you have a look at it (and the data is calibrated), you should see a peak at 0 with a broad and uniform background. The hits in the peak are the prompt hits in the Tagger, while the flat background are random hits in the Tagger you want to get rid of. To do this, we have a look at a time window around the prompt peak and most of the times to broad windows left and right from the peak to estimate the contribution of random hits, called random windows. In your analysis you then typically fill two histograms, one for the prompt hits and one for the random ones, and then subtract the random contribution after scaling it based on you prompt random ratio.
+
+In Ant there's something called [PromptRandomHist](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/plot/PromptRandomHist.h) which lives in the analysis/plot subdirectory. In there the class `Switch` is defined in the `ant::analysis::PromptRandom` namespace. We can use this class to automate the prompt random subtraction. For this you tell the class what your prompt and random windows are and based on this, you get the ratio and can check if a Tagger hit is inside one of those windows. To make use of it, you have to include the class in your header file,
+```
+#include "plot/PromptRandomHist.h"
+```
+and later in the `private:` section of your class you create in instance of this class to use it later like this:
+```
+PromptRandom::Switch promptrandom;
+```
+You only need to tell it the size of your windows once, so we do this in the constructor in the .cc file:
+```
+    promptrandom.AddPromptRange({ -7,   7}); // in nanoseconds
+    promptrandom.AddRandomRange({-50, -10});
+    promptrandom.AddRandomRange({ 10,  50});
+```
+
+Before we use this in our event loop, let's first have a look at another useful class called [TriggerSimulation](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/TriggerSimulation.h) in the analysis/utils folder. This class is used to simulate the Trigger conditions (mainly for MC), but it also implements some useful methods we can use on data to improve our timing. If we just use the Tagger time as it is, the resolution is not bad, but not perfect as well. There's some space for improvement. One thing you can do is to use a relative time between the Tagger hits and the CB hits. To do this, you first need a CB time. To do this, one can sum up all the times in the CB weighted by their cluster energy and normalize this to the total energy:
+
+[[http://mathurl.com/yd22ct4l.png]]
+
+This reference timing of the CB can be used and subtracted from the Tagger time. This narrows the peak and makes it possible to set a tighter prompt window.
+
+To use this in your Physics class, again first include the class in your header file
+```
+#include "utils/TriggerSimulation.h"
+```
+and declare a variable in your `private:` section to use it later:
+```
+utils::TriggerSimulation triggersimu;
+```
+To run this class and obtain the needed values for each event, we call it at the beginning of our `ProcessEvent()` method:
+```
+void Tutorial::ProcessEvent(const TEvent& event, manager_t&)
+{
+    triggersimu.ProcessEvent(event);
+    ...
+```
+This way the CB reference timing is calculated and can be used later.
+
+Now let's make use of the reference timing and the prompt random windows defined earlier. This happens in our loop over the Tagger hits. We extend it to look like the following:
+```
+    for (const auto& taggerhit : event.Reconstructed().TaggerHits) {
+        promptrandom.SetTaggerTime(triggersimu.GetCorrectedTaggerTime(taggerhit));
+
+        if (promptrandom.State() == PromptRandom::Case::Outside)
+            continue;
+
+        const double weight = promptrandom.FillWeight();
+        h_TaggerTime->Fill(taggerhit.Time, weight);
+    }
+```
+What's new? First we pass a time information the `promptrandom` switch we declared in the header file. The time we pass to it is not the bare Tagger time, but the corrected Tagger time as discussed above. When the time information is given to the `PromptRandom::Switch`, you can check if the time was inside or outside one of the windows by checking its `State()`: `promptrandom.State()`. There are three different states in total: Prompt, Random, and Outside. Outside means the time is neither in the prompt, nor the random windows. In this case we're not interested in this Tagger hit so we just `continue` the loop with our next Tagger hit.
+
+The last thing is the `weight` variable. This can be used directly to create prompt random subctracted histograms without declaring several histograms. You can just pass a weight to the `Fill()` method of a histogram. The weight is positive for prompt events and negative for random events. This way the subtraction takes place on the fly while filling the histogram. The exact value of the number depends on the ratio of the windows you defined in the constructor. It's easy as that. Applying a prompt random subtraction to the Tagger time doesn't really make sense, it's just done here for educational purpose to show the creation of prompt random subtracted histograms.
