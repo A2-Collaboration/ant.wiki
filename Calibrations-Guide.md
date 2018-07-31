@@ -155,6 +155,7 @@ Note: Use the command `git status` to check if you have a clean, working tree; i
 
 # Order of Calibrations
 This section outlines the order in which calibrations should be completed, and the different parameters that may need to be passed. The classes listed in each step can be put in the **Antrc** file together, unless otherwise specified. The setup can also be specified in the **Antrc**, although it may not need to be since the setup file should recognize the time the input files were taken.
+
 ## 1. Time Offsets and PID Position
 When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well. These should not need very many iterations (likely you'll only need to do them once.)
 * CB_Time
@@ -316,7 +317,7 @@ If you find that you've accidentally submitted the wrong job to the farm (i.e. y
 ## Jobs Getting Stuck in the Farm
 If your some jobs seem to be stuck in the farm and not processing (i.e. the time stamp shown with `qstat` isn't changing), use the following command to try them again without having to re-do the entire set of run files:
 
-`AntSubmit --resubmit`
+`AntSubmit --filelist <name of run path file list>.txt --resubmit`
 
 ## Fitting Histograms
 If your data won't fit itself, try the following:
