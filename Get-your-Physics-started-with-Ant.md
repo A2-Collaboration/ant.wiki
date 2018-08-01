@@ -306,3 +306,25 @@ while (entry < max_entries) {
 ```
 
 It's worth mentioning here that `WrapTTree` even supports branches created with "branchname[sizebranch]" via `WrapTTree::ROOTArray<T>`, which wraps it into an conviniently usable `std::vector<T>`. Note as well that if you want to access a primitive data type like `bool`, `int`, and so on you can just access the data member by calling it directly. In case of more complex objects like `TLorentzVector`, `vector<double>` and such you need to append `()` to perform a call to this data member. This means accessing a `TLorentzVector` named "particle" you have to access it with `tree.Tree.particle().E()` to call the method for getting its energy or `tree.Tree.photons().at(1)` to get the second entry of a `vector` of some arbitrary type with the name "photons".
+
+
+***
+**[WIP starting here]**
+
+Will be extended soonish
+
+# Accessing Particle / Detector / Scaler Information
+
+## Get Detector Information
+
+TClusterList, TCandidate (cluster, veto, time, ..., and clusters)
+TCluster consists of TClusterHits, grouped by Clustering Algorithm, ...
+Raw information accessed via TDetectorReadHit
+
+## Access already matched Particles
+
+## Slowcontrol and Scaler Reads
+
+# Kinematic Fitting
+
+## "Tree Fitting"
