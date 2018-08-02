@@ -9,6 +9,9 @@
 * [Check for MC or data](#how-do-i-know-if-my-event-is-real-data-or-just-mc)
 * [Writing Trees using Ant's WrapTTree](#writing-root-trees-the-ant-way)
   * [Read in trees with WrapTTree](#reading-the-ttree-in-again-using-ant)
+* [Accessing Detector / Particle / Scaler Information](#accessing-particle--detector--scaler-information)
+  * [Get Detector Information](#get-detector-information)
+  * [Access Matched Clusters, aka Candidates](#access-already-matched-clusters-aka-candidates)
 
 ## Introduction
 
@@ -308,20 +311,33 @@ while (entry < max_entries) {
 It's worth mentioning here that `WrapTTree` even supports branches created with "branchname[sizebranch]" via `WrapTTree::ROOTArray<T>`, which wraps it into an conviniently usable `std::vector<T>`. Note as well that if you want to access a primitive data type like `bool`, `int`, and so on you can just access the data member by calling it directly. In case of more complex objects like `TLorentzVector`, `vector<double>` and such you need to append `()` to perform a call to this data member. This means accessing a `TLorentzVector` named "particle" you have to access it with `tree.Tree.particle().E()` to call the method for getting its energy or `tree.Tree.photons().at(1)` to get the second entry of a `vector` of some arbitrary type with the name "photons".
 
 
+# Accessing Particle / Detector / Scaler Information
+
+Now that we've covered the basics, let's have a closer look at the `TEventData` structure and the information stored in it. As [mentioned earlier](#how-to-physics) basically all the interesting information is stored in a structure called `TEvent`. Within this structure, there are certain `TEventData` structures which store everything from raw detector information to reconstructed cluster hits to matched candidates and particles, differing slightly for MC or data.
+
+## Get Detector Information
+
+The most fundamental thing you can access is the raw information named `TDetectorReadHit`. It stores the detector type (like Tagger, CB, PID, or Raw), the channel type (Timing, Integral), and the channel number along with its values which can be uncalibrated (just the converted value, more useful in case of calibrations) or calibrated. Even the read `RawData` is stored. All detector hits associated to an event are stored in a vector of `TDetectorReadHit`s called `DetectorReadHits` inside the `TEventData`.
+
+The raw or later already converted values with calibrations applied are futher processed, in case of calorimeters like the Crystal Ball or TAPS by the clustering algorithm to group individual channels or cluster hits named `TClusterHit` to a cluster `TCluster`. This happens by assigning weights to the different hits and then grouping them based on their weight starting from the highest energetic hit. The `TCluster` stores information like the time and total energy of the cluster, as well as a list (vector) of all grouped `TClusterHit`s for this cluster named `Hits`. The reconstructed clusters from the clustering algorithm are stored in `Clusters` in the `TEventData`, which is basically a vector of pointers to the clusters (called `TClusterList`). So to access those information, you can get the number of reconstructed clusters by calculating the size of the cluster list:
+
+```cpp
+event.Reconstructed().Clusters.size()
+```
+This is done in the Tutorial class. If you want to see the general distribution of cluster sizes itself but just for clusters in the CB or TAPS, you can do something like this:
+```cpp
+for (const auto& cluster : event.Reconstructed().Clusters)
+    if (cluster.DetectorType & Detector_t::Any_t::Calo)
+        hist->Fill(cluster.Hits.size());
+```
+Within the [`Detector_t`](https://github.com/A2-Collaboration/ant/blob/master/src/base/Detector_t.h) stucture you can see the various types (`Type_t`) of detectors you can check for, or their combinations in the nested structure `Any_t` which is used above.
+
 ***
 **[WIP starting here]**
 
 Will be extended soonish
 
-# Accessing Particle / Detector / Scaler Information
-
-## Get Detector Information
-
-TClusterList, TCandidate (cluster, veto, time, ..., and clusters)
-TCluster consists of TClusterHits, grouped by Clustering Algorithm, ...
-Raw information accessed via TDetectorReadHit
-
-## Access already matched Particles
+## Access already matched Clusters, aka Candidates
 
 ## Slowcontrol and Scaler Reads
 
