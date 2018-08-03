@@ -4,6 +4,8 @@ Before commencing a Tagging Efficiency, ensure that the Tagger Time has been cal
 Some preliminary steps are listed here to make things simpler: 
 - Create a symbolic link to the run data files within your own Ant directory so that you don't need to type out the path to the run files each time. Example: `ln -s /local/raid0/A2/rundata/2018-05_Pi0_TFF/` . 
 - Open an E-Log window in your internet browser and search for "TaggEff" in the subject search bar to view all Tagging Efficiency files and determine which files are one set of Tagging Efficiencies.
+# What is a Tagging Efficiency?
+A Tagging Efficiency is a dedicated measurement in which the degree of photon polarization is measured. The beam current is turned down significantly, and the photon beam is then fired at a Pb glass detector. The Tagging Efficiency is a ratio of how many photons actually make it to the target and how many photons were produced in total (as most are collimated out). 
 # Running the Physics class
 One set of Tagging efficiency files contains 5 files: A first background, a PARA (parallel polarization), a PERP (perpendicular polarization), a Moeller, and a second background file. The first and second background files are taken without any beam present whatsoever, while the PARA, PERP, and Moeller files are taken with a very low current beam incident on a block of lead glass. A set can be distinguished by observing a first background, 3 of the beam files above it, and then a second background appearing one after the other in the E-Log, as seen in the image below. 
 
