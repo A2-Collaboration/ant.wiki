@@ -332,12 +332,131 @@ for (const auto& cluster : event.Reconstructed().Clusters)
 ```
 Within the [`Detector_t`](https://github.com/A2-Collaboration/ant/blob/master/src/base/Detector_t.h) stucture you can see the various types (`Type_t`) of detectors you can check for, or their combinations in the nested structure `Any_t` which is used above.
 
+## Access already matched Clusters, aka Candidates
+
+Ant comes with a few methods in its [`CandidateBuilder`](https://github.com/A2-Collaboration/ant/blob/master/src/reconstruct/CandidateBuilder.cc) class to match the individual reconstructed clusters to candidates. A candidate in Ant is either a cluster by its own like a calorimeter hit from a neutral particle, or a cluster in the calorimeter with a matching hit in the PID or the TAPS Vetos. A candidate, implemented in the [`TCandidate`](https://github.com/A2-Collaboration/ant/blob/master/src/tree/TCandidate.h) struct, holds those clusters we already accessed in the example above, but also offers the information you usually want to work with like `CaloEnergy` (the energy of the cluster in the CB or TAPS), the size (number of crystals) and in which detector it was detected, information like Theta, Phi, and Time, as well as the matched `VetoEnergy`. In Ant both the PID and the Vetos are called Veto on this level. So depending on the Detector information stored in the candidate, Veto either means PID or TAPS Veto, the same as Calo for calorimeter is the CB or TAPS.
+
+Candidates are stored in the `TEventData` in a variable called `Candidates`, which means you can access them by calling `event.Reconstructed().Candidates`.
+
+Now that the structure is discussed, let's have a look at some examples on how to use candidates in your analysis. The following code snippet illustrates how to have a look at candidates in CB only and plot some information of those candidates:
+
+```cpp
+const auto& cands = event.Reconstructed().Candidates;
+hist_nCands->Fill(cands.size());  // number of candidates, or multiplicity
+
+double EsumCB = 0;  // CB Energy Sum
+double EsumPID = 0;  // PID Energy Sum
+for (const auto& c : cands) {
+    if (c.Detector & Detector_t::Type_t::CB)
+        EsumCB += c.CaloEnergy;
+    if (c.Detector & Detector_t::Any_t::CB_Apparatus) {
+        EsumPID += c.VetoEnergy;
+        // Fill theta distribution of neutral particles in CB (PID energy less than 0.2 MeV)
+        if (c.VetoEnergy < .2)
+            hist_thetaNeutralCB->Fill(std_ext::radian_to_degree(c.Theta));
+    }
+}
+hist_EsumCB->Fill(EsumCB);
+hist_EsumPID->Fill(EsumPID);
+```
+
+As photons can deposit a small amount of energy in the PID elements as well, the example above uses an arbitrary value of 0.2 MeV as a threshold. The exact value should depend on your calibration and the beam energy.
+
+### More complicated example
+
+In the previous example we mainly checked energies related to certain detectors. The following example uses a slightly different approach and shows how to check more specific information related to the clusters of candidates and how to store candidates sorted by the calorimeter they're detected in to use them later; a complicated looking lambda expression included:
+
+```cpp
+TCandidatePtrList candidates_CB;
+TCandidatePtrList candidates_TAPS;
+
+// this lambda expression is basically a function to calculate an effective cluster radius
+// using the following formula:
+// effR = \sqrt{\frac{\sum_{i=0}^{n} E_i (\Delta r_i)^2 }{ (\sum_{i=0}^{n} E_i) }}
+//   where $\Delta r_i$ is the opening angle (in degrees) between the cluster direction
+//   (using the central crystal axis) and the current crystal axis
+auto effective_radius = [] (TCandidatePtr cand)
+{
+    auto cb = ExpConfig::Setup::GetDetector(Detector_t::Type_t::CB);  // Pointer to the CB detector
+    TClusterHitList crystals = cand->FindCaloCluster()->Hits;  // CaloCluster in the candidate is the CB, get all hits in the cluster --> crystals
+    // this method doesn't make sense for clusters with only one or two contributing crystals
+    if (crystals.size() < 3)
+        return std_ext::NaN;
+    double effR = 0, e = 0;
+    // get a (x,y,z) vector to the CB position of the central crystal of this candidate
+    vec3 central = cb->GetPosition(cand->FindCaloCluster()->CentralElement);
+
+    // loop over all crystals
+    for (TClusterHit crystal : crystals) {
+        // r is the angle (distance) between the current crystal and the center crystal of the cluster
+        const double r = std_ext::radian_to_degree(central.Angle(cb->GetPosition(crystal.Channel)));
+        effR += r*r*crystal.Energy;
+        e += crystal.Energy;
+    }
+    effR /= e;  // normalize energy weighted distance of the crystals to the total energy
+    return sqrt(effR);  // return the square root
+};
+
+for (const auto& c : event.Reconstructed().Candidates.get_iter()) {
+    // store CB and TAPS candidates to use them later
+    if (c->Detector & Detector_t::Type_t::CB)
+        c_CB.emplace_back(c);
+    else if (c->Detector & Detector_t::Type_t::TAPS)
+        c_TAPS.emplace_back(c);
+
+    // check some specific cluster information
+
+    // here we first check if a candidate was detected in the CB
+    // and then if it has deposited energy in the PID
+    // if this is the case, we store the PID channel number and the theta value
+    if (c->Detector & Detector_t::Any_t::CB_Apparatus)
+        if (c->VetoEnergy)
+            hist_theta_vs_PIDchannel->Fill(c->FindVetoCluster()->CentralElement,
+                                           std_ext::radian_to_degree(c->Theta));
+
+    // let's try something more elaborate: here we calculate the "effective radius"
+    // of a cluster to quantify the shower shape of a cluster (basically the spread
+    // of the cluster, if most of its energy is deposited in the center, typically
+    // hadronic showers, or if the cluster is bigger with a larger cone, typically
+    // electromagnetic showers)
+    if (c->Detector & Detector_t::Any_t::CB_Apparatus) {
+        // calculate the effective radius and check that it's finite
+        double effR = effective_radius(c);
+        if (isfinite(effR))
+            hist_effR_vs_clusterE->Fill(c->FindCaloCluster()->Energy, effR);
+    }
+}
+
+// plot the multiplicities in CB and TAPS
+h_multCB->Fill(candidates_CB.size());
+h_multTAPS->Fill(candidates_TAPS.size());
+```
+
+If you're interested in using this effective radius or something else called lateral moment, you can use this in a simple way by including [`ClusterTools`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/ClusterTools.h):
+```cpp
+/* header file */
+
+#include "analysis/utils/ClusterTools.h"
+
+utils::ClusterTools clustertools;
+
+
+/* .cc file */
+
+...
+
+for (const auto& c : event.Reconstructed().Candidates.get_iter()) {
+    clustertools.EffectiveRadius(*(c->FindCaloCluster()));
+    clustertools.LateralMoment(*(c->FindCaloCluster()));
+}
+```
+
+In this case the effective radius used above is defined slightly different by using an energy-weighted cluster center instead of the central crystal.
+
 ***
 **[WIP starting here]**
 
 Will be extended soonish
-
-## Access already matched Clusters, aka Candidates
 
 ## Slowcontrol and Scaler Reads
 
