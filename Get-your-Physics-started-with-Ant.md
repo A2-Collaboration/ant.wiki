@@ -12,6 +12,10 @@
 * [Accessing Detector / Particle / Scaler Information](#accessing-particle--detector--scaler-information)
   * [Get Detector Information](#get-detector-information)
   * [Access Matched Clusters, aka Candidates](#access-already-matched-clusters-aka-candidates)
+  * [Particles in Ant](#particles-in-ant)
+  * [Slowcontrol and Scaler Reads](#slowcontrol-and-scaler-reads)
+* [Kinematic Fitting](#kinematic-fitting)
+  * ["Tree Fitting"](#tree-fitting)
 
 ## Introduction
 
@@ -462,6 +466,33 @@ for (const auto& c : event.Reconstructed().Candidates.get_iter()) {
 ```
 
 In this case the effective radius used above is defined slightly different by using an energy-weighted cluster center instead of the central crystal.
+
+## Particles in Ant
+
+By default Ant does not provide particles constructed from the existing detector information. In other frameworks you may get particles, but never know exactly why this is a photon or a proton, or if this identification really works in your case or is suitable for the decay you're analysing. In general it's not too hard doing this by yourself. Having the candidates from earlier, you can just check for the `VetoEnergy` and decide if the particle is charged or not. And if it's charged, if it is an electron, a pion, or a proton, or if it's something else is something you could do probably better compared to some easy generic way where you do not have full control. If you want to work with particles instead of candidates, you can create a list of photons like this:
+```cpp
+TParticleList photons;
+for (auto c : cands.get_iter()) {
+    if (c->VetoEnergy < .2)
+        photons.emplace_back(std::make_shared<TParticle>(ParticleTypeDatabase::Photon, c));
+}
+```
+`TParticleList` is a `vector` of `TParticlePtr`, a pointer to a `TParticle`. In the example all particles with less than 0.2MeV energy deposited in the PID or the TAPS Vetos are stored as a `TParticlePtr` in photons. Since this is a `std::vector` you can easily loop over the entries or work with it like an array.
+
+In case of protons you might want to do a Pulse Shape Analysis, or PSA. For this you usually create a 2-dimensional histogram and plot the PSA radius and angle to see seperations between different particle families like photons or protons and neutrons. Ant implements methods in `TCluster` to calculate those values. This means you can easily access them while looping over your candidates:
+```cpp
+for (auto cand : event.Reconstructed().Candidates.get_iter()) {
+    PSAangle  = cand->FindCaloCluster()->GetPSAAngle();
+    PSAradius = cand->FindCaloCluster()->GetPSARadius();
+}
+```
+Since the `ShortEnergy` of a cluster is used for this, doing a PSA only makes sense in TAPS where the BaF2 crystals have a short and a long gate for the light componenst within the crystals.
+
+### Example using Proton Photon Combinatorics
+
+> TODO, will be added soon
+
+### Particles in case of MC
 
 ***
 **[WIP starting here]**
