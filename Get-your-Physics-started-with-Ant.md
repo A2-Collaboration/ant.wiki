@@ -346,21 +346,31 @@ hist_nCands->Fill(cands.size());  // number of candidates, or multiplicity
 
 double EsumCB = 0;  // CB Energy Sum
 double EsumPID = 0;  // PID Energy Sum
+LorentzVec lv;  // lorentz vector to obtain the invariant mass of all combined neutral candidates
 for (const auto& c : cands) {
     if (c.Detector & Detector_t::Type_t::CB)
         EsumCB += c.CaloEnergy;
     if (c.Detector & Detector_t::Any_t::CB_Apparatus) {
         EsumPID += c.VetoEnergy;
         // Fill theta distribution of neutral particles in CB (PID energy less than 0.2 MeV)
-        if (c.VetoEnergy < .2)
+        if (c.VetoEnergy < .2) {
+            lv += LorentzVec(vec3(c), c.CaloEnergy);
             hist_thetaNeutralCB->Fill(std_ext::radian_to_degree(c.Theta));
+        }
     }
 }
+hist_neutralIM->Fill(lv.M());
 hist_EsumCB->Fill(EsumCB);
 hist_EsumPID->Fill(EsumPID);
 ```
 
 As photons can deposit a small amount of energy in the PID elements as well, the example above uses an arbitrary value of 0.2 MeV as a threshold. The exact value should depend on your calibration and the beam energy.
+
+Another thing used in the example above is [`LorentzVec`](https://github.com/A2-Collaboration/ant/blob/master/src/base/vec/LorentzVec.h), a faster implementation of `TLorentzVector` without all the ROOT overhead introduced by the extensive class hierarchy, and `vec3` which is a simple and thus fast `TVector3` implemenation with interfaces to this class. The call of `LorentzVec()` basically creates a `TLorentzVector(0,0,0,0)` and can be used the same way and even together with other `TLorentzVector` objects. The target for example can be constructed using
+```cpp
+const auto target = LorentzVec({0,0,0}, ParticleTypeDatabase::Proton.Mass());
+```
+assuming we use a hydrogen target.
 
 ### More complicated example
 
