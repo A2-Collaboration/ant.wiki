@@ -494,6 +494,55 @@ Since the `ShortEnergy` of a cluster is used for this, doing a PSA only makes se
 
 ### Particles in case of MC
 
+If you're handling MC data, the earlier statement about Ant not providing Particles is not entirely true anymore. There are different ways of how to process MC files. You can just input generated particle events from Pluto, you can only include simulated Geant events (from the MC generator of your choice), or you can do both together. The default Ant way of analysing MC data would be to specify two input files, the Pluto and Geant file. If you do this, Ant matches the events from both files and provides you not only the always mentioned `event.Reconstructed()` structure, but fills the `event.MCTrue()` structure as well. And since Pluto and its `PParticle` class stores mother and daughter information for the individual particles, Ant makes use of this and creates a particle tree from the provided information in the Pluto file. This means the decay tree, including the unstable intermediate particles from Pluto if saved, is restored and can be traversed and used in your analysis. That's the biggest difference between the usual `Reconstructed()` information and MC.
+
+The mentioned `ParticleTree` of the type `TParticleTree_t` is a tree of `TParticlePtr`s and can be accessed by calling `event.MCTrue().ParticleTree`. This by itself might be a bit cumbersome to use, but Ant gives you a hand in handling this. For example one use case might be that you have a file containing lots of decay channels and you want to seperate between them or track how many events of which decay you have seen. This might be the case if you used `Ant-cocktail`. There are methods implemented in [`analysis/utils/ParticleTools.h`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/ParticleTools.h) to build the production or decay string from these particle trees, the decay string can be obtained calling `utils::ParticleTools::GetDecayString(event.MCTrue().ParticleTree)`. A use case might be this:
+```cpp
+#include "analysis/utils/ParticleTools.h"
+
+...
+
+// example filling all seen MC decay channels:
+hist_channels->Fill(utils::ParticleTools::GetDecayString(event.MCTrue().ParticleTree).c_str(), 1);
+
+// store the production and decay channel in a string
+// sanitize the strings by replacing characters like different brackets, colons, hashtags etc. by an underscore
+string production = utils::ParticleTools::GetProductionChannelString(event.MCTrue().ParticleTree);
+string decaystring = utils::ParticleTools::GetDecayString(event.MCTrue().ParticleTree);
+decaystring = utils::ParticleTools::SanitizeDecayString(decaystring);
+```
+The method `SanitizeDecayString` can be used with other strings as well, not only the decay string.
+
+You can also compare particle trees if they're the same. This is done by calling the `IsEqual` method of `TParticleTree_t` objects. Let's say you have two of those objects, `tree1` and `tree2`, then you can check if they're the same by calling `tree1->IsEqual(tree2, utils::ParticleTools::MatchByParticleName)`.
+
+Since the particle tree is known in MC, you can also request certain particles or a list of all particles or all particles of the same type and work with this:
+```cpp
+// we only want to work on MC, since on data there's no sich thing as ParticleTree available
+if (!event.Reconstructed().ID.isSet(TID::Flags_t::MC))
+    return;
+
+const auto& particletree = event.MCTrue().ParticleTree;
+if (particletree) {
+    auto mctrue_particles = utils::ParticleTypeList::Make(data.ParticleTree);
+    auto particles = mctrue_particles.GetAll();
+    // count the number of electrons and protons in our MC event
+    auto nCharged = std::count_if(particles.begin(), particles.end(), [] (TParticlePtr p) {
+                      return p->Type() == ParticleTypeDatabase::eCharged; });
+
+    // find certain particles in the tree
+    const auto etaprime = utils::ParticleTools::FindParticle(ParticleTypeDatabase::EtaPrime, particletree);
+    const auto pi0 = utils::ParticleTools::FindParticle(ParticleTypeDatabase::Pi0, particletree);  // will return the first found pi0 if there are more in the decay
+    const auto photons = utils::ParticleTools::FindParticles(ParticleTypeDatabase::Photon, particletree);
+
+    // select particles by hand, might be useful to have more flexibility or add special criteria
+    TParticleList gammas;
+    for (auto p : particles)
+        if (p->Type() == ParticleTypeDatabase::Photon)
+            gammas.push_back(p);
+} else
+    LOG_N_TIMES(1, WARNING) << "No particle tree found, only Geant or Pluto file provided, not both";
+```
+A list of all known and used particle types can be found in [`base/ParticleType.h`](https://github.com/A2-Collaboration/ant/blob/master/src/base/ParticleType.h).
 ***
 **[WIP starting here]**
 
