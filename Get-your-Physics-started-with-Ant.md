@@ -491,7 +491,71 @@ Since the `ShortEnergy` of a cluster is used for this, doing a PSA only makes se
 
 ### Example using Proton Photon Combinatorics
 
-> TODO, will be added soon
+One thing you might want to do in your analysis is determining the proton in your final state. You can do this for example by checking kinematic properties of your specific decay channel of interest and/or selecting the possible proton candidate from a dEvE plot by plotting the energy deposited in the vetos (PID or TAPS Veto) against the energy deposit in the calorimeter; this plot is often called banana plot in A2 since the shape of the proton band looks due to its curvature similar to a banana. Depending on how you want to select it, you might want to test different combinations of your candidates by e.g. looping over your candidates and testing each candidate as the possible proton while all the other candidates are treated as photons. If this is the case, then [`utils/ProtonPhotonCombs.h`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/ProtonPhotonCombs.h) ist what you're looking for. You can create an object of this struct and use this to easily iterate over the aforementioned combinations, even applying filters (or cuts) on the combinations to discard combinations which do not fulfill kinematic properties the desired combination can have.
+
+Let's have a look at how to use it. In the following example a few short definitions using `using` are used as an alias for longer expressions since programmers are lazy. In the header file we have to include the following:
+```cpp
+#include "analysis/utils/ProtonPhotonCombs.h"
+
+...
+
+using particle_comb_t = utils::ProtonPhotonCombs::comb_t;
+using particle_combs_t = utils::ProtonPhotonCombs::Combinations_t;
+```
+The alias `particle_comb(s)_t` will be used for the combination(s) returned by `ProtonPhotonCombs`. It then can be used in the cc file inside `ProcessEvent()` using some example selection criteria and looping over the `combs_t` like this:
+```cpp
+utils::ProtonPhotonCombs proton_photons(event.Reconstructed().Candidates);
+
+for (const TTaggerHit& taggerhit : data.TaggerHits) {
+    // the already discussed promptrandom check
+    promptrandom.SetTaggerTime(triggersimu.GetCorrectedTaggerTime(taggerhit));
+    if (promptrandom.State() == PromptRandom::Case::Outside)
+        continue;
+
+    // We create the combinations which are stored in selection.
+    // We will also apply some filters here to illustrate how to use them.
+    // With Observe() you can fill a histogram with entries after each filter step to monitor
+    // what the efficiency is using a lambda expression and capturing the histogram used for filling
+    // (which has to be defined in the constructor of your class, e.g.
+    //   hist = HistFac.makeTH1D(" Accepted Events", "step", "#", BinSettings(10), "steps");)
+    particle_combs_t selection = proton_photons()
+            .Observe([hist] (const std::string& s) { hist->Fill(s.c_str(), 1.); }, "[S] ")
+            // require 3 photons
+            .FilterMult(3, settings.max_discarded_energy)
+            // require the missing mass to be in a mass windows of 300 MeV around the proton mass
+            .FilterMM(taggerhit, ParticleTypeDatabase::Proton.GetWindow(300).Round())
+            // add a custom filter which checks the proton kinematics and only allows protons to have a theta angle less than 50°
+            .FilterCustom([] (const particle_comb_t& p) {
+                if (std_ext::radian_to_degree(p.Proton->Theta()) > 50)
+                    return true;
+                return false;
+            }, "proton #vartheta")  // the name of this custom filter which will be used for filling in hist
+            // as an example for another custom filter we require no more than 1 photon candidate with a veto energy of more than 0.2 MeV
+            .FilterCustom([] (const particle_comb_t& p) {
+                if (std::count_if(p.Photons.begin(), p.Photons.end(),
+                                  [](TParticlePtr g){ return g->Candidate->VetoEnergy > .2; }) > 1)
+                    return true;
+                return false;
+            }, "max 1 photon with vetoE>.2");
+
+    // if our selection is empty, we continue to the next combination
+    if (selection.empty())
+        continue;
+
+    // lover over the different combinations in the selection
+    for (const auto& cand : selection) {
+        hist_mm->Fill(cand.MissingMass, promptrandom.FillWeight());
+        LorentzVec IM;
+        for (const auto& p : cand.Photons)
+            IM += *p;
+        hist_im->Fill(IM.M());
+        hist_protonTheta->Fill(std_ext::radian_to_degree(cand.Proton->Theta));
+    }
+}
+```
+The order of the two loops might not be very wise in this particular case, unless you want to check some things where the beam photon is needed. In the code snippet above only a few histograms are filled in order to illustrate how to access certain information from the combinations. Note that only values of the combinations are filled and hence accessible if the corresponding filter is used. So `cand.MissingMass` would return 0 if no MM filter would've been applied.
+
+This routine might be very useful if you have an event signature with a proton and only photons or photons and electrons with their low mass and hence treatable as photons as a simplification and then want to determine which combination (basically which candidate is the proton) is the right one by using a kinematic fit. This will be explained later [here](#kinematic-fitting).
 
 ### Particles in case of MC
 
