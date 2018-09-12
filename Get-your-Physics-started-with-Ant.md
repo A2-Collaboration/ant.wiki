@@ -608,12 +608,76 @@ if (particletree) {
     LOG_N_TIMES(1, WARNING) << "No particle tree found, only Geant or Pluto file provided, not both";
 ```
 A list of all known and used particle types can be found in [`base/ParticleType.h`](https://github.com/A2-Collaboration/ant/blob/master/src/base/ParticleType.h).
+
+## Slowcontrol and Scaler Reads
+
+One important object within `TEventData` not mentioned yet is [`TSlowControl`](https://github.com/A2-Collaboration/ant/blob/master/src/tree/TSlowControl.h), or rather a vector of those called `SlowControls`. Slowcontrols in Ant handle Scaler reads and other information not changing on a per-event basis, like Tagging Efficiencies. They live in the [`slowcontrol`](https://github.com/A2-Collaboration/ant/tree/master/src/analysis/slowcontrol) directory and are implemented as variables or processors. They are defined in the files [`SlowControlProcessors.h`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/slowcontrol/SlowControlProcessors.h) and [`SlowControlVariables.h`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/slowcontrol/SlowControlVariables.h) respectively. The implementation itself of those objects can be found in the corresponding subdirectories.
+
+If you want to work with Scaler reads or other Slowcontrol data in your analysis, you need to include the file [`slowcontrol/SlowControlVariables.h`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/slowcontrol/SlowControlVariables.h) in your physics class. Since Scaler reads and hence other values based on them do not change each event, they are handled a bit differently compared to what was discussed so far. Let's assume you want to do something like a cross section measurement and need the livetime of the experiment. Or you want to check the Ladder/P2 ratio. To tell Ant which slowcontrols you want to monitor and which values you want to get, you request this in the constructor of your physics class:
+```cpp
+PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts):
+    Physics(name, opts)
+{
+    slowcontrol::Variables::TaggerScalers->Request();
+    slowcontrol::Variables::Beam->Request();
+    slowcontrol::Variables::Trigger->Request();
+}
+```
+
+Now that Ant is aware of the slowcontrol values we need, we can utilize this in our `ProcessEvent` method:
+```cpp
+void PhysicsClass::ProcessEvent(const TEvent&, manager_t&)
+{
+...
+
+    double taggerOr, p2, livetime;
+
+    // only process slowcontrol data if we have a new scaler read
+    if (slowcontrol::Variables::TaggerScalers->HasChanged())
+    {
+        taggerOr = slowcontrol::Variables::TaggerScalers->GetTaggerOr();
+        p2       = slowcontrol::Variables::Beam->GetIonChamber();
+        livetime = slowcontrol::Variables::Trigger->GetExpLivetime();
+        // show Ladder/P2 info in the terminal
+        LOG(INFO) << " ladder/p2 = "
+                  << taggerOr << " / " << p2
+                  << " = " << taggerOr / p2;
+    }
+```
+
+Tagging Efficiencies can be used in a similar fasion. In this case you need to request the `TaggEff` variable:
+```cpp
+slowcontrol::Variables::TaggEff->Request();
+```
+
+And then again in your `ProcessEvent` you obtain the Tagging Efficiency for the current Tagger channel like this:
+```cpp
+void PhysicsClass::ProcessEvent(const TEvent&, manager_t&)
+{
+...
+
+    for (const auto& taggerHit: data.TaggerHits) {
+        // promptrandom check as discussed before
+        promptrandom.SetTaggerTime(triggersimu.GetCorrectedTaggerTime(taggerHit));
+        if (promptrandom.State() == PromptRandom::Case::Outside)
+            continue;
+
+        double TaggEff, TaggEffErr;
+        {
+            const auto taggEff = slowcontrol::Variables::TaggEff->Get(taggerHit.Channel);
+            TaggEff            = taggEff.Value;
+            TaggEffErr         = taggEff.Error;
+        }
+        // work with the TaggEff values
+    }
+```
+
+For more examples you might want to have a look at the [`debugScaler`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/misc/debugScalers.cc) or [`debugTaggEff`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/misc/debugTaggEff.cc) class.
+
 ***
 **[WIP starting here]**
 
 Will be extended soonish
-
-## Slowcontrol and Scaler Reads
 
 # Kinematic Fitting
 
