@@ -108,7 +108,7 @@ In case you skipped the ROOT5 part above: Before you continue, make sure you con
 
 Then execute these lines and also add them to your `~/.bashrc` to publish the install location of Pluto:
 
-    export PLUTOSYS=$HOME/opt/pluto6
+    export PLUTOSYS=$HOME/opt/pluto6/build
     export LD_LIBRARY_PATH=$PLUTOSYS:$LD_LIBRARY_PATH
 
 # Install Ant
