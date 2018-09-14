@@ -73,6 +73,10 @@ Then create a build directory inside of it and build:
 
 # Install Pluto
 
+### ROOT5 Case
+
+If you chose ROOT6, have a look at the [instructions for pluto6](#root6-case).
+
 First, get the source code:
 
     cd ~/opt
@@ -83,17 +87,28 @@ Before you continue, make sure you configured your environment for ROOT by `sour
 
     make
 
-but if you are using ROOT6, you need to use the following steps:
-
-    git checkout pluto6
-    cmake .
-    make
-
-Note again that you need to have the ROOT environment variables set with `thisroot.sh`, same as for ROOT5.
-
 Then execute these lines and also add them to your `~/.bashrc` to publish the install location of Pluto:
 
     export PLUTOSYS=$HOME/opt/pluto
+    export LD_LIBRARY_PATH=$PLUTOSYS:$LD_LIBRARY_PATH
+
+### ROOT6 Case
+
+For ROOT6 you need a modified version, called pluto 6:
+
+    cd ~/opt
+    git clone https://github.com/A2-Collaboration/pluto6
+    cd pluto6
+
+In case you skipped the ROOT5 part above: Before you continue, make sure you configured your environment for ROOT by `source`ing `thisroot.sh`, see above. Then to build pluto6 for ROOT6, create a build directory and compile it:
+
+    mkdir build && cd build
+    cmake ..
+    make
+
+Then execute these lines and also add them to your `~/.bashrc` to publish the install location of Pluto:
+
+    export PLUTOSYS=$HOME/opt/pluto6
     export LD_LIBRARY_PATH=$PLUTOSYS:$LD_LIBRARY_PATH
 
 # Install Ant
