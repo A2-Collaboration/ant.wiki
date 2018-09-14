@@ -94,7 +94,7 @@ Then execute these lines and also add them to your `~/.bashrc` to publish the in
 
 ### ROOT6 Case
 
-For ROOT6 you need a modified version, called pluto 6:
+For ROOT6 you need a modified version, called [pluto6](https://github.com/A2-Collaboration/pluto6):
 
     cd ~/opt
     git clone https://github.com/A2-Collaboration/pluto6
