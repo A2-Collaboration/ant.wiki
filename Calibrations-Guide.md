@@ -1,7 +1,7 @@
 # Table of Contents
 1. [Ant calibrations overview](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#ant-calibration-overview)
 2. [Preparation](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#preparation)
-3. [Calibrating](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrating)
+3. [Calibration Process](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibration-process)
 4. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
 5. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
 6. [How To's, Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#how-tos-tips-and-tricks)
@@ -27,7 +27,7 @@ Before you start your calibration efforts, certain preparations are needed or re
 3. Find good data files to calibrate on  
  For some of the calibrations, only a smaller subset of your beam time is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://wwwa2.kph.uni-mainz.de/intern/daqwiki/analysis/beamtimes)
 
-# Calibrating
+# Calibration Process
 As outlined in the [overview](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#ant-calibrations-overview) above, there are two major steps when performing a specific calibration:
 
 1. Run the corresponding physics class to produce the histograms from which calibration parameters are to be extracted.
