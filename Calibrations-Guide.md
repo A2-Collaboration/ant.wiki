@@ -25,13 +25,30 @@ Before you start your calibration efforts, certain preparations are needed or re
  As the calibration files produced tend to get large, it is recommended to use the GitLab set up on the flora server in KPH Mainz: [https://pbb-flora.kph.uni-mainz.de:8081](https://pbb-flora.kph.uni-mainz.de:8081). In the [How To section](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) below you can find instructions on how to set up a personal repository on the Flora GitLab. However, to have a common collection of all created calibrations, it is better if you join the ant_calibration group (as an existing member to add you) and create a project there for the beam time you are calibrating.
 
 3. Find good data files to calibrate on  
- For some calibrations, only a smaller subset of your beam time is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, trawl through the elog and make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://wwwa2.kph.uni-mainz.de/intern/daqwiki/analysis/beamtimes)
+ For some of the calibrations, only a smaller subset of your beam time is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://wwwa2.kph.uni-mainz.de/intern/daqwiki/analysis/beamtimes)
 
 # Calibrating
-Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations. Each calibration corresponding to the physics classes you specified in your **Antrc** must be run and then committed before moving to the next. Once all are run and committed once, submit to the farm for the next iteration, if required. After a sufficient amount of iterations, change your **Antrc** file and repeat for the next set of calibrations (see [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) for examples of how calibrations should look when they've been iterated enough.) For example, you would calibrate CB Time, commit the new CB_Time calibration file, calibrate and commit PID Time, and so on for all those in the first step in the [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations), and then go to the next set of calibrations. In some cases, you would re-submit to the farm for more iterations before the next calibration.
+As outlined in the [overview](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#ant-calibrations-overview) above, there are two major steps when performing a specific calibration:
 
-## Running Calibrations
-1. Move into your **root** directory from where you submitted the jobs to the farm. This directory is created for you when you submit jobs to the farm, and holds all the root files.
+1. Run the corresponding physics class to produce the histograms from which calibration parameters are to be extracted.
+
+2. Run the GUI that handles the histograms to extract and save the calibration parameters.
+
+A third step, based on whether or not you are git-tracking your calibrations, is:
+
+3. Commit the newly created calibration files to your git repository.
+
+These two or three steps are done for each calibration. For some calibrations, you only need to do them once, and for other, many iterations of these steps must be done. Below you will find more information on how to do each step in the sub sections [Running the physics classes](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-physics-classes), [Running the calibration GUI](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-calibration-gui) and [Committing to the git repository](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#committing-to-the-git-repository)
+
+In the section [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations) below, it is attempted to provide a reasonable order of the different calibrations performed on the different detectors. Of course you must use your own good judgement. Eg. if you find strange behaviours in the spectra, you need to look into what causes these. Perhaps a previous calibration must be re-done, perhaps some runs needs to be excluded etc.
+
+In the section [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) you can see some examples of how calibrations should look when they've been iterated enough.
+
+## Running the physics classes
+
+## Running the calibration GUI
+1. Move into the directory that holds all the root-files created by the physics class. If you ran the physics class by submitting the jobs to the farm on blaster, you will find them in the directory called **root** which was created in the directory from where you submitted the jobs to the farm.
+
 2. Run the following code:
 
 `Ant-calib -s <name of current setup> -c <calibration class> <all output root files from farm> --default`
@@ -53,10 +70,10 @@ Note: The PID Phi Angle calibration will not have a line of black dots, but rath
 
 [[img/calibguide/PID_PhiAngle_Calib_3.png]]
 
-## Committing Calibrations
-After every calibration, you must commit to the GIT directory you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
-1. Navigate to your GIT repository in the terminal. It should contain a directory called **calibration**, and likely a **README.md** file.
-2. Use the following lines of commands (one at a time) to add the new calibration, commit it, and push it to your GIT repository online:
+## Committing to the Git repository
+After every calibration, you must commit to the Git repository you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
+1. Navigate to your Git repository in the terminal. It should contain a directory called **calibration**, and likely a **README.md** file.
+2. Use the following lines of commands (one at a time) to add the new calibration, commit it, and push it to your Git repository online:
 
 `git add <name of files you've changed>` or `git add *`
 
