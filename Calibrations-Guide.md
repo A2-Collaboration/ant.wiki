@@ -37,7 +37,7 @@ To be able to push and pull from GITLab with your new repository, you'll need to
 
 For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_init.png]]
+[[img/git_init.png]]
 
 Note: Your GIT repository should have the same name as the setup you’ve
 created for your calibrations. 
