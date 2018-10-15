@@ -236,7 +236,7 @@ As seen below, you want the data in the time histograms to line up with x=0. The
 
 **After:**
 
-[[img/calibguideCB_Energy_20.png]]
+[[img/calibguide/CB_Energy_20.png]]
 
 (20 iterations)
 
