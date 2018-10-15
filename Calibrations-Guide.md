@@ -56,7 +56,7 @@ created for your calibrations.
 
 For example:
 
-[[img/calibguide/git%20config.png]]
+[[img/calibguide/git_config.png]]
 
 6. In your GIT repository (in the terminal) create a **README** file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
 
@@ -119,7 +119,7 @@ Once the farm has finished the job you've submitted, reference this section for 
 
 For example:
 
-[[img/calibguide/Ant-calib_CB_Time_*.png]]
+[[img/calibguide/Ant-calib_CB_Time.png]]
 
 3. In the GUI that pops up, you’ll want to make sure all the channel graphs are fitted. If a channel is fitted like the following examples:
 
@@ -147,7 +147,7 @@ After every calibration, you must commit to the GIT directory you created for th
 
 For example:
 
-[[img/calibguide/git_add_*.png]]
+[[img/calibguide/git_add.png]]
 [[img/calibguide/git_commit_CB_Time_calibration.png]]
 [[img/calibguide/git_push.png]]
 
@@ -250,7 +250,7 @@ As seen below, you want the data in the time histograms to line up with x=0. The
 ### Tagger_Time
 **Before:**
 
-[[img/calibguide/Example%20Bad%20TDC%20Plot.png]]
+[[img/calibguide/Example_Bad_TDC_Plot.png]]
 
 **After:**
 
