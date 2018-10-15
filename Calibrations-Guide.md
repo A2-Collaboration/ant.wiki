@@ -1,10 +1,19 @@
 # Table of Contents
-1. [Preparation](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#preparation)
-2. [Calibrating](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrating)
-3. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
-4. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
-5. [How To's, Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#how-tos-tips-and-tricks)
-6. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
+1. [Ant calibrations overview](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#ant-calibration-overview)
+2. [Preparation](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#preparation)
+3. [Calibrating](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrating)
+4. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
+5. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
+6. [How To's, Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#how-tos-tips-and-tricks)
+7. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
+
+# Ant calibrations overview
+A calibration module, in general, consists of three parts: 
+  * A physics class which produces histograms for each detector channel (usually a 2D histogram)
+  * A GUI displaying the histograms channel-wise and inferring calibration parameters
+  * A reconstruction hook applying the calibration parameters during reconstruction
+
+The calibration module is supported by the calibration data manager, which uses a file-based database to load/store calibration parameters. All calibrations for a beam-time (or some chunk of data to be analysed) are configured by the Setup living in ExpConfig.
 
 # Preparation
 Before you start your calibration efforts, certain preparations are needed or recommended:
@@ -14,6 +23,9 @@ Before you start your calibration efforts, certain preparations are needed or re
 2. git-track your calibration  
  Besides the obvious advantages of git-tracking each step in your calibration, you can also more easily share your calibration with others who want to analyse the same beam time.  
  As the calibration files produced tend to get large, it is recommended to use the GitLab set up on the flora server in KPH Mainz: [https://pbb-flora.kph.uni-mainz.de:8081](https://pbb-flora.kph.uni-mainz.de:8081). In the [How To section](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) below you can find instructions on how to set up a personal repository on the Flora GitLab. However, to have a common collection of all created calibrations, it is better if you join the ant_calibration group (as an existing member to add you) and create a project there for the beam time you are calibrating.
+
+3. Find good data files to calibrate on  
+ For some calibrations, only a smaller subset of your beam time is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, trawl through the elog and make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://wwwa2.kph.uni-mainz.de/intern/daqwiki/analysis/beamtimes)
 
 # Calibrating
 Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations. Each calibration corresponding to the physics classes you specified in your **Antrc** must be run and then committed before moving to the next. Once all are run and committed once, submit to the farm for the next iteration, if required. After a sufficient amount of iterations, change your **Antrc** file and repeat for the next set of calibrations (see [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) for examples of how calibrations should look when they've been iterated enough.) For example, you would calibrate CB Time, commit the new CB_Time calibration file, calibrate and commit PID Time, and so on for all those in the first step in the [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations), and then go to the next set of calibrations. In some cases, you would re-submit to the farm for more iterations before the next calibration.
