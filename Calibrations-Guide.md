@@ -46,7 +46,7 @@ created for your calibrations.
 
 4. Click the + sign in the top right-hand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public.
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/GITLab_New_Project.png]]
+[[img/calibguide/GITLab_New_Project.png]]
 
 5. Back in the terminal, type the following two lines of commands for a global setup (one at a time):
 
@@ -56,7 +56,7 @@ created for your calibrations.
 
 For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git%20config.png]]
+[[img/calibguide/git%20config.png]]
 
 6. In your GIT repository (in the terminal) create a **README** file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
 
@@ -68,9 +68,9 @@ For example:
 
 For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/touch_README.png]]
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_add_README.png]]
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_first_commit.png]]
+[[img/calibguide/touch_README.png]]
+[[img/calibguide/git_add_README.png]]
+[[img/calibguide/git_first_commit.png]]
 
 7. Still in your GIT repository (in the terminal) type the following two commands (one at a time):
 
@@ -80,8 +80,8 @@ For example:
 
 For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_remote_add_origin.png]]
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_push.png]]
+[[img/calibguide/git_remote_add_origin.png]]
+[[img/calibguide/git_push.png]]
 
 Note: Use the ssh link, not the https link.
 
@@ -90,11 +90,11 @@ Note: Use the ssh link, not the https link.
 
 2. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the good run files from the beamtime. For example: 
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Run_Files_List.png]]
+[[img/calibguide/Run_Files_List.png]]
 
 3. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations) for the order in which calibrations should be done.) For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Antrc.png]]
+[[img/calibguide/Antrc.png]]
 
 Note: `-s Setup_2018_05` doesn't need to be added if the time stamp was properly changed in the setup file; however, it is added here as a precaution to ensure that Ant knows which setup to use.
 
@@ -104,7 +104,7 @@ Note: `-s Setup_2018_05` doesn't need to be added if the time stamp was properly
 
 For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/AntSubmit.png]]
+[[img/calibguide/AntSubmit.png]]
 
 Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
 
@@ -119,20 +119,20 @@ Once the farm has finished the job you've submitted, reference this section for 
 
 For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/Ant-calib_CB_Time_*.png]]
+[[img/calibguide/Ant-calib_CB_Time_*.png]]
 
 3. In the GUI that pops up, you’ll want to make sure all the channel graphs are fitted. If a channel is fitted like the following examples:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_fit.png]]
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_fit.png]]
+[[img/calibguide/PID_fit.png]]
+[[img/calibguide/TAPS_fit.png]]
 
 then hit **Next**(or the **n** key) to move to the next graph. If it is not fitted, see the section [Fitting Histograms](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#fitting-histograms) for how to fit histograms before moving on to the next graph. If there is no data or something unexpected/strange, make a note of it and the channel. Once you go through all of the channels, you can hit **Finish Slice**(or the space bar) to finish the calibration. A bunch of black dots will appear, and if the calibration is well done, they will form a fairly straight line, like so:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPSVeto_black_dots.png]]
+[[img/calibguide/TAPSVeto_black_dots.png]]
 
 Note: The PID Phi Angle calibration will not have a line of black dots, but rather a diagonal line of x's that should look like the following:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_PhiAngle_Calib_3.png]]
+[[img/calibguide/PID_PhiAngle_Calib_3.png]]
 
 ## Committing Calibrations
 After every calibration, you must commit to the GIT directory you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
@@ -147,9 +147,9 @@ After every calibration, you must commit to the GIT directory you created for th
 
 For example:
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_add_*.png]]
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_commit_CB_Time_calibration.png]]
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/git_push.png]]
+[[img/calibguide/git_add_*.png]]
+[[img/calibguide/git_commit_CB_Time_calibration.png]]
+[[img/calibguide/git_push.png]]
 
 Note: Use the command `git status` to check if you have a clean, working tree; if not, you may have missed something you need to commit. Ant-calib will complain if your repository is dirty.
 
@@ -198,109 +198,109 @@ As seen below, you want the data in the time histograms to line up with x=0. The
 ### CB_Time
 **Before:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Time_1.png]]
+[[img/calibguide/CB_Time_1.png]]
 
 (1 iteration)
 
 **After:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Time_3.png]]
+[[img/calibguide/CB_Time_3.png]]
 
 (3 iterations)
 
 ### PID_Time
 **Before:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_Time_1.png]]
+[[img/calibguide/PID_Time_1.png]]
 
 (1 iteration)
 
 **After:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_Time_5.png]]
+[[img/calibguide/PID_Time_5.png]]
 
 (5 iterations)
 
 ### TAPS_Time
 **Before:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_Time_1.png]]
+[[img/calibguide/TAPS_Time_1.png]]
 
 (1 iteration)
 
 **After:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_Time_7.png]]
+[[img/calibguide/TAPS_Time_7.png]]
 
 (7 iterations)
 
 ### TAPSVeto_Time
 **Before:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPSVeto_Time_1.png]]
+[[img/calibguide/TAPSVeto_Time_1.png]]
 
 (1 iteration)
 
 **After:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPSVeto_Time_5.png]]
+[[img/calibguide/TAPSVeto_Time_5.png]]
 
 (5 iterations)
 
 ### Tagger_Time
 **Before:**
 
-[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/Example%20Bad%20TDC%20Plot.png]]
+[[img/calibguide/Example%20Bad%20TDC%20Plot.png]]
 
 **After:**
 
-[[https://github.com/MichaelPerry2/Tagging-Efficiency-Images/blob/master/ProperTDC.png]]
+[[img/calibguide/ProperTDC.png]]
 
 ### PID_PhiAngle
 **Before:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_PhiAngle_1.png]]
+[[img/calibguide/PID_PhiAngle_1.png]]
 
 (1 iteration)
 
 **After:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_PhiAngle_3.png]]
+[[img/calibguide/PID_PhiAngle_3.png]]
 
 (3 iterations)
 
 ## Pedestals
 ### PID_Energy
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/PID_Pedestals_Timing_1.png]]
+[[img/calibguide/PID_Pedestals_Timing_1.png]]
 
 ### TAPS_Energy
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/TAPS_Pedestals_3.png]]
+[[img/calibguide/TAPS_Pedestals_3.png]]
 
 ## Energy Relative Gains
 ### CB_Energy
 **Before:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_1.png]]
+[[img/calibguide/CB_Energy_1.png]]
 
 (1 iteration)
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_5.png]]
+[[img/calibguide/CB_Energy_5.png]]
 
 (5 iterations)
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_10.png]]
+[[img/calibguide/CB_Energy_10.png]]
 
 (10 iterations)
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_15.png]]
+[[img/calibguide/CB_Energy_15.png]]
 
 (15 iterations)
 
 **After:**
 
-[[https://github.com/jlchisholm/calibration-wiki-images/blob/master/CB_Energy_20.png]]
+[[img/calibguideCB_Energy_20.png]]
 
 (20 iterations)
 
