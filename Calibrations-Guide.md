@@ -1,112 +1,12 @@
 # Table of Contents
-1. [Making a Setup](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#making-a-setup)
-2. [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab)
-3. [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm)
-4. [Calibrating](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrating)
-5. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
-6. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
-7. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
-8. [Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#tips-and-tricks)
+1. [Preparation](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#preparation)
+2. [Calibrating](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#calibrating)
+3. [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations)
+4. [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations)
+5. [How To's, Tips and Tricks](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#how-tos-tips-and-tricks)
+6. [Troubleshooting](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#troubleshooting)
 
-# Making a Setup
-This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
-
-1. Navigate to **ant/src/expconfig/setups**. Copy the last setup file and rename the copy to represent the current setup.
-2. Open up the newly created setup file using a text editor. Replace comments of the last setup with the current setup, comment out flags for Broken, BadTDC, and NoCalibFill elements (to be filled it later), and change the time stamp to that of the current beamtime’s start and end dates.
-3. In your **ant** directory, create a **build** folder and **cd** into it. Type `cmake ..` and then `make` to compile.
-Note: This must be done everytime the setup file is changed.
-
-# Setting Up GIT Repository with GITLab
-## Generating an SSH Key
-To be able to push and pull from GITLab with your new repository, you'll need to generate an SSH key, as outlined in this section.
-1. In your home directory, type `ssh-keygen -t rsa`. When asked to enter a file in which to save the key, simply hit the **enter** key (to save it in your home directory.) At the prompt, enter the password you wish to use. Note: Do NOT forget this password - there is no way of later changing or retrieving it.
-
-2. Use the command `cat .ssh/id_rsa.pub` to print the key to the terminal. Copy this text, which starts with **ssh-rsa**.
-
-3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
-
-4. Click **Profile settings** in the top right corner. In the menu on the left-hand side, select **SSH Keys**. Then click **Add SSH Key** in the top right.
-
-5. Give your key a title and paste the key you copied from the terminal into the text box labeled **Key**. Click **Add key**.
-
-## Initializing Repository
-1. Create a directory outside of your ant directory. It can be called something like **ant_database**.
-2. Inside that directory you just created, initialize a GIT repository with the name of your current setup. This can be done with the following code:
-
-`git init <name of setup>` 
-
-For example:
-
-[[img/calibguide/git_init.png]]
-
-Note: Your GIT repository should have the same name as the setup you’ve
-created for your calibrations. 
-
-3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
-
-4. Click the + sign in the top right-hand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public.
-
-[[img/calibguide/GITLab_New_Project.png]]
-
-5. Back in the terminal, type the following two lines of commands for a global setup (one at a time):
-
-`git config −−global user.name ”<your first name> <your last name>”`
-
-`git config −−global user.email ”<your KPH email>”`
-
-For example:
-
-[[img/calibguide/git_config.png]]
-
-6. In your GIT repository (in the terminal) create a **README** file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
-
-`touch README.md`
-
-`git add README.md`
-
-`git commit -m ”<message>”`
-
-For example:
-
-[[img/calibguide/touch_README.png]]
-[[img/calibguide/git_add_README.png]]
-[[img/calibguide/git_first_commit.png]]
-
-7. Still in your GIT repository (in the terminal) type the following two commands (one at a time):
-
-`git remote add origin <ssh link given on GITlab page>`
-
-`git push -u origin master`
-
-For example:
-
-[[img/calibguide/git_remote_add_origin.png]]
-[[img/calibguide/git_push.png]]
-
-Note: Use the ssh link, not the https link.
-
-# Submitting Jobs to the Farm
-1. Make a list of all run files, which usually start with **CBTaggTAPS**. Go through the E-Log (found at https://portal.kph.uni-mainz.de/elog/A2/Main+Logbook+2018/) and note down any files that are not good. This might include junk files, or runs that had errors and were less than ~10 minutes long. If the runs had errors but were ran for a longer period of time they may still having sufficient data to be useful.
-
-2. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the good run files from the beamtime. For example: 
-
-[[img/calibguide/Run_Files_List.png]]
-
-3. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations) for the order in which calibrations should be done.) For example:
-
-[[img/calibguide/Antrc.png]]
-
-Note: `-s Setup_2018_05` doesn't need to be added if the time stamp was properly changed in the setup file; however, it is added here as a precaution to ensure that Ant knows which setup to use.
-
-4. In the same directory as your list of run files and **Antrc** file, submit the jobs to the farm using the following commands:
-
-`AntSubmit −−tag ”<tag>” --clean −−filelist <name of run path file list>.txt`
-
-For example:
-
-[[img/calibguide/AntSubmit.png]]
-
-Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
+# Preparation
 
 # Calibrating
 Once the farm has finished the job you've submitted, reference this section for how to run and commit calibrations. Each calibration corresponding to the physics classes you specified in your **Antrc** must be run and then committed before moving to the next. Once all are run and committed once, submit to the farm for the next iteration, if required. After a sufficient amount of iterations, change your **Antrc** file and repeat for the next set of calibrations (see [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) for examples of how calibrations should look when they've been iterated enough.) For example, you would calibrate CB Time, commit the new CB_Time calibration file, calibrate and commit PID Time, and so on for all those in the first step in the [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations), and then go to the next set of calibrations. In some cases, you would re-submit to the farm for more iterations before the next calibration.
@@ -308,6 +208,124 @@ As seen below, you want the data in the time histograms to line up with x=0. The
 
 ### PID_Energy
 
+# How To's, Tips and Tricks
+## Making a Setup
+This section outlines how to create the setup file for the new beam time. For deeper and more code-focused instructions, see the page on [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup).
+
+1. Navigate to **ant/src/expconfig/setups**. Copy the last setup file and rename the copy to represent the current setup.
+2. Open up the newly created setup file using a text editor. Replace comments of the last setup with the current setup, comment out flags for Broken, BadTDC, and NoCalibFill elements (to be filled it later), and change the time stamp to that of the current beamtime’s start and end dates.
+3. In your **ant** directory, create a **build** folder and **cd** into it. Type `cmake ..` and then `make` to compile.
+Note: This must be done everytime the setup file is changed.
+
+## Setting Up GIT Repository with GITLab
+### Generating an SSH Key
+To be able to push and pull from GITLab with your new repository, you'll need to generate an SSH key, as outlined in this section.
+1. In your home directory, type `ssh-keygen -t rsa`. When asked to enter a file in which to save the key, simply hit the **enter** key (to save it in your home directory.) At the prompt, enter the password you wish to use. Note: Do NOT forget this password - there is no way of later changing or retrieving it.
+
+2. Use the command `cat .ssh/id_rsa.pub` to print the key to the terminal. Copy this text, which starts with **ssh-rsa**.
+
+3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
+
+4. Click **Profile settings** in the top right corner. In the menu on the left-hand side, select **SSH Keys**. Then click **Add SSH Key** in the top right.
+
+5. Give your key a title and paste the key you copied from the terminal into the text box labeled **Key**. Click **Add key**.
+
+### Initializing Repository
+1. Create a directory outside of your ant directory. It can be called something like **ant_database**.
+2. Inside that directory you just created, initialize a GIT repository with the name of your current setup. This can be done with the following code:
+
+`git init <name of setup>` 
+
+For example:
+
+[[img/calibguide/git_init.png]]
+
+Note: Your GIT repository should have the same name as the setup you’ve
+created for your calibrations. 
+
+3. Sign into GIT Lab using your KPH account and password. Link: [https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in](https://pbb-flora.kph.uni-mainz.de:8081/users/sign_in)
+
+4. Click the + sign in the top right-hand side of the page to create a new project. Note: Use the same name that you used to initialize your GIT repository and set it to be public.
+
+[[img/calibguide/GITLab_New_Project.png]]
+
+5. Back in the terminal, type the following two lines of commands for a global setup (one at a time):
+
+`git config −−global user.name ”<your first name> <your last name>”`
+
+`git config −−global user.email ”<your KPH email>”`
+
+For example:
+
+[[img/calibguide/git_config.png]]
+
+6. In your GIT repository (in the terminal) create a **README** file, add it, and commit it, using the following three lines of commands (to be entered one at a time):
+
+`touch README.md`
+
+`git add README.md`
+
+`git commit -m ”<message>”`
+
+For example:
+
+[[img/calibguide/touch_README.png]]
+[[img/calibguide/git_add_README.png]]
+[[img/calibguide/git_first_commit.png]]
+
+7. Still in your GIT repository (in the terminal) type the following two commands (one at a time):
+
+`git remote add origin <ssh link given on GITlab page>`
+
+`git push -u origin master`
+
+For example:
+
+[[img/calibguide/git_remote_add_origin.png]]
+[[img/calibguide/git_push.png]]
+
+Note: Use the ssh link, not the https link.
+
+## Submitting Jobs to the Farm
+1. Make a list of all run files, which usually start with **CBTaggTAPS**. Go through the E-Log (found at https://portal.kph.uni-mainz.de/elog/A2/Main+Logbook+2018/) and note down any files that are not good. This might include junk files, or runs that had errors and were less than ~10 minutes long. If the runs had errors but were ran for a longer period of time they may still having sufficient data to be useful.
+
+2. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the good run files from the beamtime. For example: 
+
+[[img/calibguide/Run_Files_List.png]]
+
+3. Create a file called **Antrc**. In this, list all the options you want to pass to Ant. This will be changed for each set of calibrations (see [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations) for the order in which calibrations should be done.) For example:
+
+[[img/calibguide/Antrc.png]]
+
+Note: `-s Setup_2018_05` doesn't need to be added if the time stamp was properly changed in the setup file; however, it is added here as a precaution to ensure that Ant knows which setup to use.
+
+4. In the same directory as your list of run files and **Antrc** file, submit the jobs to the farm using the following commands:
+
+`AntSubmit −−tag ”<tag>” --clean −−filelist <name of run path file list>.txt`
+
+For example:
+
+[[img/calibguide/AntSubmit.png]]
+
+Note: You can run AntSubmit without using the tag command; AntSubmit will just tag your files with ’Ant’ instead of whatever string you would’ve passed it.
+
+
+## Checking Up on Submitted Jobs
+After submitting jobs to the farm, you can see the status of your job and others by typing `qstat` into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
+`qstat | grep <your username>`
+
+## Listing Multiple Files for Calibrations
+Rather than listing every output root file, one can use an asterisk (*) to list multiple files at once. An asterisk before text will include every file ending in the text followed by the asterisk, and an asterisk after text will include every file beginning with that text. For example:
+* `*.root` will list every file that ends with **.root**
+* `calib*` will list every file beginning with **calib**
+
+## Speeding Up Histogram Fitting in the GUI
+To speed up the process of fitting histograms in the GUI after running Ant-calib (rather than having to click through every single one), try the following: 
+* Check the box near the top that says **AutoContinue**
+* Uncheck the box in the upper right corner the says **Show each fit**
+* Increase the **Chi2/NDF** limit to something more appropriate for the run (closer to the value output in the terminal)
+* Check the box that says **Ignore prev fit params**
+
 # Troubleshooting
 ## Submitting the Wrong Jobs
 If you find that you've accidentally submitted the wrong job to the farm (i.e. you forgot to change your **Antrc**, or forgot to do a certain type of calibration before another) you can kill the jobs rather than waiting for them to finish by using the following command:
@@ -325,20 +343,3 @@ If your data won't fit itself, try the following:
 * Align the blue x0 line with the peak of the data. Then hit **Fit**(or the **f** key).
 * Slide the max and min lines to be closer to the peak of the data. Then hit **Fit**(or the **f** key).
 * Scale the graph so that you can only see the peak in the data. Then hit **SetDefaults**(or the **d** key) and then **Fit**(or the **f** key).
-
-# Tips and Tricks
-## Checking Up on Submitted Jobs
-After submitting jobs to the farm, you can see the status of your job and others by typing `qstat` into the terminal. If you’d like to pick out yours specifically rather than everyone’s, you can use the following command:
-`qstat | grep <your username>`
-
-## Listing Multiple Files for Calibrations
-Rather than listing every output root file, one can use an asterisk (*) to list multiple files at once. An asterisk before text will include every file ending in the text followed by the asterisk, and an asterisk after text will include every file beginning with that text. For example:
-* `*.root` will list every file that ends with **.root**
-* `calib*` will list every file beginning with **calib**
-
-## Speeding Up Histogram Fitting in the GUI
-To speed up the process of fitting histograms in the GUI after running Ant-calib (rather than having to click through every single one), try the following: 
-* Check the box near the top that says **AutoContinue**
-* Uncheck the box in the upper right corner the says **Show each fit**
-* Increase the **Chi2/NDF** limit to something more appropriate for the run (closer to the value output in the terminal)
-* Check the box that says **Ignore prev fit params**
