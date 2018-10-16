@@ -25,7 +25,7 @@ Before you start your calibration efforts, certain preparations are needed or re
  As the calibration files produced tend to get large, it is recommended to use the GitLab set up on the flora server in KPH Mainz: [https://pbb-flora.kph.uni-mainz.de:8081](https://pbb-flora.kph.uni-mainz.de:8081). In the [How To section](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) below you can find instructions on how to set up a personal repository on the Flora GitLab. However, to have a common collection of all created calibrations, it is better if you join the ant_calibration group (as an existing member to add you) and create a project there for the beam time you are calibrating.
 
 3. Find good data files to calibrate on  
- For some of the calibrations, only a smaller subset of your beam time is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://wwwa2.kph.uni-mainz.de/intern/daqwiki/analysis/beamtimes)
+ For some of the calibrations, only a smaller subset of runs, representing your beam time, is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://wwwa2.kph.uni-mainz.de/intern/daqwiki/analysis/beamtimes)
 
 # Calibration Process
 As outlined in the [overview](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#ant-calibrations-overview) above, there are two major steps when performing a specific calibration:
@@ -86,6 +86,8 @@ Note: The PID Phi Angle calibration will not have a line of black dots, but rath
 
 [[img/calibguide/PID_PhiAngle_Calib_3.png]]
 
+### Time dependent calibrations
+
 ## Committing to the Git repository
 After every calibration, you must commit to the Git repository you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
 1. Navigate to your Git repository in the terminal. It should contain a directory called **calibration**, and likely a **README.md** file.
@@ -132,7 +134,8 @@ Pedestals should only require one iteration.
 ### The physics classes
 Pedestal calibrations are needed for the PID, TAPS and TAPSVeto. For PID and PbWO4 there are special pedestal runs collected (usually starting with **CBTaggTAPSPed**). Also, BaF2 and TAPSVeto can be analysed using these files.
 
-Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file. However, this is unfortunately not enough. Before any pedestal-calibrations exists, there is a default value used. You can see it in your Setup file for each Energy-converter. This default must be set to zero for PID, TAPS and TAPSVeto before running the physics classes for a pedestal calibration. Either you do this manually or you can have a look in Setup_2017Plus_NewTagger_Base.cc where the option SetPedestalsToZero was implemented. So, before running the physics classes, modify your Setup file and compile it (if your Setup file is based on the Setup_2017Plus_NewTagger_Base class, the SetPedestalsToZero option is already implemented and you needn't do anyting). If you are using the implemented SetPedestalsToZero option, also add `-S SetPedestalsToZero=1` in your **Antrc** file.  
+Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file. However, this is unfortunately not enough. Before any pedestal-calibrations exists, there is a default value used. You can see it in your Setup file for each Energy-converter. This default must be set to zero for PID, TAPS and TAPSVeto before running the physics classes for a pedestal calibration. Either you do this manually or you can have a look in Setup_2017Plus_NewTagger_Base.cc where the option SetPedestalsToZero was implemented. So, before running the physics classes, modify your Setup file and compile it (if your Setup file is based on the Setup_2017Plus_NewTagger_Base class, the SetPedestalsToZero option is already implemented and you needn't do anyting). If you are using the implemented SetPedestalsToZero option, also add `-S SetPedestalsToZero=1` in your **Antrc** file. Note: this option only works if there are no previous pedestal calibrations available.
+
  The following physics classes produce the needed histograms:
 ```
 -c PID_Energy
@@ -141,11 +144,22 @@ Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** fi
 -c TAPSVeto_Energy
 ```
 ### The calibration GUIs
-The calibration modules have different names than the physics classes for pedestals; they are `PID_Energy_Pedestals`, `TAPS_Energy_Pedestals`, 
+The calibration modules have different names than the physics classes for pedestals; they are `PID_Energy_Pedestals`, `TAPS_Energy_Pedestals`, `TAPS_ShortEnergy_Pedestals` and `TAPSVeto_Energy_Pedestals`.
 
-## 3. Time Walk
-The Time Walk calibration should be performed on the first twenty files (you may create a separate text file for the run paths for these), then one should do an additional **CB_Time** calibration, and finally, one more Time Walk calibration on all data files. Include `-S DisableTimecuts=1` in your **Antrc** file.
-* CB_TimeWalk
+## 3. CB Time Walk
+CB time walk calibrations in Ant relies on the how the time of the CB pulse depends on the uncalibrated energy value, which is why it can be done before any energy calibration.  
+ After completing one time-walk calibration, it is best to redo the CB time calibration.
+
+### The physics classes
+Include `-S DisableTimecuts=1` in your **Antrc** file. The needed physics class is:
+```
+-c CB_TimeWalk
+```
+
+### The calibration GUIs
+The calibration module has the same name as the physics class.  
+ After completing the CB time walk calibration and the CB time calibration you performed earlier, you will likely have found channels which you were unable to calibrate. Maybe they were empty, maybe the spectra looked weird, etc. Make a list of these as they later should be marked as **BadTDC** in the Setup file.
+
 
 ## 4. Energy Relative Gains
 The energy calibrations will require a few iterations (you'll need to re-submit and re-calibrate them multiple times until they look like the examples in [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations).) For the CB Energy calibration run over the first twenty files first, then continue iterating over all run files. Note down any Broken TDCs and label them as such in your setup file.
