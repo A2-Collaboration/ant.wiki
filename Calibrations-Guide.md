@@ -45,6 +45,22 @@ In the section [Order of Calibrations](https://github.com/A2-Collaboration/ant/w
 In the section [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations) you can see some examples of how calibrations should look when they've been iterated enough.
 
 ## Running the physics classes
+If you are running a physics class locally:
+
+`Ant -s <name of current setup> -c <physics class> -i <name of input file> -o <name of output file>`
+
+If you are running the physics classes by submitting jobs to the farm on blaster you must first create a file called Antrc and fill this with the arguments you want to pass to the Ant job.  
+ An example of the content of Antrc:
+```
+-s Setup_2018_05
+-S DisableTimecuts=1
+-c Tagger_Time
+-c CB_Time
+```
+Then create a textfile containing a list of the full paths to all the runs you want to analyse. And, standing in the directory you want the resulting log and root files to end up, you submit to the farm with:
+
+`Ant-Submit --filelist filelist.txt`
+
 
 ## Running the calibration GUI
 1. Move into the directory that holds all the root-files created by the physics class. If you ran the physics class by submitting the jobs to the farm on blaster, you will find them in the directory called **root** which was created in the directory from where you submitted the jobs to the farm.
