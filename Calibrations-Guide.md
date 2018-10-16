@@ -106,25 +106,42 @@ For example:
 Note: Use the command `git status` to check if you have a clean, working tree; if not, you may have missed something you need to commit. Ant-calib will complain if your repository is dirty.
 
 # Order of Calibrations
-This section outlines the order in which calibrations should be completed, and the different parameters that may need to be passed. The physics classes listed in each step can be put in the **Antrc** file together, unless otherwise specified. The setup can also be specified in the **Antrc**, although it may not need to be since the setup file should recognize the time the input files were taken.
+This section outlines a general order in which calibrations can be done. The physics classes listed in each step can be put in the **Antrc** file together, unless otherwise specified. The setup can also be specified in the **Antrc**, although it may not need to be since the setup file should recognize the time the input files were taken.
 
 ## 1. Time Offsets and PID Position
-When submitting the following jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well. These should not need very many iterations (likely you'll only need to do them once.)
-* CB_Time
-* PID_Time
-* TAPS_Time
-* TAPSVeto_Time
-* Tagger_Time
-* PID_PhiAngle
+These should not need many iterations, likely you'll only need to do them once.
 
-Note: During the time calibrations, note down bad channels and later mark them as **BadTDC** in the setup file.
+### The physics classes
+When submitting the jobs to the farm, as outlined in [Submitting Jobs to the Farm](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#submitting-jobs-to-the-farm), be sure to include the command `-S DisableTimecuts=1` in your **Antrc** as well. Below are the physics classes which produce the necessary histograms for these calibrations and you can list them in the **Antrc** file as this:
+```
+- CB_Time
+- PID_Time
+- TAPS_Time
+- TAPSVeto_Time
+- Tagger_Time
+- PID_PhiAngle
+```
+### The calibration GUIs
+The calibration modules, that will display and fit the histograms needed for each of the time calibrations as well as the PID position cailbration, have the same name as the physics classes. Run these, one after another, as specified [here](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-calibration-gui). After each completed calibration, commit the newly created calibration files to the git repository.
+
+Note: During the time calibrations, note down bad channels. Before running energy calibrations we'd like to mark these in the setup file as as **BadTDC**.
 
 ## 2. Pedestals
-These are needed for the PID and PbWO4. There are special pedestal runs collected (usually starting with **CBTaggTAPSPed**), so rather than running the calibration over all run files, just run it over these (you may create a separate text file for the run paths for these.) Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file. Pedestals should only require one iteration.
-* PID_Energy
-* TAPS_Energy
+Pedestals should only require one iteration.
 
-Note: The calibration classes have different names than the physics classes for pedestals; they are **PID_Energy_Pedestals** and **TAPS_Energy_Pedestals**.
+### The physics classes
+Pedestal calibrations are needed for the PID, TAPS and TAPSVeto. For PID and PbWO4 there are special pedestal runs collected (usually starting with **CBTaggTAPSPed**). Also, BaF2 and TAPSVeto can be analysed using these files.
+
+Include `-S DisableThresholds=1` and `-S DisableTimecuts=1` in your **Antrc** file. However, this is unfortunately not enough. Before any pedestal-calibrations exists, there is a default value used. You can see it in your Setup file for each Energy-converter. This default must be set to zero for PID, TAPS and TAPSVeto before running the physics classes for a pedestal calibration. Either you do this manually or you can have a look in Setup_2017Plus_NewTagger_Base.cc where the option SetPedestalsToZero was implemented. So, before running the physics classes, modify your Setup file and compile it (if your Setup file is based on the Setup_2017Plus_NewTagger_Base class, the SetPedestalsToZero option is already implemented and you needn't do anyting). If you are using the implemented SetPedestalsToZero option, also add `-S SetPedestalsToZero=1` in your **Antrc** file.  
+ The following physics classes produce the needed histograms:
+```
+-c PID_Energy
+-c TAPS_Energy
+-c TAPS_ShortEnergy
+-c TAPSVeto_Energy
+```
+### The calibration GUIs
+The calibration modules have different names than the physics classes for pedestals; they are `PID_Energy_Pedestals`, `TAPS_Energy_Pedestals`, 
 
 ## 3. Time Walk
 The Time Walk calibration should be performed on the first twenty files (you may create a separate text file for the run paths for these), then one should do an additional **CB_Time** calibration, and finally, one more Time Walk calibration on all data files. Include `-S DisableTimecuts=1` in your **Antrc** file.
