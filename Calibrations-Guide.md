@@ -79,6 +79,7 @@ For example:
 [[img/calibguide/PID_fit.png]]
 [[img/calibguide/TAPS_fit.png]]
 
+
 then hit **Next**(or the **n** key) to move to the next graph. If it is not fitted, see the section [Fitting Histograms](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#fitting-histograms) for how to fit histograms before moving on to the next graph. If there is no data or something unexpected/strange, make a note of it and the channel. Once you go through all of the channels, you can hit **Finish Slice**(or the space bar) to finish the calibration. A bunch of black dots will appear, and if the calibration is well done, they will form a fairly straight line, like so:
 
 [[img/calibguide/TAPSVeto_black_dots.png]]
@@ -193,7 +194,6 @@ Calibrate CB on data with a fair portion of your beamtime and obtain well-calibr
 2. `Ant-calib -a 10 -c CB_Energy_RelativeGains <input files>` Please tick "Ignore prev fit params" as defaults are usually better starting parameters.
 3.  `Ant-calib-smooth --write -a 20 --polyorder 6 -c CB_Energy_RelativeGains -s <yoursetup>`
 4. Go to step 1. if not good enough (less than 0.5% Pi0 peak offset over all channels is ok)
-
 
 # Example Calibrations (Before and After Iterations)
 This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you made a error in calibrating or need to do more iterations. To view your histograms and compare with those below, start ROOT and then type `new TBrowser`.
