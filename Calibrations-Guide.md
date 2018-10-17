@@ -175,8 +175,7 @@ Additionally, the energy calibrations depend on each other. Which means that if 
 3. TAPS depends on CB since there is usually not enough statistics to produce a pi0 peak from photons in TAPS alone and TAPS hits are therefore combined with CB hits. Similar as for CB, TAPS energy calibration also weakly depends on the TAPSVeto and PID energy.
 4. TAPSVeto depends on TAPS
 
-For each detector, during the first calibration, note which elements you are unable to calibrate. Perhaps their spectrum is completely empty and likely the channel is broken. Then they should be marked as **Broken** in the Setup file. Perhaps they are 
-
+For each detector, during the first calibration(s), note which elements you are unable to calibrate. Perhaps their spectrum is completely empty and likely the channel is broken. Then they should be marked as **Broken** in the Setup file. Perhaps no clear pi0 peak is visible for these channels, which can happen for the the inner and/or outer elements of TAPS and CB due to shower leakage. Then the channels can be marked as **NoCalibFill** in the Setup file, which means that their gains are determined from an average of their neighbours. Or if you don't trust the neighbours and only want the default gain values to be used, mark the channel(s) as **NoCalibUseDefault**. Note that removing channels like this during the calibration process requires re-iterations of the calibrations.
 
 ### The physics classes
 ```
