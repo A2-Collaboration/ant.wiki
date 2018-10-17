@@ -38,7 +38,8 @@ A third step, based on whether or not you are git-tracking your calibrations, is
 
 3. Commit the newly created calibration files to your git repository.
 
-These two or three steps are done for each calibration. For some calibrations, you only need to do them once, and for other, many iterations of these steps must be done. Below you will find more information on how to do each step in the sub sections [Running the physics classes](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-physics-classes), [Running the calibration GUI](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-calibration-gui) and [Committing to the git repository](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#committing-to-the-git-repository)
+These two or three steps are done for each calibration. For some calibrations, you only need to do them once, and for other, many iterations of these steps must be done. Make sure that, when you start a new iteration, i.e. do step 1 again, you are actually using the calibration files you created in step 2. E.g. if you are doing step 1. on blaster and step 2. on your own computer, you should in step 3, also push your local calibration-git repository to GitLab and then pull it to blaster.  
+ Below you will find more information on how to do each step in the sub sections [Running the physics classes](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-physics-classes), [Running the calibration GUI](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-calibration-gui) and [Committing to the git repository](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#committing-to-the-git-repository)
 
 In the section [Order of Calibrations](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#order-of-calibrations) below, it is attempted to provide a reasonable order of the different calibrations performed on the different detectors. Of course you must use your own good judgement. Eg. if you find strange behaviours in the spectra, you need to look into what causes these. Perhaps a previous calibration must be re-done, perhaps some runs needs to be excluded etc.
 
@@ -59,7 +60,7 @@ If you are running the physics classes by submitting jobs to the farm on blaster
 ```
 Then create a textfile containing a list of the full paths to all the runs you want to analyse. And, standing in the directory you want the resulting log and root files to end up, you submit to the farm with:
 
-`Ant-Submit --filelist filelist.txt`
+`AntSubmit --filelist filelist.txt`
 
 
 ## Running the calibration GUI
@@ -86,7 +87,10 @@ Note: The PID Phi Angle calibration will not have a line of black dots, but rath
 
 [[img/calibguide/PID_PhiAngle_Calib_3.png]]
 
-### Time dependent calibrations
+### Time (Run) dependent calibrations
+Each calibration should firstly be done time independent, using a suiting subset of your beamtime, preferably sampling the entire beamtime. Following the instructions [above](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-calibration-gui) achieves this by using the `--default` option.
+
+However, since gains might drift over time, making time dependent calibrations can have a significant impact on the energy resolution. For details on how the time dependent calibration works, see the PhD thesis of Andreas Neiser. Some notes on doing time dependent calibration is given [below](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#Some-notes-on-time-dependent-calibration-for-cb)
 
 ## Committing to the Git repository
 After every calibration, you must commit to the Git repository you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
@@ -148,7 +152,8 @@ The calibration modules have different names than the physics classes for pedest
 
 ## 3. CB Time Walk
 CB time walk calibrations in Ant relies on the how the time of the CB pulse depends on the uncalibrated energy value, which is why it can be done before any energy calibration.  
- After completing one time-walk calibration, it is best to redo the CB time calibration.
+ After completing one time-walk calibration, it is best to redo the CB time calibration and perhaps after that do another CB time walk. Make sure they aren't drastically changing between calibrations.  
+ After completing the CB time walk calibration and the CB time calibration you performed earlier, you will likely have found channels which you were unable to calibrate. Maybe they were empty, maybe the spectra looked weird, etc. Make a list of these and mark them as **BadTDC** in the Setup file.
 
 ### The physics classes
 Include `-S DisableTimecuts=1` in your **Antrc** file. The needed physics class is:
@@ -157,19 +162,38 @@ Include `-S DisableTimecuts=1` in your **Antrc** file. The needed physics class 
 ```
 
 ### The calibration GUIs
-The calibration module has the same name as the physics class.  
- After completing the CB time walk calibration and the CB time calibration you performed earlier, you will likely have found channels which you were unable to calibrate. Maybe they were empty, maybe the spectra looked weird, etc. Make a list of these as they later should be marked as **BadTDC** in the Setup file.
+The calibration module has the same name as the physics class.
 
 
 ## 4. Energy Relative Gains
-The energy calibrations will require a few iterations (you'll need to re-submit and re-calibrate them multiple times until they look like the examples in [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations).) For the CB Energy calibration run over the first twenty files first, then continue iterating over all run files. Note down any Broken TDCs and label them as such in your setup file.
-* CB_Energy 
+The energy calibrations will require a few iterations (you'll need to re-submit and re-calibrate them multiple times until they look like the examples in [Example Calibrations (Before and After Iterations)](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#example-calibrations-before-and-after-iterations).) 
 
-Once CB Energy is done, one can run the rest of the energy calibrations. Note: These must be done after CB Energy because they depend upon CB Energy's calibrations. Again, these will take many iterations.
-* TAPS_Energy
-* PID_Energy
+Additionally, the energy calibrations depend on each other. Which means that if you redo one, you might need to redo the ones depending on this as well. The dependence, and also suggested order, is as follows
+1. CB does not depend on any other detector (weakly on PID but only to check if the veto energy = 0) and hence should be done first
+2. PID depends on CB
+3. TAPS depends on CB since there is usually not enough statistics to produce a pi0 peak from photons in TAPS alone and TAPS hits are therefore combined with CB hits. Similar as for CB, TAPS energy calibration also weakly depends on the TAPSVeto and PID energy.
+4. TAPSVeto depends on TAPS
 
-Note: The calibration classes have different names than the physics classes for energy calibrations; they are **CB_Energy_RelativeGains**, **PID_Energy_RelativeGains**, and **TAPS_Energy_RelativeGains**.
+For each detector, during the first calibration, note which elements you are unable to calibrate. Perhaps their spectrum is completely empty and likely the channel is broken. Then they should be marked as **Broken** in the Setup file. Perhaps they are 
+
+
+### The physics classes
+```
+-c CB_Energy 
+-c PID_Energy
+-c TAPS_Energy
+-c TAPSVeto_Energy
+```
+### The calibration GUIs
+The calibration modules are `CB_Energy_RelativeGains`, `PID_Energy_RelativeGains`, `TAPS_Energy_RelativeGains` and `TAPSVeto_Energy_RelativeGains`.
+
+### Some notes on time dependent calibration for CB
+Calibrate CB on data with a fair portion of your beamtime and obtain well-calibrated default gains. Then run-by-run calibration, use `Ant-calib -a 10` as Savitzky-Golay averaging (defaults to polyorder 4, which should be ok) and subsequently reduce "Pi0 peak fitting noise" by `Ant-calib-smooth -a 20 --polyorder 6`. Don't forget to commit your Ant database and push it to your cluster. The loop is as follows:
+1. `Ant` on full beamtime
+2. `Ant-calib -a 10 -c CB_Energy_RelativeGains <input files>` Please tick "Ignore prev fit params" as defaults are usually better starting parameters.
+3.  `Ant-calib-smooth --write -a 20 --polyorder 6 -c CB_Energy_RelativeGains -s <yoursetup>`
+4. Go to step 1. if not good enough (less than 0.5% Pi0 peak offset over all channels is ok)
+
 
 # Example Calibrations (Before and After Iterations)
 This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you made a error in calibrating or need to do more iterations. To view your histograms and compare with those below, start ROOT and then type `new TBrowser`.
