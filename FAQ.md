@@ -21,3 +21,9 @@ No. Use blaster or GNU parallel to run Ant on each input file and merge the outp
 
 ## Are there no config files?
 Ant stores the detector and experiment configuration and running conditions as source code inside C++ classes, called Setups. See files below `src/expconfig`.
+
+
+# Analysing Data with Ant
+
+## What happens if my data has been taken during the transition to/from DST?
+Unfortunately there's no proper way to detect if a run file was taken while the transition to or from daylight saving time (DST) took place. This needs to be done within the [`acqu::FileFormatBase::GetTimeStamp()`](https://github.com/A2-Collaboration/ant/blob/master/src/unpacker/detail/UnpackerAcqu_detail.cc#L147) method in the [`unpacker/detail/UnpackerAcqu_detail.cc`](https://github.com/A2-Collaboration/ant/blob/master/src/unpacker/detail/UnpackerAcqu_detail.cc) file. If the transition MEST->MET or the other way round happened during your beamtime, you need to add the run number with the year and if the time of the file is DST or not to the vector [`manual_dsts`](https://github.com/A2-Collaboration/ant/blob/master/src/unpacker/detail/UnpackerAcqu_detail.cc#L176).
