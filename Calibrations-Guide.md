@@ -13,7 +13,10 @@ A calibration module, in general, consists of three parts:
   * A GUI displaying the histograms channel-wise and inferring calibration parameters
   * A reconstruction hook applying the calibration parameters during reconstruction
 
-The calibration module is supported by the calibration data manager, which uses a file-based database to load/store calibration parameters. All calibrations for a beam-time (or some chunk of data to be analysed) are configured by the Setup living in ExpConfig.
+
+All calibrations for a beam-time (or some chunk of data to be analysed) are configured by the Setup living in ExpConfig.
+
+The calibration module is supported by the calibration data manager, which uses a file-based database to load/store calibration parameters. The calibration root-files are stored to and read from the database directory found in the main ant directory. The calibrations are sorted into their corresponding Setup_YEAR_MONTH folders. If you prefer to store the calibration files elsewhere, you can also setup symbolic links in this directory.
 
 # Preparation
 Before you start your calibration efforts, certain preparations are needed or recommended:
