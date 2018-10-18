@@ -14,7 +14,7 @@ A calibration module, in general, consists of three parts:
   * A reconstruction hook applying the calibration parameters during reconstruction
 
 
-All calibrations for a beam-time (or some chunk of data to be analysed) are configured by the Setup living in ExpConfig.
+All calibrations for a beam-time (or some chunk of data to be analysed) are configured by the Setup living in ExpConfig, see [How to write a Setup](https://github.com/A2-Collaboration/ant/wiki/How-to-write-a-Setup)
 
 The calibration module is supported by the calibration data manager, which uses a file-based database to load/store calibration parameters. The calibration root-files are stored to and read from the database directory found in the main ant directory. The calibrations are sorted into their corresponding Setup_YEAR_MONTH folders. If you prefer to store the calibration files elsewhere, you can also setup symbolic links in this directory.
 
