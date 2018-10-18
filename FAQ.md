@@ -17,7 +17,7 @@ Ant works singe-threaded by design. Writing multi-threaded programs that work co
 In most use-cases the work can be  parallelized on the file level by running multiple instances of Ant, each processing one input file at a time and merging the output afterwards.
 
 ## Is there something like the "Worker" from AcquROOT?
-No. Use [blaster or GNU parallel](../Blaster#analysis--antsubmit) to run Ant on each input file and merge the output. See the tool `AntSubmit`, linked into your `build/bin` from the `extra` folder.
+No. Use [blaster or GNU parallel](Blaster#analysis--antsubmit) to run Ant on each input file and merge the output. See the tool `AntSubmit`, linked into your `build/bin` from the `extra` folder.
 
 ## Are there no config files?
 Ant stores the detector and experiment configuration and running conditions as source code inside C++ classes, called Setups. See files below `src/expconfig`.
