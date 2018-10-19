@@ -681,4 +681,86 @@ Will be extended soonish
 
 # Kinematic Fitting
 
+The technique of kinematic fitting is a mathematical procedure based on a Least Means Squared minimization using Lagrange multipliers with the goal of improving the resolution of experimental measurements and to test a hypothesis. It utilizes the physical laws of particle interactions or decays which are passed to the kinematic fitter in form of constraints.
+
+In Ant kinematic fitting is realised using [APLCONpp](https://github.com/A2-Collaboration/APLCONpp) which you might know already from the [installation](How-to-Install#install-aplcon-with-c-wrapper). APLCON++ is a C++11 wrapper for the [APLCON fitter by Volker Blobel](http://www.desy.de/~blobel/wwwcondl.html). The base class for the different fitting methods within Ant is [`Fitter`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/fitter/Fitter.h) in [`analysis/utils/fitter`](https://github.com/A2-Collaboration/ant/tree/master/src/analysis/utils/fitter). You will also need uncertainties for the variables the kinematic fitter should improve. They're based on the experimental resolution of reconstructed events and basically tell the fitter how much a measured variable is allowed to change to fulfill the constraints. All uncertainties provided by Ant can be found in the [analysis/utils/uncertainties](https://github.com/A2-Collaboration/ant/tree/master/src/analysis/utils/uncertainties) directory.
+
+### How do I obtain my own uncertainties?
+
+The uncertainties for the kinematic fitting are usually dependent on energy and theta. While there are ways to estimate the uncertainties based on those variables, another and probably better approach is to determine them for your beamtime since the incident beam energy, calibrations, or other settings might be different to other beamtimes. Therefore the physics class [`InterpolatedPulls`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/tunings/InterpolatedPulls.cc) and the tool [`Ant-makeSigmas`](https://github.com/A2-Collaboration/ant/blob/master/progs/Ant-makeSigmas.cc) exists to determine the uncertainties by comparing pull distributions for the decay π⁰π⁰ → 4γ for data and MC. This way you create root files
+ `interpolated_sigmas_{data,mc}.root` for the `physics_files` directory of the calibration for your beamtime which in turn can be read in by the [`Interpolated`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/uncertainties/Interpolated.cc) uncertainty model for the kinematic fit.
+
+### Adding a Fitter to your physics class
+
+In preparation for the physics class being able to use a kinematic fitter, you first have to include the relevant header files:
+
+```cpp
+#include "analysis/utils/fitter/KinFitter.h"
+#include "utils/uncertainties/Interpolated.h"
+```
+
+Here we're going to use the uncertainties created using the interpolated pull classes. Within the class definition in the header file of your physics class we declare a variable for the fitter:
+
+```cpp
+class PhysicsClass : public Physics {
+
+...
+
+private:
+    utils::KinFitter fitter;
+
+...
+
+}
+```
+
+The first thing we need to do to actually use the fitter is to create it. This is done in the constructor of your physics class:
+
+```cpp
+PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts) :
+    Physics(name, opts),
+    fitter(utils::UncertaintyModels::Interpolated::makeAndLoad(),
+           true // enable fit z vertex
+           )
+{
+    ...
+
+    fitter.SetZVertexSigma(3.0);
+```
+
+Here we created a fitter with the `Interpolated` uncertainty model, the first argument for the constructor of the `KinFitter`, and enabled the Z vertex in the fit which means the position of the interaction point within the target cell is not assumed to be in the center but can be shifted by the fitter. The uncertainty is then set to 3cm.
+
+Now everything is prepared and we can start using the fit in our `ProcessEvent()`. You usually check the output of the kinematic fit for each Tagger hit since the beam energy is used in the fit. So place the call to run the fit within your Tagger loop.
+
+```cpp
+double best_probability = std_ext::NaN;
+for (const TTaggerHit& taggerhit : data.TaggerHits) {
+    TParticlePtr proton;
+    TParticleList photons;
+
+    ...
+
+    APLCON::Result_t fitresult = fitter.DoFit(taggerhit.PhotonEnergy, proton, photons);
+
+    // check if the fit converged
+    if (fitresult.Status != APLCON::Result_Status_t::Success)
+        continue;
+
+    // check if we found a better probability for this fit and copy it if true, continue otherwise
+    if (!std_ext::copy_if_greater(best_probability, fitresult.Probability))
+        continue;
+
+    // retrieve the fitted photon and proton information as well as the number of iterations
+    auto fitted_proton = fitter.GetFittedProton();
+    auto fitted_photons = fitter.GetFittedPhotons();
+    auto iterations = fitresult.NIterations;
+}
+```
+
+It's easy as that. To run the fit you tell it the photon beam energy, give it a `TParticlePtr` to the proton and a `TParticleList` (a `vector` of `TParticlePtr`) to the photons. The constraints used are energy and momentum conservation (four constraints because of x, y, and z component of the momentum). For the proton the energy is set as unmeasured (uncertainty of 0) since protons usually are not stopped in the calorimeter and punch through.
+
+One use case which was mentioned already in this guide is the use of the class [`ProtonPhotonCombs` here](example-using-proton-photon-combinatorics) to create proton and photon combinations of the current event and loop over the combinations, run the kinematic fit for each combination, and determine based on the probability which combination is the best, i.e. which particle is the proton.
+
+### Using different uncertainty models
+
 ## "Tree Fitting"
