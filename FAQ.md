@@ -10,7 +10,11 @@ There is a limited list of locations that are searched for Pluto. See `PLUTO_SEA
 ## Is ROOT6 supported?
 Yes. ROOT6 is supported as well as ROOT5. One thing you have to be careful with is which Pluto version you use. If you use ROOT6, you have to use a migrated Pluto6 version which can be found here: https://github.com/A2-Collaboration/pluto6
 
+### Known problems with ROOT6
+
 There's currently a bug in ROOT6 which affects storing own classes, even derived from ROOT classes, nested in a STL container in a tree, like `std::vector<ant::TSimpleParticle>`. If you try to do something like this, you might get errors starting with `Fatal in <TBranchElement::InitializeOffsets>: ...` by Ant. This bug is known and reported here: [ROOT-9450](https://sft.its.cern.ch/jira/browse/ROOT-9450). If you get those errors, try to avoid nesting your objects in a container and store them individually instead, at least as long as the bug is not fixed.
+
+Another bug in ROOT6 affects reading derived classes from TH2Poly back in from a file, e.g. if you use the [cbtaps_display](https://github.com/A2-Collaboration/ant/tree/master/src/root-addons/cbtaps_display) classes like TH2CB or TH2TAPS while running calibrations. The bug is triggered for example when calling Ant-hadd on files including those detector display histograms where they need to be read in. This bug is reported as well: [ROOT-9741](https://sft.its.cern.ch/jira/browse/ROOT-9741). If you're affected by this, you have to avoid this as long as the bug is not fixed.
 
 ## Why is Ant not multi-threaded?
 Ant works singe-threaded by design. Writing multi-threaded programs that work correctly and reliably is orders of magnitude more complicated then the single-threaded approach.
