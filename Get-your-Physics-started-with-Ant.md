@@ -720,7 +720,7 @@ The first thing we need to do to actually use the fitter is to create it. This i
 PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts) :
     Physics(name, opts),
     fitter(utils::UncertaintyModels::Interpolated::makeAndLoad(),
-           true // enable fit z vertex
+           true  // enable fit z vertex
            )
 {
     ...
@@ -728,7 +728,7 @@ PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts) :
     fitter.SetZVertexSigma(3.0);
 ```
 
-Here we created a fitter with the `Interpolated` uncertainty model, the first argument for the constructor of the `KinFitter`, and enabled the Z vertex in the fit which means the position of the interaction point within the target cell is not assumed to be in the center but can be shifted by the fitter. The uncertainty is then set to 3cm.
+Here we created a fitter with the `Interpolated` uncertainty model, the first argument for the constructor of the `KinFitter`, and enabled the Z vertex in the fit which means the position of the interaction point within the target cell is not assumed to be in the center but can be shifted by the fitter. The uncertainty is then set to 3cm (which is usually used for a 10cm long target cell).
 
 Now everything is prepared and we can start using the fit in our `ProcessEvent()`. You usually check the output of the kinematic fit for each Tagger hit since the beam energy is used in the fit. So place the call to run the fit within your Tagger loop.
 
@@ -762,5 +762,76 @@ It's easy as that. To run the fit you tell it the photon beam energy, give it a 
 One use case which was mentioned already in this guide is the use of the class [`ProtonPhotonCombs` here](example-using-proton-photon-combinatorics) to create proton and photon combinations of the current event and loop over the combinations, run the kinematic fit for each combination, and determine based on the probability which combination is the best, i.e. which particle is the proton.
 
 ### Using different uncertainty models
+
+In the example above we only covered the case for data. But you usually want to analyse MC as well. And it would be nice to dynamically switch between MC and data to use the same class for everything without creating independent fitters or even Physics classes. It was mentioned already how to determine if you're running MC or data [here](how-do-i-know-if-my-event-is-real-data-or-just-mc). So let's use this to dynamically switch the uncertainty model.
+
+For this we first declare the two uncertainty models we're going to use in the header file:
+```cpp
+#include "analysis/utils/Uncertainties.h"
+
+...
+
+utils::UncertaintyModelPtr model_data;
+utils::UncertaintyModelPtr model_MC;
+```
+Similar to the previous example we initialize the fitter and the models in the constructor by using the member initializer list:
+```cpp
+PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts) :
+    Physics(name, opts),
+    model_data(utils::UncertaintyModels::Interpolated::makeAndLoad(
+                   utils::UncertaintyModels::Interpolated::Type_t::Data,
+                   // use Sergey as starting point
+                   make_shared<utils::UncertaintyModels::FitterSergey>()
+                   )),
+    model_MC(utils::UncertaintyModels::Interpolated::makeAndLoad(
+                 utils::UncertaintyModels::Interpolated::Type_t::MC,
+                 // use Sergey as starting point
+                 make_shared<utils::UncertaintyModels::FitterSergey>()
+                 )),
+    fitter(nullptr,  // set the uncertainty model later
+           true  // enable fit z vertex
+           )
+{
+    ...
+
+    fitter.SetZVertexSigma(3.0);
+```
+Here we use again the Interpolated uncertainty model like before, but this time we specify the type (MC or data), and we base the uncertainties on the uncertainty model by Sergey Prakhov (implemented as [`FitterSergey`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/uncertainties/FitterSergey.cc) for the 2014 EPT and the 2007 eta beamtimes). This is just used as an example, you can also use a different uncertainty model, add parameters for other beamtimes, or just use the Interpolated uncertainties without some default model like in the previous example (pass `nullptr` or nothing at all, which assumes a `nullptr`).
+
+
+Then we can set the model on an event basis like this:
+```cpp
+void PhysicsClass::ProcessEvent(const TEvent& event, manager_t&)
+{
+    const bool MC = event.Reconstructed().ID.isSet(TID::Flags_t::MC);
+
+...
+
+    // set fitter uncertainty models
+    {
+        const auto& model = MC ? model_MC : model_data;
+        fitter.SetUncertaintyModel(model);
+        kinfit_freeZ.SetUncertaintyModel(model);
+        treefitter_etap.SetUncertaintyModel(model);
+    }
+```
+
+The other two fitters used were not initialized in the example above. You can not only use a default kinematic fit with just energy and momentum conservation, but add invariant mass constraints as well. In Ant we call this a tree fit because you basically provide a decay tree with particles at the tree nodes which the [TreeFitter](#tree-fitting) will use as invariant mass constraints.
+
+### Unconstrained Z vertex
+
+The `kinfit_freeZ` should indicate that you can treat the Z vertex different as well. So far we used a constrained Z vertex. Of course you can just use the kinematic fit without using the Z vertex position at all by setting the corresponding flag to false. But maybe you want to use the Z vertex position, but do not constrain it by setting the uncertainty to 0 (like for the proton energy discussed earlier). In this case the kinematic fit has more freedom to shift the vertex position which usually results in a broader distribution for the vertex position. Or in case of wrong hypotheses which might result in a larger discrepancy for the energy and momentum conservation the vertex position can get pushed outside of the target cell. Since the fitter has more freedom to shift it when the uncertainty is 0, this will be more likely to happen compared to the case were we set it to 3cm.
+
+For a free Z vertex fit, the fitter will try to determine a good starting value for the vertex position based on the target length. For this you have to set it either via the Setup if the [`Setup_traits::target_properties_t GetTargetProperties()`](https://github.com/A2-Collaboration/ant/blob/master/src/expconfig/ExpConfig.h#L162) are specified for the Setup you use, or just by passing the length in cm within the constructor of your Physics class:
+```cpp
+    // get target information
+    const auto target = ExpConfig::Setup::Get().GetTargetProperties();
+
+    // set sigma to 0 for unmeasured --> free z vertex
+    kinfit_freeZ.SetZVertexSigma(0);
+    kinfit_freeZ.SetTarget(target.length);  // double, target length in cm
+```
+
+Except this there's no difference to using a constrained Z vertex. The last fitting method provided by Ant is the tree fitting which will be discussed in more detail in the following section.
 
 ## "Tree Fitting"
