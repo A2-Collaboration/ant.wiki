@@ -1,5 +1,5 @@
 # Blaster only
-If you want to install Ant on your local machine, skip this section and go to [Preparation](#Preparation).
+If you want to install Ant on your local machine, skip this section and go to [Preparation](#preparation).
 
 If you want to install Ant on blaster, you can skip the first part of this guide. To use a fairly recent version of cmake and gcc as well as a precompiled version of ROOT, have a look at the helper scripts in `/local/raid0/Package/env` to setup an environment using the versions you want to use. If you'd like to have GCC8.1 for example together with ROOT5, just add
 
