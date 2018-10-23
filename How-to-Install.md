@@ -1,3 +1,16 @@
+# Blaster only
+If you want to install Ant on your local machine, skip this section and go to [Preparation](#Preparation).
+
+If you want to install Ant on blaster, you can skip the first part of this guide. To use a fairly recent version of cmake and gcc as well as a precompiled version of ROOT, have a look at the helper scripts in `/local/raid0/Package/env` to setup an environment using the versions you want to use. If you'd like to have GCC8.1 for example together with ROOT5, just add
+
+    source /local/raid0/Package/env/env_gcc81_root5.sh
+
+to your `.bashrc`. Replace `root5` with `root6` to use ROOT6 (right now it's version 6.14/00). Or just use
+
+    source /local/raid0/Package/env/env_gcc72.sh
+
+if you would like to have only cmake and gcc in version 7.2. If you `source` a `env_*.sh` including ROOT, you can go immediately to [installing APLCONpp](#install-aplcon-with-c-wrapper) of this guide and continue there.
+
 # Preparation
 In this guide Ant and all dependencies that we are going to build from source will be installed
 in a directory called "opt" inside your home directory. If you wish to place it somewhere else replace all paths accordingly.
