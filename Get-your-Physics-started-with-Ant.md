@@ -674,10 +674,6 @@ void PhysicsClass::ProcessEvent(const TEvent&, manager_t&)
 
 For more examples you might want to have a look at the [`debugScaler`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/misc/debugScalers.cc) or [`debugTaggEff`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/physics/misc/debugTaggEff.cc) class.
 
-***
-**[WIP starting here]**
-
-Will be extended soonish
 
 # Kinematic Fitting
 
@@ -765,7 +761,7 @@ One use case which was mentioned already in this guide is the use of the class [
 
 In the example above we only covered the case for data. But you usually want to analyse MC as well. And it would be nice to dynamically switch between MC and data to use the same class for everything without creating independent fitters or even Physics classes. It was mentioned already how to determine if you're running MC or data [here](how-do-i-know-if-my-event-is-real-data-or-just-mc). So let's use this to dynamically switch the uncertainty model.
 
-For this we first declare the two uncertainty models we're going to use in the header file:
+For this we first declare the two uncertainty models we're going to use in the header file, and add a method to modify some fit settings:
 ```cpp
 #include "analysis/utils/Uncertainties.h"
 
@@ -773,9 +769,22 @@ For this we first declare the two uncertainty models we're going to use in the h
 
 utils::UncertaintyModelPtr model_data;
 utils::UncertaintyModelPtr model_MC;
+
+...
+
+public:
+
+    static APLCON::Fit_Settings_t MakeFitSettings(unsigned);
 ```
 Similar to the previous example we initialize the fitter and the models in the constructor by using the member initializer list:
 ```cpp
+APLCON::Fit_Settings_t PhysicsClass::MakeFitSettings(unsigned max_iterations)
+{
+    APLCON::Fit_Settings_t settings;
+    settings.MaxIterations = max_iterations;
+    return settings;
+}
+
 PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts) :
     Physics(name, opts),
     model_data(utils::UncertaintyModels::Interpolated::makeAndLoad(
@@ -789,15 +798,14 @@ PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts) :
                  make_shared<utils::UncertaintyModels::FitterSergey>()
                  )),
     fitter(nullptr,  // set the uncertainty model later
-           true  // enable fit z vertex
-           )
+           true,  // enable fit z vertex
+           MakeFitSettings(20))  // set the maximum number of iterations to 20
 {
     ...
 
     fitter.SetZVertexSigma(3.0);
 ```
-Here we use again the Interpolated uncertainty model like before, but this time we specify the type (MC or data), and we base the uncertainties on the uncertainty model by Sergey Prakhov (implemented as [`FitterSergey`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/uncertainties/FitterSergey.cc) for the 2014 EPT and the 2007 eta beamtimes). This is just used as an example, you can also use a different uncertainty model, add parameters for other beamtimes, or just use the Interpolated uncertainties without some default model like in the previous example (pass `nullptr` or nothing at all, which assumes a `nullptr`).
-
+Here we use again the Interpolated uncertainty model like before, but this time we specify the type (MC or data), and we base the uncertainties on the uncertainty model by Sergey Prakhov (implemented as [`FitterSergey`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/uncertainties/FitterSergey.cc) for the 2014 EPT and the 2007 eta beamtimes). This is just used as an example, you can also use a different uncertainty model, add parameters for other beamtimes, just use the Interpolated uncertainties without some default model like in the previous example (pass `nullptr` or nothing at all, which assumes a `nullptr`), or implement your own uncertainties. The third argument you can pass to the kinematic fitter is a `FitSettings_t` struct. In the above example we just set the number of iterations. Have a look at the definition of it to  see what values you can control if you want or need to.
 
 Then we can set the model on an event basis like this:
 ```cpp
@@ -820,7 +828,7 @@ The other two fitters used were not initialized in the example above. You can no
 
 ### Unconstrained Z vertex
 
-The `kinfit_freeZ` should indicate that you can treat the Z vertex different as well. So far we used a constrained Z vertex. Of course you can just use the kinematic fit without using the Z vertex position at all by setting the corresponding flag to false. But maybe you want to use the Z vertex position, but do not constrain it by setting the uncertainty to 0 (like for the proton energy discussed earlier). In this case the kinematic fit has more freedom to shift the vertex position which usually results in a broader distribution for the vertex position. Or in case of wrong hypotheses which might result in a larger discrepancy for the energy and momentum conservation the vertex position can get pushed outside of the target cell. Since the fitter has more freedom to shift it when the uncertainty is 0, this will be more likely to happen compared to the case were we set it to 3cm.
+The `kinfit_freeZ` should indicate that you can treat the Z vertex differently as well. So far we used a constrained Z vertex. Of course you can just use the kinematic fit without using the Z vertex position at all by setting the corresponding flag to false. But maybe you want to use the Z vertex position, but do not constrain it by setting its uncertainty to 0 (like for the proton energy discussed earlier). In this case the kinematic fit has more freedom to shift the vertex position which usually results in a broader distribution for the vertex position. Or in case of wrong hypotheses which might result in a larger discrepancy for the energy and momentum conservation the vertex position can get pushed outside of the target cell. Since the fitter has more freedom to shift it when the uncertainty is 0, this will be more likely to happen compared to the case were we set it to 3cm.
 
 For a free Z vertex fit, the fitter will try to determine a good starting value for the vertex position based on the target length. For this you have to set it either via the Setup if the [`Setup_traits::target_properties_t GetTargetProperties()`](https://github.com/A2-Collaboration/ant/blob/master/src/expconfig/ExpConfig.h#L162) are specified for the Setup you use, or just by passing the length in cm within the constructor of your Physics class:
 ```cpp
@@ -829,9 +837,121 @@ For a free Z vertex fit, the fitter will try to determine a good starting value 
 
     // set sigma to 0 for unmeasured --> free z vertex
     kinfit_freeZ.SetZVertexSigma(0);
-    kinfit_freeZ.SetTarget(target.length);  // double, target length in cm
+    kinfit_freeZ.SetTarget(target.length);  // double expected, target length in cm
 ```
 
-Except this there's no difference to using a constrained Z vertex. The last fitting method provided by Ant is the tree fitting which will be discussed in more detail in the following section.
+Except this there's no difference to using a constrained Z vertex. The other mentioned fitting method provided by Ant is the tree fitting which will be discussed in more detail in the following section.
 
 ## "Tree Fitting"
+
+As mentioned before, a kinematic fit including invariant mass constraints is called a tree fit in Ant. The idea is that you provide a `ParticleTypeTree`, which is similar to a `TParticleTree_t` used in the [MC section](#particles-in-case-of-mc). The difference is that no `TParticlePtr` are used in the tree, but references to [`ParticleTypeDatabase::Type`](https://github.com/A2-Collaboration/ant/blob/master/src/base/ParticleType.cc#L24)s which contain the particle properties like the mass which will be used to constrain the IMs in the kinematic fit.
+
+Let's use as an example the reaction π⁰η → 4γ which we declare in the header file as `treefitter_pi0eta`.
+
+```cpp
+PhysicsClass::PhysicsClass(const string& name, OptionsPtr opts) :
+    Physics(name, opts),
+    treefitter_pi0eta(ParticleTypeTreeDatabase::Get(ParticleTypeTreeDatabase::Channel::Pi0Eta_4g),
+                      nullptr, true, {},  // pass a nullptr as uncertainty model (set it later) and activate the Z vertex
+                      MakeFitSettings(10)
+                      ),
+    ...
+```
+
+This way we pass the predefined reaction channel to the kinematic fitter to set up the IM nodes for the pion and the eta. The uncertainty model is again left blank to set it later and the Z vertex in the fit is enabled. The curly brackets just pass an empty node setup, which can give you a more fine-grained control over the individual nodes (it's defined in the [`TreeFitter.h`](https://github.com/A2-Collaboration/ant/blob/master/src/analysis/utils/fitter/TreeFitter.h#L15), have a look there for more details on how it works). And we limit the maximum number of iterations to 10 similar to the previous example (the method definition itself is not included in this example).
+
+You can also set some iteration filters for the treefit in the constructor, for example to limit the IM range for the nodes:
+```cpp
+<Constructor like usual>
+{
+    treefitter_pi0eta.SetZVertexSigma(3.0);
+
+    {
+        auto pi0 = treefitter_pi0eta.GetTreeNode(ParticleTypeDatabase::Pi0);
+        auto eta = treefitter_pi0eta.GetTreeNode(ParticleTypeDatabase::Eta);
+
+        // pass a lambda as a filter for the fitter iterations
+        treefitter_pi0eta.SetIterationFilter([pi0,eta] () {
+            const auto& pi0_lvsum = pi0->Get().LVSum;  // get the pi0 IM
+            const auto& eta_lvsum = eta->Get().LVSum;  // get the eta IM
+
+            const auto& pi0_cut = ParticleTypeDatabase::Pi0.GetWindow(90);  // define a 90MeV window around the pi0 mass
+            const auto& eta_cut = ParticleTypeDatabase::Eta.GetWindow(200);  // define a 200MeV windows around the eta mass
+
+            // require the pi0 and eta IMs of the pi0 and eta node of the fit to be within the defined mass windows
+            return pi0_cut.Contains(pi0_lvsum.M()) && eta_cut.Contains(eta_lvsum.M());
+        });
+    }
+```
+If you want to use a decay with the same particles in it, the above example does not apply. In case of the π⁰π⁰ → 4γ reaction the code to limit the IM of the two pions could look like this:
+```cpp
+...
+
+    auto pi0s = treefitter_pi0pi0.GetTreeNodes(ParticleTypeDatabase::Pi0);
+    treefitter_Pi0Pi0.SetIterationFilter([pi0s] () {
+        auto lvsum1 = pi0s.front()->Get().LVSum;
+        auto lvsum2 = pi0s.back()->Get().LVSum;
+
+        const auto& pi0_cut = ParticleTypeDatabase::Pi0.GetWindow(90);
+
+...
+```
+
+In contrast to the kinematic fit where you just call the `DoFit()` method since you just have one fit to perform, for a treefit there are usually several combinations which need to be fitted. That's why the structure to run the fit(s) looks a bit different:
+```cpp
+    double pi0eta_fit_prob = std_ext::NaN;
+
+    // you need some proton and photons like in the beginning of the fitting section of this guide,
+    // either determined by some selection criteria or by using for example the ProtonPhotonCombs
+    // assume for this example we created combinations stored in combs
+    for (const auto& p : combs) {
+
+        APLCON::Result_t res;
+
+        treefitter_pi0eta.PrepareFits(TaggerHit.PhotonEnergy, p.Proton, p.Photons);
+
+        // loop over the treefits as long as there's another fit to perform
+        while (treefitter_pi0eta.NextFit(res)) {
+            // check if the fit converged
+            if (res.Status != APLCON::Result_Status_t::Success)
+                continue;
+            // check if we found a better probability
+            if (!std_ext::copy_if_greater(pi0eta_fit_prob, res.Probability))
+                continue;
+
+            // found fit with better probability, do something with it
+            int iterations = res.NIterations;
+
+            const auto& fitter = treefitter_pi0eta;
+            double fitted_z_vertex = fitter.GetFittedZVertex();
+            ...
+        }
+    }
+```
+The outer loop in the above examples is just there to indicate how it would look like if you use the [`ProtonPhotonCombs` way](#example-using-proton-photon-combinatorics) which has been already explained.
+
+### Define your own ParticleTypeTree
+
+It might be useful to define your own (maybe simplified) particle tree if you don't want to constrain everything or the predefined trees do not meet you needs. In this case you can just create your own tree which will be shown in the following example. Let's create a `ParticleTypeTree` of an eta' decaying into 2 photons because we want to learn how to do it.
+
+```cpp
+// create a "base tree" which is basically the photoproduction including the recoil proton
+ParticleTypeTree base_tree()
+{
+    ParticleTypeTree t = Tree<typename ParticleTypeTree::element_type::type>::MakeNode(ParticleTypeDatabase::BeamProton);
+    t->CreateDaughter(ParticleTypeDatabase::Proton);
+    return t;
+}
+
+// create a eta' which decays into 2 photons based on the basic reaction defined above
+ParticleTypeTree etap_2g()
+{
+    auto t = base_tree();
+    auto etap = t->CreateDaughter(ParticleTypeDatabase::EtaPrime);
+    etap->CreateDaughter(ParticleTypeDatabase::Photon);
+    etap->CreateDaughter(ParticleTypeDatabase::Photon);
+    return t;
+}
+```
+
+This is just an example to illustrate how you can construct your own `ParticleTypeTree` as an input for tree fitting. This decay as well as many others is already implemented in Ant. This one in particular can be obtained by calling `ParticleTypeTreeDatabase::Get(ParticleTypeTreeDatabase::Channel::EtaPrime_2g`. A list of all available channels can be seen in the header file of [`ParticleTypeTree`](https://github.com/A2-Collaboration/ant/blob/master/src/base/ParticleTypeTree.h).
