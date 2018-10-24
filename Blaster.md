@@ -1,3 +1,6 @@
+# Ant
+Have a look at the [blaster-specific section of the installation guide](https://github.com/A2-Collaboration/ant/wiki/How-to-Install#blaster-only) if you want to compile Ant on blaster.
+
 # Analysis / AntSubmit
 `AntSubmit` creates a job for each input line, specifying an input
 file. This is forwarded to `Ant` prepended with `-i` as input. Run
