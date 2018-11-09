@@ -20,3 +20,8 @@ New tests can be easily added to the testing process by adding it to the `CMakeL
 To run the tests you can run `make build_and_test` while standing in your build-folder. This builds all the tests and runs them in succession. 
 
 If you want to run only a single test, you can build it with e.g. `make test_analysis_AntReader`, where `test_` means it's a test, followed by the subdirectory (analysis) and the name of the test used in the `add_ant_test()` method. This creates a binary `analysis_AntReader` in the `bin_test` folder in your build directory. So running this single test is done by calling `bin_test/analysis_AntReader`.
+
+
+## Limitations of Travis Environments
+
+Travis provides [several virtualisation environments](https://docs.travis-ci.com/user/reference/overview/#virtualisation-environment-vs-operating-system) the triggered build can be run in. For the current Ant configuration the Ubuntu Trusty one is used. This comes with a maximum memory of 4GB. So if you introduce lots of histograms or just one or two really big ones you might exceed this limit. If this happens, the process gets killed and nothing useful will be shown in the build log. To speed up the tests, we run always two test in parallel. This means even though you're class might only need let's say 3GB running your physics class, but another test is run in parallel using slightly less than 1GB, the limit is hit already since the system itself needs some memory as well. Keep this in mind if you see the build failing without any obvious reason after adding histograms or other memory extensive stuff. Even if `make build_and_test` runs without any issues on your machine.
