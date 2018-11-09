@@ -26,6 +26,9 @@ No. Use [blaster or GNU parallel](Blaster#analysis--antsubmit) to run Ant on eac
 ## Are there no config files?
 Ant stores the detector and experiment configuration and running conditions as source code inside C++ classes, called [Setups](How-to-write-a-Setup). See files below `src/expconfig`.
 
+## What does "build failing" mean after I pushed some changes?
+Everytime you push something to the master branch of Ant, an automated build and test of the code is triggered. For more information see [Tests](Tests). If you introduced something which is not supported by older compilers (current requirement is GCC 4.9.2 should be able to build the code) or which breaks the expected behaviour of Ant, the compiling of the code itself or the subsequently run tests might fail. If this happens, the green "build passing" badge in the top section of the [Readme](https://github.com/A2-Collaboration/ant/blob/master/README.md) turns into a red "build failing" badge.
+
 
 # Analysing Data with Ant
 
