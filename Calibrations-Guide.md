@@ -94,7 +94,14 @@ Note: The PID Phi Angle calibration will not have a line of black dots, but rath
 ### Time (Run) dependent calibrations
 Each calibration should firstly be done time independent, using a suiting subset of your beamtime, preferably sampling the entire beamtime. Following the instructions [above](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#running-the-calibration-gui) achieves this by using the `--default` option.
 
-However, since gains might drift over time, making time dependent calibrations can have a significant impact on the energy resolution. For details on how the time dependent calibration works, see the PhD thesis of Andreas Neiser. Some notes on doing time dependent calibration is given [below](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#Some-notes-on-time-dependent-calibration-for-cb)
+However, since gains might drift over time, making time dependent calibrations can have a significant impact on the energy resolution. For details on how the time dependent calibration works, see the PhD thesis of Andreas Neiser. 
+
+Firstly, make sure you have performed the time-independent calibration to obtain well-calibrated default gains. Then, to do a run-by-run calibration, use `Ant-calib -a 10` as Savitzky-Golay averaging (defaults to polyorder 4, which should be ok) and subsequently reduce "fitting noise" by `Ant-calib-smooth -a 20 --polyorder 6`. The `-a` option determines how many runs should be used in the averaging. If the spectra you use for calibration have poor statistics  you might want to increase this number. Don't forget to commit your Ant database and push it to your cluster. The loop is as follows for the exampel of CB energy calibration:
+1. `Ant` on full beamtime
+2. `Ant-calib -a 10 -c CB_Energy_RelativeGains <input files>`
+3.  `Ant-calib-smooth --write -a 20 --polyorder 6 -c CB_Energy_RelativeGains -s <yoursetup>`
+4. Go to step 1. if not good enough (less than 0.5% Pi0 peak offset over all channels is ok)
+
 
 ## Committing to the Git repository
 After every calibration, you must commit to the Git repository you created for the setup and push it. See [Setting Up GIT Repository with GITLab](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) for how to set one up.
@@ -189,13 +196,6 @@ For each detector, during the first calibration(s), note which elements you are 
 ```
 ### The calibration GUIs
 The calibration modules are `CB_Energy_RelativeGains`, `PID_Energy_RelativeGains`, `TAPS_Energy_RelativeGains` and `TAPSVeto_Energy_RelativeGains`.
-
-### Some notes on time dependent calibration for CB
-Calibrate CB on data with a fair portion of your beamtime and obtain well-calibrated default gains. Then run-by-run calibration, use `Ant-calib -a 10` as Savitzky-Golay averaging (defaults to polyorder 4, which should be ok) and subsequently reduce "Pi0 peak fitting noise" by `Ant-calib-smooth -a 20 --polyorder 6`. Don't forget to commit your Ant database and push it to your cluster. The loop is as follows:
-1. `Ant` on full beamtime
-2. `Ant-calib -a 10 -c CB_Energy_RelativeGains <input files>` Please tick "Ignore prev fit params" as defaults are usually better starting parameters.
-3.  `Ant-calib-smooth --write -a 20 --polyorder 6 -c CB_Energy_RelativeGains -s <yoursetup>`
-4. Go to step 1. if not good enough (less than 0.5% Pi0 peak offset over all channels is ok)
 
 # Example Calibrations (Before and After Iterations)
 This section provides examples of what a calibration looks like after one iteration, and what it should look like by the end. If your histograms appear more like the former than the later, it is likely you made a error in calibrating or need to do more iterations. To view your histograms and compare with those below, start ROOT and then type `new TBrowser`.
