@@ -4,7 +4,7 @@ As generically written physics analysis need additional information about a beam
 * Specify calibrations, which turn the raw data into useful information for physics classes
   * Basic time and energy calibrations typically use a `ant::Calibration::Converter` to decode the notorious MultiHit CATCH TDCs, for example.
 * Get general information about the beamtime, such as reasonable timing windows for prompt-random subtraction
-* Implement `bool Matches(const TID&)` which provides auto-detection of Setups for given input files via `ExpConfig::Setup::SetByTID`
+* Set a start and end date of the beamtime via `SetTimeRange(string start, string end)` in the form `"YYYY-MM-DD"`, this provides auto-detection of Setups for given input files via `ExpConfig::Setup::SetByTID`
 
 Most of the basic functionality is already implemented in `ant::expconfig::Setup`, which provides in addition:
 
