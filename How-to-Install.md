@@ -58,7 +58,7 @@ Then configure the ROOT build with cmake:
 
     cmake -Dcxx11=ON -DCxx14=ON \
           -Dbuiltin_lzma=OFF -Dbuiltin_zlib=OFF -Dfortan=ON \
-          -Dmathmore=ON -Droofit=ON ../root-git
+          -Dmathmore=ON -Droofit=ON -Dminuit2=ON ../root-git
 
 And finally build:
 
