@@ -48,6 +48,9 @@ and clone the ROOT repository to `root-git`. The repository used here contains *
 
     git clone https://github.com/A2-Collaboration/cern-root.git root-git
 
+### Important note on ROOT5:
+If you want to use ROOT5 you should have a compiler not newer than GCC 8.X or Clang 7.X on your system. Starting with GCC 9 and Clang 8 ROOT5 does not compile anymore!
+
 In case you want to use **ROOT6**, you may download the latest release from the [official website](https://root.cern/downloading-root) and extract the files. Just keep in mind that the path might be different from root-git in the following commands and you have to change it accordingly.
 
 Create a build directory and go there.
