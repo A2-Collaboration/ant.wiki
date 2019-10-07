@@ -28,7 +28,7 @@ Before you start your calibration efforts, certain preparations are needed or re
  As the calibration files produced tend to get large, it is recommended to use the GitLab set up on the flora server in KPH Mainz: [https://pbb-flora.kph.uni-mainz.de:8081](https://pbb-flora.kph.uni-mainz.de:8081). In the [How To section](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#setting-up-git-repository-with-gitlab) below you can find instructions on how to set up a personal repository on the Flora GitLab. However, to have a common collection of all created calibrations, it is better if you join the ant_calibration group (as an existing member to add you) and create a project there for the beam time you are calibrating.
 
 3. Find good data files to calibrate on  
- For some of the calibrations, only a smaller subset of runs, representing your beam time, is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://wwwa2.kph.uni-mainz.de/intern/daqwiki/analysis/beamtimes)
+ For some of the calibrations, only a smaller subset of runs, representing your beam time, is needed. For other, e.g. when doing time-dependent calibrations, you might need nearly all the runs in your beam time. But you don't want to tune your calibrations on bad runs. Hence, make sure you are using runs with a consistent setup (e.g. no changes in high voltages, no CB time jumps, etc.) and make a list. Don't forget to share this list on the corresponding beam time page on the [daq wiki](https://a2wiki.kph.uni-mainz.de/analysis/beamtimes)
 
 # Calibration Process
 As outlined in the [overview](https://github.com/A2-Collaboration/ant/wiki/Calibrations-Guide#ant-calibrations-overview) above, there are two major steps when performing a specific calibration:
@@ -396,7 +396,7 @@ For example:
 Note: Use the ssh link, not the https link.
 
 ## Submitting Jobs to the Farm
-1. Make a list of all run files, which usually start with **CBTaggTAPS**. Go through the E-Log (found at https://portal.kph.uni-mainz.de/elog/A2/Main+Logbook+2018/) and note down any files that are not good. This might include junk files, or runs that had errors and were less than ~10 minutes long. If the runs had errors but were ran for a longer period of time they may still having sufficient data to be useful.
+1. Make a list of all run files, which usually start with **CBTaggTAPS**. Go through the E-Log (found at https://a2elog.kph.uni-mainz.de/Main+Logbook+2018/) and note down any files that are not good. This might include junk files, or runs that had errors and were less than ~10 minutes long. If the runs had errors but were ran for a longer period of time they may still having sufficient data to be useful.
 
 2. Create a text file called something like **RunPaths.txt** containing a list of the full paths to the good run files from the beamtime. For example: 
 
