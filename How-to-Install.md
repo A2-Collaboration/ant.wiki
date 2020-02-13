@@ -40,6 +40,18 @@ On Debian based systems install these prerequisites before compiling root:
     libldap2-dev python-dev libxml2-dev libkrb5-dev \
     libgsl0-dev libqt4-dev liblzma-dev
 
+If you're running a Fedora flavoured system the prerequisites are:
+
+    sudo yum install git cmake gcc-c++ gcc binutils \
+    libX11-devel libXpm-devel libXft-devel libXext-devel \
+    gcc-gfortran openssl-devel pcre-devel mesa-libGL-devel \
+    mesa-libGLU-devel glew-devel ftgl-devel \
+    fftw-devel cfitsio-devel graphviz-devel \
+    avahi-compat-libdns_sd-devel libldap-dev python-devel \
+    libxml2-devel gsl-static liblzma-devel
+
+In case of errors or problems you may also consult the [ROOT prerequisite page](https://root.cern.ch/build-prerequisites).
+
 Then, go to the folder where we install everything,
 
     cd ~/opt
