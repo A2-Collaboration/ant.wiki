@@ -170,6 +170,17 @@ If APLCONpp is not in the same directory as ant (say in `/opt` instead of `~/opt
 
     cmake -DAPLCONpp_LIBRARY=/opt/APLCONpp/build/libaplcon++.so -DAPLCONpp_INCLUDE_DIR=/opt/APLCONpp/src/ ..
 
+## Optional: Add Ant to your $PATH
+
+If you want to be able to run Ant or another tool via your terminal without specifying the whole path to the binary, you may want add the build directory created earlier to your PATH environment variable. Assuming you're using bash, open the file `~/.bashrc` with an editor of your choice and append the following line:
+
+    export PATH=$PATH:~/opt/ant/build_release/bin
+
+If you open a new terminal now, your shell is aware of the compiled binaries of Ant and invoking i.e. `Ant --help` should print the help dialogue of Ant.
+
+### Side note:
+Within the build directory you created you also find a `rootlogon.C` which can be used while opening ROOT. Your ROOT session is then aware of Ant and its libraries, e.g. you can open root files created by Ant containing histograms which ROOT doesn't know of like `TH2CB` or `ant::hstack` as well as the `TAntHeader` within every Ant-created root file.
+
 ## QtCreator configuration
 [QtCreator](https://wiki.qt.io/Qt_Creator) is a C++ IDE. We recommend to use it for developing with Ant. (It was already installed in the beginning of this HowTo).
 
