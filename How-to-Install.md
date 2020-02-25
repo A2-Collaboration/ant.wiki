@@ -17,7 +17,9 @@ in a directory called "opt" inside your home directory. If you wish to place it 
 
 To enable multi-threaded building of the source code on multi-processor/core systems run this command or place it in your `~/.bashrc` file to active it automatically:
 
-    alias make="make -j$(nproc)"
+    alias make="make -j$(nproc) --no-print-directory"
+
+The last `--no-print-directory` part is just for systems where `make` prints enter and leave directory for each directory change and can be omitted.
 
 ## Getting general dependencies and tools
 First, you should check if your system is up to date and if not install updates (supposing you work on Debian):
