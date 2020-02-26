@@ -180,6 +180,8 @@ If you want to be able to run Ant or another tool via your terminal without spec
 
 If you open a new terminal now, your shell is aware of the compiled binaries of Ant and invoking i.e. `Ant --help` should print the help dialogue of Ant.
 
+**Bonus**: For extra convenience you can also source the `bash_complete.sh` script from the extra directory to get handy tab completions for Ant.
+
 ### Side note:
 Within the build directory you created you also find a `rootlogon.C` which can be used while opening ROOT. Your ROOT session is then aware of Ant and its libraries, e.g. you can open root files created by Ant containing histograms which ROOT doesn't know of like `TH2CB` or `ant::hstack` as well as the `TAntHeader` within every Ant-created root file.
 
